@@ -176,6 +176,7 @@ p{margin-top:0}.lede{color:var(--text);font-size:clamp(1.05rem,1.7vw,1.3125rem);
 .faq-list details{border-top:1px solid var(--border)}.faq-list summary{padding:18px 0;font-family:var(--serif);font-size:21px;cursor:pointer}.faq-list details[open]{padding-bottom:18px}
 .author-card{display:flex;align-items:center;gap:16px;margin-top:48px;padding:22px;background:var(--soft)}.author-avatar{display:grid;flex:0 0 54px;height:54px;place-items:center;border-radius:50%;background:var(--pine);color:var(--lime);font-family:var(--serif);font-size:25px}
 .author-card p{margin:4px 0 0;font-size:13px!important;line-height:1.6!important}.related-guides{max-width:1180px;margin:72px auto 0}.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.author-bio.container{max-width:900px}.author-bio .author-heading{margin:0;font-family:var(--sans);font-size:1rem;font-weight:800;letter-spacing:0}.author-bio .author-heading a:hover{text-decoration:underline;text-underline-offset:3px}.author-bio .author-profile-link{font-size:12px}
 .ad-slot{min-height:250px;display:grid;place-items:center;margin:32px 0;border:1px dashed var(--border);background:var(--soft);color:var(--text);font-size:11px}
 
 .legal-page{max-width:780px;padding-block:clamp(64px,9vw,108px)}.legal-page h1{margin-bottom:24px}.legal-page h2{margin:42px 0 14px;font-size:clamp(1.75rem,3.5vw,2.75rem)}.legal-page p,.legal-page li{color:var(--text)}
