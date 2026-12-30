@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">EV versus petrol cost debate, 2026</title>
+  <desc id="description">Original split-screen illustration of a home-charging electric car and a petrol car at a fuel pump.</desc>
+  <defs>
+    <linearGradient id="electric" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#21382f"/>
+      <stop offset="1" stop-color="#14221d"/>
+    </linearGradient>
+    <linearGradient id="fuel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bb7845"/>
+      <stop offset="1" stop-color="#663f31"/>
+    </linearGradient>
+    <linearGradient id="carGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f4d5"/>
+      <stop offset="1" stop-color="#9ed85b"/>
+    </linearGradient>
+    <linearGradient id="gasCar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d2a4"/>
+      <stop offset="1" stop-color="#d89a64"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#fff" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="11"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#electric)"/>
+  <path d="M624 0h576v675H491Z" fill="url(#fuel)"/>
+  <path d="M0 0h1200v675H0z" fill="url(#grid)"/>
+  <path d="M615 0 483 675" fill="none" stroke="#f8f6ec" stroke-opacity=".24" stroke-width="2"/>
+  <path d="M0 506h1200" stroke="#f8f6ec" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M0 585 520 520M1200 585 680 520" stroke="#f8f6ec" stroke-opacity=".09" stroke-width="2"/>
+
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="64" y="46" width="183" height="34" rx="17" fill="#a3e635"/>
+    <text x="155.5" y="68" fill="#14221d" font-size="12" font-weight="800" letter-spacing="2" text-anchor="middle">THE 2026 DEBATE</text>
+    <text x="64" y="159" fill="#fbfbf9" font-size="64" font-weight="800" letter-spacing="-3">EV <tspan fill="#a3e635">VS</tspan> PETROL</text>
+    <text x="68" y="198" fill="#c6d1c9" font-size="17" font-weight="500" letter-spacing=".5">THE REAL COST OF THE DRIVE</text>
+    <text x="1136" y="78" fill="#fff5e7" font-size="19" font-weight="800" letter-spacing="2" text-anchor="end">2026</text>
+  </g>
+
+  <g opacity=".95">
+    <circle cx="92" cy="271" r="31" fill="#a3e635" fill-opacity=".12" stroke="#a3e635" stroke-opacity=".45"/>
+    <path d="m99 245-19 31h15l-5 22 22-34H97Z" fill="#a3e635"/>
+    <circle cx="1090" cy="271" r="31" fill="#f3c28d" fill-opacity=".12" stroke="#f3c28d" stroke-opacity=".45"/>
+    <path d="M1080 250h19a5 5 0 0 1 5 5v38h-29v-38a5 5 0 0 1 5-5Z" fill="none" stroke="#f3c28d" stroke-width="3"/>
+    <path d="M1083 256h13v13h-13zM1104 262h8v20a6 6 0 0 1-12 0v-5" fill="none" stroke="#f3c28d" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+  <g transform="translate(50 0)" filter="url(#shadow)">
+    <path d="M21 431c8-12 20-18 37-21l32-9 49-58c17-20 38-31 70-32l97-3c33-1 55 10 77 30l48 46 38 11c17 5 26 17 26 34v25H15v-16c0-3 2-5 6-7Z" fill="url(#carGlow)" stroke="#eff8dd" stroke-width="3" stroke-linejoin="round"/>
+    <path d="m159 353 35-35c8-8 17-11 31-12l78-1c17 0 31 6 44 18l31 31Z" fill="#30463d" stroke="#bce987" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M239 308v46M333 307l25 47" stroke="#bce987" stroke-width="3"/>
+    <path d="M56 414h42m309 0h56" stroke="#738e75" stroke-width="7" stroke-linecap="round"/>
+    <path d="M13 436h32m463 0h27" stroke="#fbfbf9" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="123" cy="461" r="38" fill="#14221d" stroke="#dce8cf" stroke-width="6"/>
+    <circle cx="123" cy="461" r="15" fill="#9db0a1"/>
+    <circle cx="409" cy="461" r="38" fill="#14221d" stroke="#dce8cf" stroke-width="6"/>
+    <circle cx="409" cy="461" r="15" fill="#9db0a1"/>
+    <path d="M26 483h493" stroke="#a3e635" stroke-opacity=".45" stroke-width="2"/>
+  </g>
+  <g transform="translate(642 0)" filter="url(#shadow)">
+    <path d="M17 432c8-12 20-18 38-21l34-8 51-57c18-20 40-30 70-31l95-1c35 0 59 11 80 31l46 44 42 13c14 4 22 15 22 30v24H11v-17c0-3 2-6 6-8Z" fill="url(#gasCar)" stroke="#ffe0bd" stroke-width="3" stroke-linejoin="round"/>
+    <path d="m154 356 38-39c8-8 18-12 32-12l74-1c19 0 35 7 48 20l28 32Z" fill="#3c3a34" stroke="#e8bd92" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M241 307v49M322 306l25 50" stroke="#e8bd92" stroke-width="3"/>
+    <path d="M55 415h45m309 0h43" stroke="#af7047" stroke-width="7" stroke-linecap="round"/>
+    <path d="M15 437h30m461 0h23" stroke="#fff0de" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="123" cy="461" r="38" fill="#292827" stroke="#e8c19c" stroke-width="6"/>
+    <circle cx="123" cy="461" r="15" fill="#b9a796"/>
+    <circle cx="405" cy="461" r="38" fill="#292827" stroke="#e8c19c" stroke-width="6"/>
+    <circle cx="405" cy="461" r="15" fill="#b9a796"/>
+    <path d="M20 483h480" stroke="#f3c28d" stroke-opacity=".52" stroke-width="2"/>
+  </g>
+
+  <g font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.5">
+    <rect x="68" y="542" width="221" height="43" rx="21.5" fill="#a3e635"/>
+    <text x="178.5" y="569" fill="#14221d" text-anchor="middle">CHARGE AT HOME</text>
+    <rect x="911" y="542" width="221" height="43" rx="21.5" fill="#f3c28d"/>
+    <text x="1021.5" y="569" fill="#38251c" text-anchor="middle">FILL UP ON THE ROAD</text>
+  </g>
+  <path d="M0 622h1200v53H0z" fill="#0c1511" fill-opacity=".78"/>
+  <text x="600" y="656" fill="#f8f6ec" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2" text-anchor="middle">PURCHASE PRICE  ·  ENERGY  ·  MAINTENANCE  ·  RESALE</text>
+</svg>

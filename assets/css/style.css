@@ -89,6 +89,7 @@ p{margin-top:0}.lede{color:var(--text);font-size:clamp(1.05rem,1.7vw,1.3125rem);
 .card-meta{display:flex;justify-content:space-between;gap:12px;color:var(--text);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
 .story-card h3{margin:12px 0 8px;font-size:clamp(22px,2.5vw,29px)}.hero-card h3{font-size:clamp(34px,4vw,48px)}
 .story-card p{color:var(--text);font-size:13px}.story-card a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.story-card h2{margin:12px 0 8px;font-size:clamp(22px,2.5vw,29px)}
 
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.tool-bento{grid-column:span 3;min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding:24px;border:1px solid var(--border);background:var(--surface);transition:transform .2s,border-color .2s}
 .tool-bento.wide{grid-column:span 6}.tool-bento:hover{transform:translateY(-4px);border-color:var(--ink)}
@@ -155,6 +156,16 @@ p{margin-top:0}.lede{color:var(--text);font-size:clamp(1.05rem,1.7vw,1.3125rem);
 .article-breadcrumb a{text-decoration:underline;text-underline-offset:3px}
 .ai-security-hero{width:100%;height:auto;aspect-ratio:1200/630;overflow:hidden;background:var(--soft)}
 .ai-security-hero img{width:100%;height:100%;object-fit:cover}
+.hero-container{width:min(1000px,calc(100% - 2rem));margin:32px auto 54px}
+.hero-container img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--soft)}
+.hero-container figcaption{margin-top:10px;color:var(--text);font-size:12px;line-height:1.6}
+.debate-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0}
+.debate-side{min-width:0;padding:24px;border:1px solid var(--border);background:var(--surface)}
+.debate-side.pro-ev{border-top:3px solid var(--lime)}
+.debate-side.pro-petrol{border-top:3px solid #d78a4c}
+.debate-side .eyebrow{margin-bottom:10px}
+.debate-side h3{margin-bottom:12px;font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.debate-side p:last-child{margin-bottom:0}
 .table-responsive{width:100%;margin:28px 0}
 .table-responsive .comparison-table{min-width:850px;margin:0}
 .source-note{margin:24px 0;padding:18px 20px;border-left:3px solid var(--pine-muted);background:var(--soft);color:var(--text);font-size:13px;line-height:1.7}
@@ -261,6 +272,7 @@ p{margin-top:0}.lede{color:var(--text);font-size:clamp(1.05rem,1.7vw,1.3125rem);
   .article-breadcrumb ol{justify-content:flex-start}
   .ai-security-hero{aspect-ratio:1.52}
   .article-header .quick-answer{padding:18px}
+  .debate-sides{grid-template-columns:minmax(0,1fr)}
   .article-meta{justify-content:flex-start;flex-wrap:wrap}
   .article-hero{height:clamp(13.75rem,70vw,18.75rem)}
   .tool-panel{min-height:0;padding:1.25rem}
