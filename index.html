@@ -218,6 +218,7 @@
         aspect-ratio: 1;
         border-radius: 50%;
       }
+      .featured-image img { width: 100%; height: 100%; object-fit: cover; }
       .featured-copy { display: flex; flex-direction: column; justify-content: center; padding: 42px 10%; }
       .article-kicker { color: #6b7167; font-size: 10px; font-weight: 750; letter-spacing: 1.45px; text-transform: uppercase; }
       .featured h2 {
@@ -275,6 +276,8 @@
       .article-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 22px; }
       .article-card[hidden] { display: none; }
       .article-image { position: relative; aspect-ratio: 1.52; overflow: hidden; background: #e0dfd5; }
+      .article-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+      .article-card:hover .article-image img { transform: scale(1.04); }
       .article-image::before, .article-image::after { position: absolute; content: ""; transition: transform .5s; }
       .article-card:hover .article-image::before { transform: scale(1.06) rotate(4deg); }
       .article-card:hover .article-image::after { transform: translate(-5px, -4px); }
@@ -375,6 +378,14 @@
         line-height: 1.12;
       }
       .story-byline { margin-bottom: 24px; color: #747970; font-size: 11px; }
+      .story-image {
+        width: 100%;
+        aspect-ratio: 16 / 7;
+        margin: 0 0 28px;
+        overflow: hidden;
+        background: #e0dfd5;
+      }
+      .story-image img { width: 100%; height: 100%; object-fit: cover; }
       .story-copy { color: #555d55; font-size: 15px; line-height: 1.8; }
       .story-copy p { margin: 0 0 17px; }
       .story-copy h4 { margin: 26px 0 10px; color: var(--ink); font-family: var(--serif); font-size: 22px; font-weight: 400; }
@@ -490,7 +501,8 @@
         </section>
 
         <section class="featured" id="featured" aria-labelledby="featured-title">
-          <div class="featured-image" role="img" aria-label="Abstract illustration representing collaboration and creativity">
+          <div class="featured-image">
+            <img src="assets/featured-useful.jpg" alt="A team collaborating around a table">
           </div>
           <div class="featured-copy">
             <span class="article-kicker">The editor's pick · 5 min read</span>
@@ -519,7 +531,8 @@
 
           <div class="article-grid" aria-live="polite">
             <article class="article-card" data-category="technology">
-              <div class="article-image visual-technology" role="img" aria-label="Geometric illustration inspired by a circuit board">
+              <div class="article-image">
+                <img src="assets/human-tech.jpg" alt="A person using a laptop at a desk" loading="lazy">
               </div>
               <div class="card-meta"><span class="card-category">Technology</span><span>6 min read</span></div>
               <h3><a href="#story-human-tech">Technology should feel a little more human</a></h3>
@@ -527,7 +540,8 @@
             </article>
 
             <article class="article-card" data-category="creativity">
-              <div class="article-image visual-creativity" role="img" aria-label="Illustration of an open notebook and pen">
+              <div class="article-image">
+                <img src="assets/start-small.jpg" alt="A notebook and pen ready for a new idea" loading="lazy">
               </div>
               <div class="card-meta"><span class="card-category">Creativity</span><span>4 min read</span></div>
               <h3><a href="#story-start-small">A gentler way to get started</a></h3>
@@ -535,7 +549,8 @@
             </article>
 
             <article class="article-card" data-category="ideas">
-              <div class="article-image visual-ideas" role="img" aria-label="Abstract illustration of a calm, bright workspace">
+              <div class="article-image">
+                <img src="assets/small-systems.jpg" alt="A calm, organized workspace" loading="lazy">
               </div>
               <div class="card-meta"><span class="card-category">Ideas</span><span>7 min read</span></div>
               <h3><a href="#story-small-systems">What if your best work needs more space?</a></h3>
@@ -556,6 +571,9 @@
             <p class="article-kicker">Ideas · 5 min read</p>
             <h3>The quiet art of making something useful</h3>
             <p class="story-byline">FreeSolution Editorial · December 30, 2026</p>
+            <figure class="story-image">
+              <img src="assets/featured-useful.jpg" alt="People sharing ideas and working together">
+            </figure>
             <div class="story-copy">
               <p>It is tempting to begin a project by asking what it could do. A better first question is smaller: what is getting in someone's way? Useful work often begins with a repeated annoyance, a confusing step, or a task that takes longer than it should.</p>
               <p>Starting with a real problem gives an idea a clear direction. Instead of adding features because they sound impressive, you can focus on the one change that would make the task easier. That might be a clearer instruction, a simple checklist, or a tool that removes a step people have to repeat every day.</p>
@@ -572,6 +590,9 @@
             <p class="article-kicker">Technology · 6 min read</p>
             <h3>Technology should feel a little more human</h3>
             <p class="story-byline">FreeSolution Editorial · December 27, 2026</p>
+            <figure class="story-image">
+              <img src="assets/human-tech.jpg" alt="A person working comfortably with technology" loading="lazy">
+            </figure>
             <div class="story-copy">
               <p>Most of us do not want to learn another complicated system just to finish a simple task. We want technology to meet us where we are: explain what is happening, make the next step clear, and let us recover when we make a mistake.</p>
               <p>That is a useful way to judge any digital tool. Can you understand what it does before signing up? Are the important actions easy to find? Does it work on the device you already use? These everyday details matter more than a long list of features.</p>
@@ -587,6 +608,9 @@
             <p class="article-kicker">Creativity · 4 min read</p>
             <h3>A gentler way to get started</h3>
             <p class="story-byline">FreeSolution Editorial · December 23, 2026</p>
+            <figure class="story-image">
+              <img src="assets/start-small.jpg" alt="An open notebook beside a pen" loading="lazy">
+            </figure>
             <div class="story-copy">
               <p>Starting can feel harder than the work itself. We imagine the polished result, compare our first attempt to someone else's finished work, and decide we need a better plan before we begin. The result is often another day spent preparing to start.</p>
               <p>Try making the first step so small it is difficult to avoid. Open the document and write a rough heading. Sketch three possible layouts. Collect five notes. Set a timer for ten minutes and give yourself permission to stop when it rings.</p>
@@ -602,6 +626,9 @@
             <p class="article-kicker">Ideas · 7 min read</p>
             <h3>What if your best work needs more space?</h3>
             <p class="story-byline">FreeSolution Editorial · December 19, 2026</p>
+            <figure class="story-image">
+              <img src="assets/small-systems.jpg" alt="A bright workspace with space for focused work" loading="lazy">
+            </figure>
             <div class="story-copy">
               <p>When a task keeps slipping through the cracks, the answer is not always to try harder. Sometimes the task has no reliable place to live: its notes are scattered, the next action is unclear, or you have to remember the same details each time you do it.</p>
               <p>A small personal system can take that load off your memory. It might be a short checklist, a reusable note, a folder with a consistent name, or a reminder to review your priorities every Friday. The best system is the one simple enough that you will keep using it.</p>
