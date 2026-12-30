@@ -282,7 +282,7 @@
       if(!valid){contactForm.reportValidity();document.querySelector("[data-form-status]").textContent="Please complete the marked fields.";return;}
       const data=new FormData(contactForm);const subject=encodeURIComponent("freesolution contact: "+data.get("subject"));
       const body=encodeURIComponent("Name: "+data.get("name")+"\nEmail: "+data.get("email")+"\n\n"+data.get("message"));
-      document.querySelector("[data-form-status]").textContent="Opening your email application…";window.location.href="mailto:hello@freesolution.tech?subject="+subject+"&body="+body;
+      document.querySelector("[data-form-status]").textContent="Opening your email application…";window.location.href="mailto:contact@freesolution.tech?subject="+subject+"&body="+body;
     });
   }
 
