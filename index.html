@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6f4ee">
-    <meta name="description" content="Fresh perspectives on technology, creativity, and the ideas shaping tomorrow.">
-    <title>FreeSolution — Ideas worth sharing</title>
+    <meta name="description" content="Practical guides, free digital tools, and clear ideas for getting more from everyday technology.">
+    <title>FreeSolution — Practical ideas, freely shared</title>
     <style>
       :root {
         color-scheme: light;
@@ -352,6 +352,39 @@
         line-height: 1.2;
       }
       .article-card p { margin: 0; color: #747970; font-size: 12px; line-height: 1.6; }
+      .article-card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+      .article-card h3 a:focus-visible, .featured h2 a:focus-visible, .story-back:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 4px;
+      }
+
+      .story-list { padding-bottom: 78px; }
+      .story {
+        max-width: 760px;
+        padding: 38px 0;
+        border-top: 1px solid var(--line);
+        scroll-margin-top: 24px;
+      }
+      .story h3 {
+        margin: 13px 0 12px;
+        font-family: var(--serif);
+        font-size: clamp(30px, 4vw, 42px);
+        font-weight: 400;
+        letter-spacing: -1.4px;
+        line-height: 1.12;
+      }
+      .story-byline { margin-bottom: 24px; color: #747970; font-size: 11px; }
+      .story-copy { color: #555d55; font-size: 15px; line-height: 1.8; }
+      .story-copy p { margin: 0 0 17px; }
+      .story-copy h4 { margin: 26px 0 10px; color: var(--ink); font-family: var(--serif); font-size: 22px; font-weight: 400; }
+      .story-back {
+        display: inline-block;
+        margin-top: 8px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid var(--ink);
+        font-size: 12px;
+        font-weight: 700;
+      }
 
       .closing {
         display: flex;
@@ -431,23 +464,23 @@
   <body>
     <div class="wrap">
       <header class="site-header">
-        <a class="brand" href="#" aria-label="FreeSolution home">
+        <a class="brand" href="#top" aria-label="FreeSolution home">
           <span class="brand-mark" aria-hidden="true">f</span>
           <span>freesolution</span>
         </a>
         <nav class="nav-links" aria-label="Main navigation">
           <a href="#latest">Stories</a>
           <a href="#featured">Editor's pick</a>
-          <a class="nav-cta" href="#latest">Explore the blog <span aria-hidden="true">↗</span></a>
+          <a class="nav-cta" href="#stories">Explore the blog <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
 
       <main>
-        <section class="hero" aria-labelledby="hero-title">
+        <section class="hero" id="top" aria-labelledby="hero-title">
           <div>
-            <p class="eyebrow">A journal for curious minds</p>
-            <h1 id="hero-title">Ideas for a world in <em>motion.</em></h1>
-            <p class="hero-copy">Thoughtful stories on technology, creativity, and the little ideas that make a big difference.</p>
+            <p class="eyebrow">Useful ideas, freely shared</p>
+            <h1 id="hero-title">Make everyday tech work <em>better.</em></h1>
+            <p class="hero-copy">Clear guides, free tools, and thoughtful ideas to help you solve everyday problems and make more room for the work that matters.</p>
             <a class="hero-link" href="#latest">Find your next read <span aria-hidden="true">→</span></a>
           </div>
           <div class="hero-art" role="img" aria-label="Abstract editorial illustration in earthy green and sand tones">
@@ -459,12 +492,12 @@
           <div class="featured-image" role="img" aria-label="Abstract illustration representing collaboration and creativity">
           </div>
           <div class="featured-copy">
-            <span class="article-kicker">The editor's pick · 8 min read</span>
-            <h2 id="featured-title">The quiet art of making something useful</h2>
-            <p>Good ideas don't need to be loud. A closer look at the small, intentional choices behind work that matters.</p>
+            <span class="article-kicker">The editor's pick · 5 min read</span>
+            <h2 id="featured-title"><a href="#story-useful">The quiet art of making something useful</a></h2>
+            <p>Start with a real frustration, make one small improvement, and let usefulness—not extra features—guide the work.</p>
             <div class="byline">
-              <span class="avatar" aria-hidden="true">M</span>
-              <span><strong>Morgan Lee</strong><br>December 18, 2026</span>
+              <span class="avatar" aria-hidden="true">F</span>
+              <span><strong>FreeSolution Editorial</strong><br>December 30, 2026</span>
             </div>
           </div>
         </section>
@@ -488,7 +521,7 @@
               <div class="article-image visual-technology" role="img" aria-label="Geometric illustration inspired by a circuit board">
               </div>
               <div class="card-meta"><span class="card-category">Technology</span><span>6 min read</span></div>
-              <h3>Technology should feel a little more human</h3>
+              <h3><a href="#story-human-tech">Technology should feel a little more human</a></h3>
               <p>Building digital tools around the people who use them.</p>
             </article>
 
@@ -496,7 +529,7 @@
               <div class="article-image visual-creativity" role="img" aria-label="Illustration of an open notebook and pen">
               </div>
               <div class="card-meta"><span class="card-category">Creativity</span><span>4 min read</span></div>
-              <h3>A gentler way to get started</h3>
+              <h3><a href="#story-start-small">A gentler way to get started</a></h3>
               <p>Trade the perfect plan for one small, curious first step.</p>
             </article>
 
@@ -504,20 +537,90 @@
               <div class="article-image visual-ideas" role="img" aria-label="Abstract illustration of a calm, bright workspace">
               </div>
               <div class="card-meta"><span class="card-category">Ideas</span><span>7 min read</span></div>
-              <h3>What if your best work needs more space?</h3>
+              <h3><a href="#story-small-systems">What if your best work needs more space?</a></h3>
               <p>Making a little breathing room for better questions.</p>
             </article>
           </div>
         </section>
 
+        <section class="story-list" id="stories" aria-labelledby="stories-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Ideas into practice</p>
+              <h2 class="section-title" id="stories-title">Read the stories</h2>
+            </div>
+          </div>
+
+          <article class="story" id="story-useful" data-category="ideas">
+            <p class="article-kicker">Ideas · 5 min read</p>
+            <h3>The quiet art of making something useful</h3>
+            <p class="story-byline">FreeSolution Editorial · December 30, 2026</p>
+            <div class="story-copy">
+              <p>It is tempting to begin a project by asking what it could do. A better first question is smaller: what is getting in someone's way? Useful work often begins with a repeated annoyance, a confusing step, or a task that takes longer than it should.</p>
+              <p>Starting with a real problem gives an idea a clear direction. Instead of adding features because they sound impressive, you can focus on the one change that would make the task easier. That might be a clearer instruction, a simple checklist, or a tool that removes a step people have to repeat every day.</p>
+              <h4>Make the first version small</h4>
+              <p>A small first version is easier to finish and easier to learn from. Write down who it is for, what they are trying to do, and what currently makes that difficult. Then make the simplest improvement you can test. You do not need a grand launch to find out whether the idea helps; a conversation or a quick walkthrough can reveal a lot.</p>
+              <p>Pay attention to where people pause, what they misunderstand, and what they ignore. Those moments are more useful than praise alone. Keep what works, remove what distracts, and be willing to change your original plan.</p>
+              <h4>Let usefulness be the measure</h4>
+              <p>Good solutions are not always complicated or flashy. They make the next step clearer, save someone a little time, or help them feel more confident. When a project stays close to that purpose, every decision gets easier: keep the parts that help, and leave out the rest.</p>
+            </div>
+            <a class="story-back" href="#latest">Back to all stories ↑</a>
+          </article>
+
+          <article class="story" id="story-human-tech" data-category="technology">
+            <p class="article-kicker">Technology · 6 min read</p>
+            <h3>Technology should feel a little more human</h3>
+            <p class="story-byline">FreeSolution Editorial · December 27, 2026</p>
+            <div class="story-copy">
+              <p>Most of us do not want to learn another complicated system just to finish a simple task. We want technology to meet us where we are: explain what is happening, make the next step clear, and let us recover when we make a mistake.</p>
+              <p>That is a useful way to judge any digital tool. Can you understand what it does before signing up? Are the important actions easy to find? Does it work on the device you already use? These everyday details matter more than a long list of features.</p>
+              <h4>Look for clarity before cleverness</h4>
+              <p>When trying a new app or service, choose one small task and see how it handles it. Notice whether the labels make sense, whether the instructions use plain language, and whether you can undo an action. If you are comparing free options, also check the limits, privacy information, and whether you can export your work later.</p>
+              <p>A tool does not have to do everything. It has to do the job you need reliably, without making you fight the interface. If the first experience leaves you more confused than when you started, that is useful information too.</p>
+              <p>Human-centered technology is often quiet: fewer surprises, clearer choices, and a little more respect for people's time. Those qualities make digital tools easier to use—and easier to trust.</p>
+            </div>
+            <a class="story-back" href="#latest">Back to all stories ↑</a>
+          </article>
+
+          <article class="story" id="story-start-small" data-category="creativity">
+            <p class="article-kicker">Creativity · 4 min read</p>
+            <h3>A gentler way to get started</h3>
+            <p class="story-byline">FreeSolution Editorial · December 23, 2026</p>
+            <div class="story-copy">
+              <p>Starting can feel harder than the work itself. We imagine the polished result, compare our first attempt to someone else's finished work, and decide we need a better plan before we begin. The result is often another day spent preparing to start.</p>
+              <p>Try making the first step so small it is difficult to avoid. Open the document and write a rough heading. Sketch three possible layouts. Collect five notes. Set a timer for ten minutes and give yourself permission to stop when it rings.</p>
+              <h4>Separate making from judging</h4>
+              <p>A first draft is raw material, not a verdict on your ability. Give yourself a short stretch of time to make something imperfect without editing every sentence or solving every detail. When the timer ends, mark one part worth keeping and one question to explore next.</p>
+              <p>This approach works because it replaces a vague demand—“finish the whole thing”—with a clear action you can take now. Small progress also gives you something concrete to respond to. You can revise a rough paragraph; it is much harder to improve an idea that only exists in your head.</p>
+              <p>You do not need to feel completely ready. Begin with a modest, curious step, and let the next step become visible from there.</p>
+            </div>
+            <a class="story-back" href="#latest">Back to all stories ↑</a>
+          </article>
+
+          <article class="story" id="story-small-systems" data-category="ideas">
+            <p class="article-kicker">Ideas · 7 min read</p>
+            <h3>What if your best work needs more space?</h3>
+            <p class="story-byline">FreeSolution Editorial · December 19, 2026</p>
+            <div class="story-copy">
+              <p>When a task keeps slipping through the cracks, the answer is not always to try harder. Sometimes the task has no reliable place to live: its notes are scattered, the next action is unclear, or you have to remember the same details each time you do it.</p>
+              <p>A small personal system can take that load off your memory. It might be a short checklist, a reusable note, a folder with a consistent name, or a reminder to review your priorities every Friday. The best system is the one simple enough that you will keep using it.</p>
+              <h4>Build around what repeats</h4>
+              <p>For a week, notice which tasks you repeat and where you lose time getting started. Pick just one. Write down the steps you usually take, then remove anything unnecessary and make the useful parts easy to find. If a checklist helps, keep it short. If a template saves setup time, make a clean copy you can reuse.</p>
+              <p>Try the system in real life before adding more tools. If you skip a step, ask whether the step is useful or whether the process is too cumbersome. Adjust it to fit your actual day rather than the ideal routine you think you should have.</p>
+              <p>A little structure can create more room for focused work—not by filling every hour, but by making routine tasks easier to pick up and put down. Start with one recurring friction point. Keep the system light, and let the space it creates be the reward.</p>
+            </div>
+            <a class="story-back" href="#latest">Back to all stories ↑</a>
+          </article>
+        </section>
+
         <aside class="closing">
-          <h2>Curiosity looks good on you. Keep following it.</h2>
-          <a href="#latest">Read the latest stories <span aria-hidden="true">↗</span></a>
+          <h2>Find a simpler way to solve the next thing on your list.</h2>
+          <a href="#stories">Explore the journal <span aria-hidden="true">↗</span></a>
         </aside>
       </main>
 
       <footer>
-        <a class="brand" href="#" aria-label="FreeSolution home">
+        <a class="brand" href="#top" aria-label="FreeSolution home">
           <span class="brand-mark" aria-hidden="true">f</span>
           <span>freesolution</span>
         </a>
@@ -533,6 +636,7 @@
     <script>
       const filters = document.querySelectorAll(".filter");
       const articles = document.querySelectorAll(".article-card");
+      const stories = document.querySelectorAll(".story");
 
       filters.forEach((button) => {
         button.addEventListener("click", () => {
@@ -542,6 +646,9 @@
           });
           articles.forEach((article) => {
             article.hidden = selected !== "all" && article.dataset.category !== selected;
+          });
+          stories.forEach((story) => {
+            story.hidden = selected !== "all" && story.dataset.category !== selected;
           });
         });
       });
