@@ -1,6 +1,22 @@
 (function () {
   "use strict";
 
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem("freesolution-theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  if (savedTheme === "dark" || (!savedTheme && prefersDark)) root.dataset.theme = "dark";
+
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    const updateLabel = () => button.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    updateLabel();
+    button.addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      if (root.dataset.theme === "light") root.removeAttribute("data-theme");
+      localStorage.setItem("freesolution-theme", root.dataset.theme === "dark" ? "dark" : "light");
+      updateLabel();
+    });
+  });
+
   const menuButton = document.querySelector("[data-menu-button]");
   const drawer = document.querySelector("[data-mobile-drawer]");
   if (menuButton && drawer) {
@@ -10,199 +26,198 @@
       drawer.classList.toggle("open", !open);
       document.body.classList.toggle("menu-open", !open);
     });
-    drawer.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-      menuButton.setAttribute("aria-expanded", "false");
-      drawer.classList.remove("open");
-      document.body.classList.remove("menu-open");
-    }));
   }
 
   const searchModal = document.querySelector("[data-search-modal]");
   const searchInput = document.querySelector("[data-search-input]");
   const searchResults = document.querySelector("[data-search-results]");
   const searchData = [
-    { title: "Technology should feel more human", url: "/guides/human-centered-technology.html", type: "Guide" },
-    { title: "A gentler way to start a creative project", url: "/guides/start-small-creative-project.html", type: "Guide" },
-    { title: "A better digital workflow for everyday work", url: "/guides/better-digital-workflow.html", type: "Guide" },
-    { title: "Build useful small systems", url: "/guides/useful-small-systems.html", type: "Guide" },
-    { title: "Free technology tools", url: "/tools.html", type: "Tools" },
-    { title: "Editor's Picks", url: "/editors-picks.html", type: "Collection" },
-    { title: "All stories", url: "/stories.html", type: "Stories" }
+    {title:"Speed Up Windows 11",url:"/guides/speed-up-windows-11.html",type:"Hardware"},
+    {title:"Passkeys and 2FA Account Security",url:"/guides/passkeys-2fa-security.html",type:"Security"},
+    {title:"Build a Fast Static Website for Free",url:"/guides/free-static-website.html",type:"Web & Code"},
+    {title:"Practical AI Prompt Engineering",url:"/guides/practical-ai-prompt-engineering.html",type:"AI Workflows"},
+    {title:"Free Everyday Tools",url:"/tools.html",type:"Tools"},
+    {title:"Editor's Picks",url:"/editors-picks.html",type:"Collection"},
+    {title:"All Guides",url:"/stories.html",type:"Stories"},
+    {title:"About freesolution",url:"/about.html",type:"About"}
   ];
-  function closeSearch() {
-    if (!searchModal) return;
-    searchModal.classList.remove("open");
-    document.body.classList.remove("modal-open");
+  let searchIndex = -1;
+  function closeSearch(){if(searchModal){searchModal.classList.remove("open");document.body.classList.remove("modal-open");menuButton?.setAttribute("aria-expanded","false");}}
+  function openSearch(){
+    if(!searchModal)return;
+    searchModal.classList.add("open");document.body.classList.add("modal-open");searchIndex=-1;
+    if(searchInput){searchInput.value="";renderSearch("");setTimeout(()=>searchInput.focus(),40);}
   }
-  function openSearch() {
-    if (!searchModal) return;
-    searchModal.classList.add("open");
-    document.body.classList.add("modal-open");
-    searchInput.value = "";
-    renderSearch("");
-    setTimeout(() => searchInput.focus(), 50);
+  function renderSearch(query){
+    if(!searchResults)return;
+    const matches=searchData.filter(item=>(item.title+" "+item.type).toLowerCase().includes(query.toLowerCase()));
+    searchResults.innerHTML=matches.map((item,index)=>'<a class="search-result'+(index===searchIndex?" active":"")+'" href="'+item.url+'"><small>'+item.type+'</small>'+item.title+'</a>').join("")||'<p style="padding:12px;color:var(--text)">No matching guides or tools.</p>';
   }
-  function renderSearch(query) {
-    if (!searchResults) return;
-    const matches = searchData.filter((item) => item.title.toLowerCase().includes(query.toLowerCase()));
-    searchResults.innerHTML = matches.map((item) =>
-      '<a class="search-result" href="' + item.url + '"><small>' + item.type + '</small>' + item.title + '</a>'
-    ).join("") || '<p style="padding:12px;color:#525a55">No matching results. Try a broader phrase.</p>';
-  }
-  document.querySelectorAll("[data-search-open]").forEach((button) => button.addEventListener("click", openSearch));
-  if (searchModal) {
-    searchModal.addEventListener("click", (event) => { if (event.target === searchModal) closeSearch(); });
-  }
-  if (searchInput) searchInput.addEventListener("input", () => renderSearch(searchInput.value));
-  document.addEventListener("keydown", (event) => {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+  document.querySelectorAll("[data-search-open]").forEach(button=>button.addEventListener("click",openSearch));
+  if(searchModal)searchModal.addEventListener("click",event=>{if(event.target===searchModal)closeSearch();});
+  if(searchInput)searchInput.addEventListener("input",()=>{searchIndex=-1;renderSearch(searchInput.value)});
+  document.addEventListener("keydown",event=>{
+    if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()=="k"){event.preventDefault();openSearch();}
+    if(event.key==="Escape")closeSearch();
+    if(searchModal?.classList.contains("open")&&["ArrowDown","ArrowUp","Enter"].includes(event.key)){
+      const visible=searchResults?.querySelectorAll(".search-result")||[];
+      if(!visible.length)return;
       event.preventDefault();
-      openSearch();
+      if(event.key==="ArrowDown")searchIndex=(searchIndex+1)%visible.length;
+      if(event.key==="ArrowUp")searchIndex=(searchIndex-1+visible.length)%visible.length;
+      if(event.key==="Enter"&&searchIndex>=0){window.location.href=visible[searchIndex].href;return;}
+      visible.forEach((item,index)=>item.classList.toggle("active",index===searchIndex));
     }
-    if (event.key === "Escape") closeSearch();
   });
 
-  document.querySelectorAll("[data-filter]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-      document.querySelectorAll("[data-filter]").forEach((item) => item.classList.toggle("active", item === button));
-      document.querySelectorAll("[data-category]").forEach((card) => {
-        card.hidden = filter !== "all" && card.dataset.category !== filter;
+  document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
+    const filter=button.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(item=>item.classList.toggle("active",item===button));
+    document.querySelectorAll("[data-category]").forEach(card=>{card.hidden=filter!=="all"&&card.dataset.category!==filter});
+  }));
+  const librarySearch=document.querySelector("[data-library-search]");
+  function applyLibrary(){
+    if(!librarySearch)return;
+    const query=librarySearch.value.trim().toLowerCase();
+    document.querySelectorAll("[data-category]").forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(query)});
+  }
+  if(librarySearch)librarySearch.addEventListener("input",applyLibrary);
+  const sort=document.querySelector("[data-sort]");
+  if(sort){
+    sort.addEventListener("change",()=>{
+      const grid=document.querySelector("[data-library-grid]");
+      if(!grid)return;
+      const cards=[...grid.querySelectorAll("[data-category]")];
+      cards.sort((a,b)=>sort.value==="reading"?(Number(a.dataset.minutes)||0)-(Number(b.dataset.minutes)||0):(Number(b.dataset.order)||0)-(Number(a.dataset.order)||0));
+      cards.forEach(card=>grid.appendChild(card));
+    });
+  }
+
+  const revealObserver="IntersectionObserver" in window?new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");revealObserver.unobserve(entry.target);}});
+  },{threshold:.12}):null;
+  document.querySelectorAll(".reveal").forEach(element=>revealObserver?revealObserver.observe(element):element.classList.add("visible"));
+
+  const progress=document.querySelector("[data-reading-progress]");
+  const tocLinks=[...document.querySelectorAll(".toc a")];
+  function updateReading(){
+    if(progress){
+      const doc=document.documentElement;
+      const height=doc.scrollHeight-window.innerHeight;
+      progress.style.width=(height>0?Math.min(100,window.scrollY/height*100):0)+"%";
+    }
+    if(tocLinks.length){
+      let current=tocLinks[0].getAttribute("href");
+      document.querySelectorAll("[id]").forEach(section=>{
+        if(section.getBoundingClientRect().top<150&&tocLinks.some(link=>link.getAttribute("href")==="#"+section.id))current="#"+section.id;
       });
-    });
-  });
+      tocLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==current));
+    }
+  }
+  if(progress||tocLinks.length){window.addEventListener("scroll",updateReading,{passive:true});updateReading();}
 
-  const librarySearch = document.querySelector("[data-library-search]");
-  if (librarySearch) {
-    librarySearch.addEventListener("input", () => {
-      const query = librarySearch.value.trim().toLowerCase();
-      document.querySelectorAll("[data-category]").forEach((card) => {
-        card.hidden = !card.textContent.toLowerCase().includes(query);
-      });
+  async function copyText(text,button){
+    try{await navigator.clipboard.writeText(text);const old=button.textContent;button.textContent="Copied";setTimeout(()=>button.textContent=old,1400);}
+    catch(button){button.textContent="Copy unavailable";}
+  }
+  document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",()=>{
+    const target=document.querySelector(button.dataset.copy);
+    if(target)copyText(target.textContent.trim(),button);
+  }));
+
+  const passwordLength=document.querySelector("[data-password-length]");
+  const passwordOutput=document.querySelector("[data-password-output]");
+  const passwordStrength=document.querySelector("[data-password-strength]");
+  const strengthBar=document.querySelector("[data-strength-bar]");
+  function generatePassword(){
+    if(!passwordLength||!passwordOutput)return;
+    const length=Number(passwordLength.value);const groups=["ABCDEFGHJKLMNPQRSTUVWXYZ","abcdefghijkmnopqrstuvwxyz","23456789","!@#$%&*?-_=+"];
+    let password=groups.map(group=>group[crypto.getRandomValues(new Uint32Array(1))[0]%group.length]).join("");
+    const all=groups.join("");const values=crypto.getRandomValues(new Uint32Array(length));
+    for(let i=password.length;i<length;i++)password+=all[values[i]%all.length];
+    passwordOutput.textContent=password;
+    const entropy=Math.round(length*5.6);let label="Strong";let width=100;color="#98e046";
+    if(entropy<60){label="Good";width=72;color="#b89d43"}if(entropy<45){label="Fair";width=50;color="#b94b4b"}
+    if(passwordStrength)passwordStrength.textContent=label+" · ~"+entropy+" bits";
+    if(strengthBar){strengthBar.style.width=width+"%";strengthBar.style.background=color;}
+  }
+  if(passwordLength){passwordLength.addEventListener("input",()=>{document.querySelector("[data-password-length-value]").textContent=passwordLength.value;generatePassword();});generatePassword();}
+  document.querySelectorAll("[data-password-generate]").forEach(button=>button.addEventListener("click",generatePassword));
+
+  const pwCheck=document.querySelector("[data-password-check]");
+  if(pwCheck){pwCheck.addEventListener("input",()=>{
+    const v=pwCheck.value;let score=0;if(v.length>=12)score++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))score++;if(/\d/.test(v))score++;if(/[^A-Za-z0-9]/.test(v))score++;if(v.length>=16)score++;
+    const labels=["Very weak","Weak","Fair","Good","Strong","Excellent"];const widths=[10,25,45,65,82,100];const label=document.querySelector("[data-password-check-label]");
+    if(label)label.textContent=v?labels[score]+" · "+v.length+" characters":"Enter a password";
+    if(strengthBar){strengthBar.style.width=widths[score]+"%";strengthBar.style.background=score<3?"#b94b4b":score<5?"#b89d43":"#98e046";}
+  });}
+
+  const aw=document.querySelector("[data-aspect-width]");
+  const ah=document.querySelector("[data-aspect-height]");
+  const tw=document.querySelector("[data-target-width]");
+  const th=document.querySelector("[data-target-height]");
+  const ar=document.querySelector("[data-aspect-result]");
+  function gcd(a,b){return b?gcd(b,a%b):a;}
+  function calcAspect(){
+    if(!aw||!ah||!ar)return;
+    const w=Number(aw.value),h=Number(ah.value);if(w>0&&h>0){const g=gcd(w,h);let text=(w/g)+":"+(h/g);
+      if(tw?.value){const nw=Number(tw.value);if(nw>0)text+=" — "+nw+" × "+Math.round(nw*h/w)+" px";}
+      if(th?.value&&document.activeElement===th){const nh=Number(th.value);if(nh>0)text+=" — "+Math.round(nh*w/h)+" × "+nh+" px";}
+      ar.textContent=text;
+    }
+  }
+  [aw,ah,tw,th].forEach(input=>input?.addEventListener("input",calcAspect));calcAspect();
+
+  const textInput=document.querySelector("[data-text-input]");
+  const textOutput=document.querySelector("[data-text-output]");
+  function updateText(){
+    if(!textInput)return;const text=textInput.value;const words=text.trim()?text.trim().split(/\s+/).length:0;
+    document.querySelector("[data-word-count]").textContent=words;
+    document.querySelector("[data-char-count]").textContent=text.length;
+    document.querySelector("[data-sentence-count]").textContent=text.trim()?text.split(/[.!?]+/).filter(x=>x.trim()).length:0;
+    document.querySelector("[data-reading-time]").textContent=Math.max(1,Math.ceil(words/200))+" min";
+  }
+  if(textInput)textInput.addEventListener("input",updateText);
+  document.querySelectorAll("[data-format]").forEach(button=>button.addEventListener("click",()=>{
+    if(!textInput||!textOutput)return;let text=textInput.value;const mode=button.dataset.format;
+    if(mode==="upper")text=text.toUpperCase();if(mode==="lower")text=text.toLowerCase();
+    if(mode==="sentence")text=text.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g,char=>char.toUpperCase());
+    if(mode==="title")text=text.toLowerCase().replace(/\b\w/g,char=>char.toUpperCase());
+    if(mode==="clean")text=text.replace(/[^\S\r\n]+/g," ").replace(/\n{3,}/g,"\n\n").trim();
+    textOutput.value=text;
+  }));
+  updateText();
+
+  const jsonInput=document.querySelector("[data-json-input]");
+  const jsonOutput=document.querySelector("[data-json-output]");
+  function formatJson(){
+    if(!jsonInput||!jsonOutput)return;
+    try{const parsed=JSON.parse(jsonInput.value);const result=JSON.stringify(parsed,null,2);jsonOutput.value=result;jsonOutput.previousElementSibling?.classList.add("good");jsonOutput.previousElementSibling?.classList.remove("bad");const status=document.querySelector("[data-json-status]");if(status){status.textContent="Valid JSON";status.className="json-status good";}}
+    catch(error){jsonOutput.value="";const status=document.querySelector("[data-json-status]");if(status){status.textContent="Invalid JSON — "+error.message;status.className="json-status bad";}}
+  }
+  document.querySelectorAll("[data-json-action]").forEach(button=>button.addEventListener("click",formatJson));
+
+  document.querySelectorAll("[data-copy-output]").forEach(button=>button.addEventListener("click",()=>{
+    const target=document.querySelector(button.dataset.copyOutput);if(target)copyText(target.value||target.textContent,button);
+  }));
+
+  document.querySelectorAll(".newsletter-form").forEach(form=>form.addEventListener("submit",event=>{
+    event.preventDefault();const input=form.querySelector("input[type=email]");
+    if(input?.checkValidity()){form.innerHTML='<p role="status"><strong>You are on the list.</strong><br>Thank you for subscribing.</p>';}
+  }));
+
+  const contactForm=document.querySelector("[data-contact-form]");
+  if(contactForm){
+    contactForm.addEventListener("submit",event=>{
+      event.preventDefault();let valid=true;
+      contactForm.querySelectorAll("[required]").forEach(field=>{const ok=field.checkValidity();field.classList.toggle("field-error",!ok);valid=valid&&ok;});
+      if(!valid){contactForm.reportValidity();document.querySelector("[data-form-status]").textContent="Please complete the marked fields.";return;}
+      const data=new FormData(contactForm);const subject=encodeURIComponent("freesolution contact: "+data.get("subject"));
+      const body=encodeURIComponent("Name: "+data.get("name")+"\nEmail: "+data.get("email")+"\n\n"+data.get("message"));
+      document.querySelector("[data-form-status]").textContent="Opening your email application…";window.location.href="mailto:hello@freesolution.tech?subject="+subject+"&body="+body;
     });
   }
 
-  document.querySelectorAll(".newsletter-form").forEach((form) => {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const email = form.querySelector("input[type=email]");
-      if (email && email.checkValidity()) {
-        form.innerHTML = '<p role="status"><strong>You are on the list.</strong><br>Thank you for subscribing.</p>';
-      }
-    });
-  });
-
-  const revealObserver = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: .12 }) : null;
-  document.querySelectorAll(".reveal").forEach((element) => {
-    if (revealObserver) revealObserver.observe(element); else element.classList.add("visible");
-  });
-
-  // Password generator
-  const passwordLength = document.querySelector("[data-password-length]");
-  const passwordOutput = document.querySelector("[data-password-output]");
-  const strengthBar = document.querySelector("[data-strength-bar]");
-  function generatePassword() {
-    if (!passwordLength || !passwordOutput) return;
-    const length = Number(passwordLength.value);
-    const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
-    const lower = "abcdefghijkmnopqrstuvwxyz";
-    const numbers = "23456789";
-    const symbols = "!@#$%&*?";
-    const pools = [upper, lower, numbers, symbols];
-    let password = pools.map((pool) => pool[Math.floor(Math.random() * pool.length)]).join("");
-    const all = pools.join("");
-    const values = new Uint32Array(length);
-    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(values);
-    for (let i = password.length; i < length; i++) password += all[values[i] % all.length];
-    passwordOutput.textContent = password;
-  }
-  if (passwordLength) {
-    passwordLength.addEventListener("input", () => {
-      document.querySelector("[data-password-length-value]").textContent = passwordLength.value;
-      generatePassword();
-    });
-    generatePassword();
-  }
-  if (passwordOutput) {
-    passwordOutput.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(passwordOutput.textContent); passwordOutput.textTitle = "Copied"; } catch (_) {}
-    });
-  }
-  if (strengthBar) {
-    let width = 84;
-    strengthBar.style.width = width + "%";
-    strengthBar.style.background = "#98e046";
-  }
-  document.querySelectorAll("[data-password-generate]").forEach((button) => button.addEventListener("click", generatePassword));
-
-  // Aspect ratio calculator
-  const widthInput = document.querySelector("[data-aspect-width]");
-  const heightInput = document.querySelector("[data-aspect-height]");
-  const outputWidth = document.querySelector("[data-output-width]");
-  const aspectResult = document.querySelector("[data-aspect-result]");
-  function calculateAspect() {
-    if (!widthInput || !heightInput || !aspectResult) return;
-    const width = Number(widthInput.value);
-    const height = Number(heightInput.value);
-    if (!width || !height) return;
-    let newHeight = Math.round(height * (Number(outputWidth.value) / width));
-    let divisor = (a, b) => b ? divisor(b, a % b) : a;
-    const common = divisor(width, height);
-    aspectResult.textContent = width / common + ":" + height / common + " — " + outputWidth.value + " x " + newHeight + " px";
-  }
-  [widthInput, heightInput, outputWidth].forEach((input) => input && input.addEventListener("input", calculateAspect));
-  calculateAspect();
-
-  // Text formatter and counter
-  const textInput = document.querySelector("[data-text-input]");
-  const textOutput = document.querySelector("[data-text-output]");
-  function updateTextStats() {
-    if (!textInput) return;
-    const text = textInput.value;
-    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-    const chars = text.length;
-    const sentences = text.trim() ? text.split(/[.!?]+/).filter((item) => item.trim()).length : 0;
-    const paragraphs = text.trim() ? text.split(/\n+/).filter((item) => item.trim()).length : 0;
-    document.querySelector("[data-word-count]").textContent = words;
-    document.querySelector("[data-char-count]").textContent = chars;
-    document.querySelector("[data-sentence-count]").textContent = sentences;
-    document.querySelector("[data-paragraph-count]").textContent = paragraphs;
-  }
-  if (textInput) textInput.addEventListener("input", updateTextStats);
-  document.querySelectorAll("[data-format]").forEach((button) => {
-    button.addEventListener("click", () => {
-      if (!textInput || !textOutput) return;
-      const mode = button.dataset.format;
-      let text = textInput.value;
-      if (mode === "upper") text = text.toUpperCase();
-      if (mode === "lower") text = text.toLowerCase();
-      if (mode === "sentence") text = text.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, (char) => char.toUpperCase());
-      if (mode === "title") text = text.toLowerCase().replace(/\b\w/g, (char) => char.toUpperCase());
-      textOutput.value = text;
-    });
-  });
-  updateTextStats();
-
-  const contactForm = document.querySelector("[data-contact-form]");
-  if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!contactForm.checkValidity()) {
-        contactForm.reportValidity();
-        return;
-      }
-      const data = new FormData(contactForm);
-      const subject = encodeURIComponent("FreeSolution contact: " + data.get("subject"));
-      const body = encodeURIComponent("Name: " + data.get("name") + "\nEmail: " + data.get("email") + "\n\n" + data.get("message"));
-      document.querySelector("[data-form-status]").textContent = "Your email application is opening.";
-      window.location.href = "mailto:hello@freesolution.tech?subject=" + subject + "&body=" + body;
-    });
-  }
+  const errorSearch=document.querySelector("[data-error-search]");
+  if(errorSearch)errorSearch.addEventListener("submit",event=>{event.preventDefault();const q=new FormData(errorSearch).get("q");if(q)window.location.href="/stories.html?q="+encodeURIComponent(q);});
 })();

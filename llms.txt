@@ -13,14 +13,16 @@ Primary website: https://freesolution.tech/
 - Contact: https://freesolution.tech/contact.html
 
 ## Guides
-- Human-centered technology: https://freesolution.tech/guides/human-centered-technology.html
-- Start a creative project: https://freesolution.tech/guides/start-small-creative-project.html
-- Build a calmer digital workflow: https://freesolution.tech/guides/better-digital-workflow.html
-- Build useful small systems: https://freesolution.tech/guides/useful-small-systems.html
+- Speed up Windows 11: https://freesolution.tech/guides/speed-up-windows-11.html
+- Passkeys and 2FA account security: https://freesolution.tech/guides/passkeys-2fa-security.html
+- Build a free static website with GitHub Pages: https://freesolution.tech/guides/free-static-website.html
+- Practical AI prompt engineering: https://freesolution.tech/guides/practical-ai-prompt-engineering.html
 
 ## Free tools
 - Password generator
-- Image aspect ratio and resize calculator
-- Text formatter and word counter
+- Password strength checker and secure generator
+- Image aspect ratio and social resize calculator
+- Text formatter, case converter, and reading-time estimator
+- JSON formatter and validator
 
 All tools run locally in the browser. freesolution's editorial guidance is educational, independent, and intended for general audiences.
