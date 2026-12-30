@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ee">
+    <meta name="description" content="Fresh perspectives on technology, creativity, and the ideas shaping tomorrow.">
+    <title>FreeSolution — Ideas worth sharing</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f6f4ee;
+        --ink: #1d2420;
+        --muted: #737870;
+        --line: #deded5;
+        --accent: #d6ff62;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      button { color: inherit; font: inherit; }
+      .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+
+      .site-header {
+        height: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 19px;
+        font-weight: 750;
+        letter-spacing: -0.8px;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--accent);
+        font-family: var(--serif);
+        font-size: 20px;
+        font-style: italic;
+      }
+
+      .nav-links { display: flex; align-items: center; gap: 34px; font-size: 13px; }
+      .nav-links a:not(.nav-cta) { color: #555b55; transition: color .2s; }
+      .nav-links a:not(.nav-cta):hover { color: var(--ink); }
+      .nav-cta {
+        padding: 12px 17px;
+        border: 1px solid var(--ink);
+        border-radius: 3px;
+        font-weight: 650;
+        transition: background .2s, color .2s;
+      }
+      .nav-cta:hover { background: var(--ink); color: var(--paper); }
+
+      .hero {
+        min-height: 455px;
+        display: grid;
+        grid-template-columns: 1.03fr .97fr;
+        align-items: center;
+        gap: 56px;
+        padding-block: 54px 60px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 22px;
+        color: #63685f;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before { width: 22px; height: 1px; background: #858a80; content: ""; }
+
+      h1 {
+        max-width: 570px;
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(52px, 6vw, 79px);
+        font-weight: 400;
+        letter-spacing: -4px;
+        line-height: .99;
+      }
+
+      h1 em { font-weight: 400; }
+      .hero-copy {
+        max-width: 420px;
+        margin: 23px 0 27px;
+        color: #646a63;
+        font-size: 15px;
+        line-height: 1.75;
+      }
+
+      .hero-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid var(--ink);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .hero-link span { font-size: 18px; transition: transform .2s; }
+      .hero-link:hover span { transform: translateX(4px); }
+
+      .hero-art {
+        position: relative;
+        min-height: 345px;
+        overflow: hidden;
+        isolation: isolate;
+        background:
+          radial-gradient(ellipse at 75% 23%, #e8cb91 0 12%, transparent 12.5%),
+          linear-gradient(132deg, transparent 0 46%, #718077 46% 65%, transparent 65%),
+          linear-gradient(35deg, #253b35 0 37%, #9da38f 37% 66%, #ddd5bd 66%);
+      }
+
+      .hero-art::before {
+        position: absolute;
+        z-index: -1;
+        top: 16%;
+        left: 18%;
+        width: 48%;
+        height: 69%;
+        border: 1px solid rgba(246, 244, 238, .62);
+        border-radius: 48% 48% 3px 3px;
+        background: linear-gradient(145deg, rgba(246, 244, 238, .18), rgba(29, 36, 32, .2));
+        content: "";
+        transform: rotate(-8deg);
+      }
+
+      .hero-art::after {
+        position: absolute;
+        z-index: -1;
+        right: 12%;
+        bottom: -34%;
+        width: 34%;
+        aspect-ratio: 1;
+        border: 1px solid rgba(246, 244, 238, .55);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .art-label {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        padding: 11px 14px;
+        background: var(--paper);
+        font-family: var(--serif);
+        font-size: 14px;
+        font-style: italic;
+      }
+
+      .featured {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 330px;
+        margin-top: 10px;
+        background: #e9e9df;
+      }
+
+      .featured-image {
+        position: relative;
+        min-height: 330px;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 76% 74%, #c47e53 0 18%, transparent 18.5%),
+          radial-gradient(ellipse at 35% 33%, #d7d2b8 0 19%, transparent 19.5%),
+          linear-gradient(145deg, transparent 0 40%, #515f4f 40% 72%, transparent 72%),
+          #a6a991;
+      }
+      .featured-image::before, .featured-image::after {
+        position: absolute;
+        border: 1px solid rgba(246, 244, 238, .64);
+        content: "";
+      }
+      .featured-image::before {
+        top: 12%;
+        left: 13%;
+        width: 53%;
+        height: 69%;
+        background: linear-gradient(130deg, rgba(246, 244, 238, .3), transparent 60%);
+        transform: rotate(7deg);
+      }
+      .featured-image::after {
+        top: 22%;
+        right: 14%;
+        width: 22%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+      }
+      .featured-copy { display: flex; flex-direction: column; justify-content: center; padding: 42px 10%; }
+      .article-kicker { color: #6b7167; font-size: 10px; font-weight: 750; letter-spacing: 1.45px; text-transform: uppercase; }
+      .featured h2 {
+        max-width: 430px;
+        margin: 18px 0 13px;
+        font-family: var(--serif);
+        font-size: clamp(29px, 3.5vw, 42px);
+        font-weight: 400;
+        letter-spacing: -1.5px;
+        line-height: 1.1;
+      }
+      .featured-copy p { max-width: 390px; margin: 0; color: #656b63; font-size: 13px; line-height: 1.7; }
+      .byline { display: flex; align-items: center; gap: 12px; margin-top: 24px; color: #62685f; font-size: 11px; }
+      .avatar {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 50%;
+        background: #c4c9b5;
+        color: #374137;
+        font-family: var(--serif);
+        font-size: 14px;
+      }
+      .byline strong { color: var(--ink); font-size: 11px; }
+
+      .latest { padding-block: 88px 78px; }
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+      .section-heading .eyebrow { margin-bottom: 12px; }
+      h2.section-title {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 42px;
+        font-weight: 400;
+        letter-spacing: -1.7px;
+      }
+      .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+      .filter {
+        padding: 9px 13px;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background: transparent;
+        color: #676d65;
+        cursor: pointer;
+        font-size: 11px;
+        transition: background .2s, border-color .2s, color .2s;
+      }
+      .filter:hover, .filter[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: white; }
+      .article-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 22px; }
+      .article-card[hidden] { display: none; }
+      .article-image { position: relative; aspect-ratio: 1.52; overflow: hidden; background: #e0dfd5; }
+      .article-image::before, .article-image::after { position: absolute; content: ""; transition: transform .5s; }
+      .article-card:hover .article-image::before { transform: scale(1.06) rotate(4deg); }
+      .article-card:hover .article-image::after { transform: translate(-5px, -4px); }
+      .visual-technology {
+        background:
+          radial-gradient(circle at 68% 38%, #d7e1d8 0 8%, transparent 8.5%),
+          linear-gradient(90deg, transparent 0 49%, rgba(32, 63, 57, .22) 49% 51%, transparent 51%),
+          linear-gradient(0deg, transparent 0 49%, rgba(32, 63, 57, .22) 49% 51%, transparent 51%),
+          #a7bbb0;
+        background-size: auto, 33px 33px, 33px 33px, auto;
+      }
+      .visual-technology::before {
+        inset: 20% 27%;
+        border: 1px solid #42665a;
+        border-radius: 50%;
+        background: radial-gradient(circle, #45675b 0 14%, transparent 15%);
+        box-shadow: 0 0 0 15px rgba(246, 244, 238, .23), 0 0 0 31px rgba(246, 244, 238, .14);
+      }
+      .visual-technology::after { top: 16%; right: 13%; width: 16%; aspect-ratio: 1; background: #d8a85f; }
+      .visual-creativity {
+        background:
+          linear-gradient(18deg, transparent 0 56%, #d4ae85 56% 59%, transparent 59%),
+          linear-gradient(90deg, #e1d2b7 0 64%, #c4b799 64% 100%);
+      }
+      .visual-creativity::before {
+        top: 15%;
+        left: 24%;
+        width: 49%;
+        height: 70%;
+        border: 1px solid #8e7861;
+        background: repeating-linear-gradient(to bottom, #f1e7d4 0 16px, #c8b89e 17px 18px);
+        box-shadow: 12px 10px 0 rgba(68, 61, 48, .12);
+        transform: rotate(-7deg);
+      }
+      .visual-creativity::after {
+        top: 26%;
+        right: 22%;
+        width: 4px;
+        height: 43%;
+        border-radius: 4px;
+        background: #526357;
+        transform: rotate(26deg);
+      }
+      .visual-ideas {
+        background:
+          radial-gradient(ellipse at 70% 22%, #dfb985 0 12%, transparent 12.5%),
+          linear-gradient(130deg, transparent 0 43%, #708171 43% 68%, transparent 68%),
+          #c6c7ad;
+      }
+      .visual-ideas::before {
+        top: 16%;
+        left: 16%;
+        width: 46%;
+        height: 64%;
+        border: 1px solid rgba(246, 244, 238, .8);
+        background: linear-gradient(140deg, rgba(246, 244, 238, .4), transparent 60%);
+        transform: rotate(8deg);
+      }
+      .visual-ideas::after {
+        right: 11%;
+        bottom: -28%;
+        width: 40%;
+        aspect-ratio: 1;
+        border: 1px solid rgba(246, 244, 238, .7);
+        border-radius: 50%;
+      }
+      .card-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 17px; color: #747970; font-size: 10px; }
+      .card-category { color: #51594d; font-weight: 750; letter-spacing: 1px; text-transform: uppercase; }
+      .article-card h3 {
+        max-width: 340px;
+        margin: 10px 0 8px;
+        font-family: var(--serif);
+        font-size: 23px;
+        font-weight: 400;
+        letter-spacing: -.5px;
+        line-height: 1.2;
+      }
+      .article-card p { margin: 0; color: #747970; font-size: 12px; line-height: 1.6; }
+
+      .closing {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        padding: 36px 42px;
+        background: var(--accent);
+      }
+      .closing h2 { max-width: 520px; margin: 0; font-family: var(--serif); font-size: 31px; font-weight: 400; letter-spacing: -.8px; }
+      .closing a {
+        flex: 0 0 auto;
+        padding: 14px 18px;
+        border: 1px solid var(--ink);
+        font-size: 12px;
+        font-weight: 700;
+        transition: background .2s, color .2s;
+      }
+      .closing a:hover { background: var(--ink); color: var(--accent); }
+
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-block: 28px;
+        color: #737870;
+        font-size: 10px;
+      }
+      footer .brand { color: var(--ink); font-size: 15px; }
+      footer .brand-mark { width: 24px; height: 24px; font-size: 16px; }
+      .footer-links { display: flex; gap: 20px; }
+      .footer-links a:hover { color: var(--ink); }
+
+      @media (max-width: 760px) {
+        .wrap { width: min(100% - 36px, 560px); }
+        .site-header { height: 70px; }
+        .nav-links { gap: 16px; }
+        .nav-links a:nth-child(2) { display: none; }
+        .nav-cta { padding: 10px 12px; }
+        .hero { grid-template-columns: 1fr; gap: 30px; padding-block: 50px 38px; }
+        h1 { max-width: 550px; font-size: clamp(55px, 12vw, 76px); }
+        .hero-art { min-height: 290px; }
+        .featured { grid-template-columns: 1fr; }
+        .featured-image { min-height: 240px; max-height: 300px; }
+        .featured-copy { padding: 32px 28px 36px; }
+        .latest { padding-block: 65px 55px; }
+        .section-heading { align-items: start; flex-direction: column; margin-bottom: 22px; }
+        h2.section-title { font-size: 37px; }
+        .article-grid { grid-template-columns: repeat(2, 1fr); gap: 27px 16px; }
+        .article-card h3 { font-size: 20px; }
+        .closing { align-items: start; flex-direction: column; padding: 29px; }
+      }
+
+      @media (max-width: 480px) {
+        .wrap { width: calc(100% - 32px); }
+        .brand { font-size: 17px; }
+        .nav-links { gap: 12px; font-size: 12px; }
+        .nav-links a:first-child { display: none; }
+        .hero { padding-top: 43px; }
+        .eyebrow { font-size: 10px; }
+        h1 { font-size: 57px; letter-spacing: -3px; }
+        .hero-copy { font-size: 14px; }
+        .hero-art { min-height: 245px; }
+        .article-grid { grid-template-columns: 1fr; gap: 29px; }
+        .article-image { aspect-ratio: 1.65; }
+        .article-card h3 { max-width: none; font-size: 23px; }
+        footer { align-items: start; flex-direction: column; }
+        .footer-links { gap: 15px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="FreeSolution home">
+          <span class="brand-mark" aria-hidden="true">f</span>
+          <span>freesolution</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#latest">Stories</a>
+          <a href="#featured">Editor's pick</a>
+          <a class="nav-cta" href="#latest">Explore the blog <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div>
+            <p class="eyebrow">A journal for curious minds</p>
+            <h1 id="hero-title">Ideas for a world in <em>motion.</em></h1>
+            <p class="hero-copy">Thoughtful stories on technology, creativity, and the little ideas that make a big difference.</p>
+            <a class="hero-link" href="#latest">Find your next read <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-art" role="img" aria-label="Abstract editorial illustration in earthy green and sand tones">
+            <span class="art-label">Make room for good ideas</span>
+          </div>
+        </section>
+
+        <section class="featured" id="featured" aria-labelledby="featured-title">
+          <div class="featured-image" role="img" aria-label="Abstract illustration representing collaboration and creativity">
+          </div>
+          <div class="featured-copy">
+            <span class="article-kicker">The editor's pick · 8 min read</span>
+            <h2 id="featured-title">The quiet art of making something useful</h2>
+            <p>Good ideas don't need to be loud. A closer look at the small, intentional choices behind work that matters.</p>
+            <div class="byline">
+              <span class="avatar" aria-hidden="true">M</span>
+              <span><strong>Morgan Lee</strong><br>December 18, 2026</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="latest" id="latest" aria-labelledby="latest-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">The latest</p>
+              <h2 class="section-title" id="latest-title">Fresh from the journal</h2>
+            </div>
+            <div class="filters" role="group" aria-label="Filter stories by topic">
+              <button class="filter" type="button" data-filter="all" aria-pressed="true">All stories</button>
+              <button class="filter" type="button" data-filter="technology" aria-pressed="false">Technology</button>
+              <button class="filter" type="button" data-filter="creativity" aria-pressed="false">Creativity</button>
+              <button class="filter" type="button" data-filter="ideas" aria-pressed="false">Ideas</button>
+            </div>
+          </div>
+
+          <div class="article-grid" aria-live="polite">
+            <article class="article-card" data-category="technology">
+              <div class="article-image visual-technology" role="img" aria-label="Geometric illustration inspired by a circuit board">
+              </div>
+              <div class="card-meta"><span class="card-category">Technology</span><span>6 min read</span></div>
+              <h3>Technology should feel a little more human</h3>
+              <p>Building digital tools around the people who use them.</p>
+            </article>
+
+            <article class="article-card" data-category="creativity">
+              <div class="article-image visual-creativity" role="img" aria-label="Illustration of an open notebook and pen">
+              </div>
+              <div class="card-meta"><span class="card-category">Creativity</span><span>4 min read</span></div>
+              <h3>A gentler way to get started</h3>
+              <p>Trade the perfect plan for one small, curious first step.</p>
+            </article>
+
+            <article class="article-card" data-category="ideas">
+              <div class="article-image visual-ideas" role="img" aria-label="Abstract illustration of a calm, bright workspace">
+              </div>
+              <div class="card-meta"><span class="card-category">Ideas</span><span>7 min read</span></div>
+              <h3>What if your best work needs more space?</h3>
+              <p>Making a little breathing room for better questions.</p>
+            </article>
+          </div>
+        </section>
+
+        <aside class="closing">
+          <h2>Curiosity looks good on you. Keep following it.</h2>
+          <a href="#latest">Read the latest stories <span aria-hidden="true">↗</span></a>
+        </aside>
+      </main>
+
+      <footer>
+        <a class="brand" href="#" aria-label="FreeSolution home">
+          <span class="brand-mark" aria-hidden="true">f</span>
+          <span>freesolution</span>
+        </a>
+        <span>© 2026 FreeSolution. Made for curious minds.</span>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#featured">About</a>
+          <a href="#latest">Stories</a>
+          <a href="#hero-title">Back to top ↑</a>
+        </nav>
+      </footer>
+    </div>
+
+    <script>
+      const filters = document.querySelectorAll(".filter");
+      const articles = document.querySelectorAll(".article-card");
+
+      filters.forEach((button) => {
+        button.addEventListener("click", () => {
+          const selected = button.dataset.filter;
+          filters.forEach((filter) => {
+            filter.setAttribute("aria-pressed", String(filter === button));
+          });
+          articles.forEach((article) => {
+            article.hidden = selected !== "all" && article.dataset.category !== selected;
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
