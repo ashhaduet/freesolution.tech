@@ -1,0 +1,1 @@
+placeholder.publisher.example, placeholder, DIRECT, placeholder

@@ -1,0 +1,26 @@
+# freesolution
+
+> freesolution publishes practical, plain-language guides and free browser tools for better everyday technology, creative work, and small systems.
+
+Primary website: https://freesolution.tech/
+
+## Core pages
+- Home: https://freesolution.tech/
+- Stories: https://freesolution.tech/stories.html
+- Editor's Picks: https://freesolution.tech/editors-picks.html
+- Free Tools: https://freesolution.tech/tools.html
+- About: https://freesolution.tech/about.html
+- Contact: https://freesolution.tech/contact.html
+
+## Guides
+- Human-centered technology: https://freesolution.tech/guides/human-centered-technology.html
+- Start a creative project: https://freesolution.tech/guides/start-small-creative-project.html
+- Build a calmer digital workflow: https://freesolution.tech/guides/better-digital-workflow.html
+- Build useful small systems: https://freesolution.tech/guides/useful-small-systems.html
+
+## Free tools
+- Password generator
+- Image aspect ratio and resize calculator
+- Text formatter and word counter
+
+All tools run locally in the browser. freesolution's editorial guidance is educational, independent, and intended for general audiences.

@@ -1,685 +1,108 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="google-site-verification" content="pkcAEQrihZkiBHetcYTrIonGmj21I0dDibE_GaJYUS0">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f4ee">
-    <meta name="description" content="Practical guides, free digital tools, and clear ideas for getting more from everyday technology.">
-    <title>FreeSolution — Practical ideas, freely shared</title>
-    <style>
-      :root {
-        color-scheme: light;
-        --paper: #f6f4ee;
-        --ink: #1d2420;
-        --muted: #737870;
-        --line: #deded5;
-        --accent: #d6ff62;
-        --serif: Georgia, "Times New Roman", serif;
-        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
-      }
-
-      * { box-sizing: border-box; }
-
-      html { scroll-behavior: smooth; }
-
-      body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: var(--sans);
-        -webkit-font-smoothing: antialiased;
-      }
-
-      a { color: inherit; text-decoration: none; }
-      button { color: inherit; font: inherit; }
-      .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
-
-      .site-header {
-        height: 84px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 19px;
-        font-weight: 750;
-        letter-spacing: -0.8px;
-      }
-
-      .brand-mark {
-        display: grid;
-        width: 30px;
-        height: 30px;
-        place-items: center;
-        border-radius: 50%;
-        background: var(--ink);
-        color: var(--accent);
-        font-family: var(--serif);
-        font-size: 20px;
-        font-style: italic;
-      }
-
-      .nav-links { display: flex; align-items: center; gap: 34px; font-size: 13px; }
-      .nav-links a:not(.nav-cta) { color: #555b55; transition: color .2s; }
-      .nav-links a:not(.nav-cta):hover { color: var(--ink); }
-      .nav-cta {
-        padding: 12px 17px;
-        border: 1px solid var(--ink);
-        border-radius: 3px;
-        font-weight: 650;
-        transition: background .2s, color .2s;
-      }
-      .nav-cta:hover { background: var(--ink); color: var(--paper); }
-
-      .hero {
-        min-height: 455px;
-        display: grid;
-        grid-template-columns: 1.03fr .97fr;
-        align-items: center;
-        gap: 56px;
-        padding-block: 54px 60px;
-      }
-
-      .eyebrow {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        margin: 0 0 22px;
-        color: #63685f;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-      }
-
-      .eyebrow::before { width: 22px; height: 1px; background: #858a80; content: ""; }
-
-      h1 {
-        max-width: 570px;
-        margin: 0;
-        font-family: var(--serif);
-        font-size: clamp(52px, 6vw, 79px);
-        font-weight: 400;
-        letter-spacing: -4px;
-        line-height: .99;
-      }
-
-      h1 em { font-weight: 400; }
-      .hero-copy {
-        max-width: 420px;
-        margin: 23px 0 27px;
-        color: #646a63;
-        font-size: 15px;
-        line-height: 1.75;
-      }
-
-      .hero-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        padding-bottom: 7px;
-        border-bottom: 1px solid var(--ink);
-        font-size: 13px;
-        font-weight: 700;
-      }
-
-      .hero-link span { font-size: 18px; transition: transform .2s; }
-      .hero-link:hover span { transform: translateX(4px); }
-
-      .hero-art {
-        position: relative;
-        min-height: 345px;
-        overflow: hidden;
-        isolation: isolate;
-        background:
-          radial-gradient(ellipse at 75% 23%, #e8cb91 0 12%, transparent 12.5%),
-          linear-gradient(132deg, transparent 0 46%, #718077 46% 65%, transparent 65%),
-          linear-gradient(35deg, #253b35 0 37%, #9da38f 37% 66%, #ddd5bd 66%);
-      }
-
-      .hero-art::before {
-        position: absolute;
-        z-index: -1;
-        top: 16%;
-        left: 18%;
-        width: 48%;
-        height: 69%;
-        border: 1px solid rgba(246, 244, 238, .62);
-        border-radius: 48% 48% 3px 3px;
-        background: linear-gradient(145deg, rgba(246, 244, 238, .18), rgba(29, 36, 32, .2));
-        content: "";
-        transform: rotate(-8deg);
-      }
-
-      .hero-art::after {
-        position: absolute;
-        z-index: -1;
-        right: 12%;
-        bottom: -34%;
-        width: 34%;
-        aspect-ratio: 1;
-        border: 1px solid rgba(246, 244, 238, .55);
-        border-radius: 50%;
-        content: "";
-      }
-
-      .art-label {
-        position: absolute;
-        right: 16px;
-        bottom: 16px;
-        padding: 11px 14px;
-        background: var(--paper);
-        font-family: var(--serif);
-        font-size: 14px;
-        font-style: italic;
-      }
-
-      .featured {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        min-height: 330px;
-        margin-top: 10px;
-        background: #e9e9df;
-      }
-
-      .featured-image {
-        position: relative;
-        min-height: 330px;
-        overflow: hidden;
-        background:
-          radial-gradient(ellipse at 76% 74%, #c47e53 0 18%, transparent 18.5%),
-          radial-gradient(ellipse at 35% 33%, #d7d2b8 0 19%, transparent 19.5%),
-          linear-gradient(145deg, transparent 0 40%, #515f4f 40% 72%, transparent 72%),
-          #a6a991;
-      }
-      .featured-image::before, .featured-image::after {
-        position: absolute;
-        border: 1px solid rgba(246, 244, 238, .64);
-        content: "";
-      }
-      .featured-image::before {
-        top: 12%;
-        left: 13%;
-        width: 53%;
-        height: 69%;
-        background: linear-gradient(130deg, rgba(246, 244, 238, .3), transparent 60%);
-        transform: rotate(7deg);
-      }
-      .featured-image::after {
-        top: 22%;
-        right: 14%;
-        width: 22%;
-        aspect-ratio: 1;
-        border-radius: 50%;
-      }
-      .featured-image img { width: 100%; height: 100%; object-fit: cover; }
-      .featured-copy { display: flex; flex-direction: column; justify-content: center; padding: 42px 10%; }
-      .article-kicker { color: #6b7167; font-size: 10px; font-weight: 750; letter-spacing: 1.45px; text-transform: uppercase; }
-      .featured h2 {
-        max-width: 430px;
-        margin: 18px 0 13px;
-        font-family: var(--serif);
-        font-size: clamp(29px, 3.5vw, 42px);
-        font-weight: 400;
-        letter-spacing: -1.5px;
-        line-height: 1.1;
-      }
-      .featured-copy p { max-width: 390px; margin: 0; color: #656b63; font-size: 13px; line-height: 1.7; }
-      .byline { display: flex; align-items: center; gap: 12px; margin-top: 24px; color: #62685f; font-size: 11px; }
-      .avatar {
-        display: grid;
-        width: 34px;
-        height: 34px;
-        place-items: center;
-        border-radius: 50%;
-        background: #c4c9b5;
-        color: #374137;
-        font-family: var(--serif);
-        font-size: 14px;
-      }
-      .byline strong { color: var(--ink); font-size: 11px; }
-
-      .latest { padding-block: 88px 78px; }
-      .section-heading {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        gap: 24px;
-        margin-bottom: 28px;
-      }
-      .section-heading .eyebrow { margin-bottom: 12px; }
-      h2.section-title {
-        margin: 0;
-        font-family: var(--serif);
-        font-size: 42px;
-        font-weight: 400;
-        letter-spacing: -1.7px;
-      }
-      .filters { display: flex; flex-wrap: wrap; gap: 7px; }
-      .filter {
-        padding: 9px 13px;
-        border: 1px solid var(--line);
-        border-radius: 30px;
-        background: transparent;
-        color: #676d65;
-        cursor: pointer;
-        font-size: 11px;
-        transition: background .2s, border-color .2s, color .2s;
-      }
-      .filter:hover, .filter[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: white; }
-      .article-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 22px; }
-      .article-card[hidden] { display: none; }
-      .article-image { position: relative; aspect-ratio: 1.52; overflow: hidden; background: #e0dfd5; }
-      .article-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-      .article-card:hover .article-image img { transform: scale(1.04); }
-      .article-image::before, .article-image::after { position: absolute; content: ""; transition: transform .5s; }
-      .article-card:hover .article-image::before { transform: scale(1.06) rotate(4deg); }
-      .article-card:hover .article-image::after { transform: translate(-5px, -4px); }
-      .visual-technology {
-        background:
-          radial-gradient(circle at 68% 38%, #d7e1d8 0 8%, transparent 8.5%),
-          linear-gradient(90deg, transparent 0 49%, rgba(32, 63, 57, .22) 49% 51%, transparent 51%),
-          linear-gradient(0deg, transparent 0 49%, rgba(32, 63, 57, .22) 49% 51%, transparent 51%),
-          #a7bbb0;
-        background-size: auto, 33px 33px, 33px 33px, auto;
-      }
-      .visual-technology::before {
-        inset: 20% 27%;
-        border: 1px solid #42665a;
-        border-radius: 50%;
-        background: radial-gradient(circle, #45675b 0 14%, transparent 15%);
-        box-shadow: 0 0 0 15px rgba(246, 244, 238, .23), 0 0 0 31px rgba(246, 244, 238, .14);
-      }
-      .visual-technology::after { top: 16%; right: 13%; width: 16%; aspect-ratio: 1; background: #d8a85f; }
-      .visual-creativity {
-        background:
-          linear-gradient(18deg, transparent 0 56%, #d4ae85 56% 59%, transparent 59%),
-          linear-gradient(90deg, #e1d2b7 0 64%, #c4b799 64% 100%);
-      }
-      .visual-creativity::before {
-        top: 15%;
-        left: 24%;
-        width: 49%;
-        height: 70%;
-        border: 1px solid #8e7861;
-        background: repeating-linear-gradient(to bottom, #f1e7d4 0 16px, #c8b89e 17px 18px);
-        box-shadow: 12px 10px 0 rgba(68, 61, 48, .12);
-        transform: rotate(-7deg);
-      }
-      .visual-creativity::after {
-        top: 26%;
-        right: 22%;
-        width: 4px;
-        height: 43%;
-        border-radius: 4px;
-        background: #526357;
-        transform: rotate(26deg);
-      }
-      .visual-ideas {
-        background:
-          radial-gradient(ellipse at 70% 22%, #dfb985 0 12%, transparent 12.5%),
-          linear-gradient(130deg, transparent 0 43%, #708171 43% 68%, transparent 68%),
-          #c6c7ad;
-      }
-      .visual-ideas::before {
-        top: 16%;
-        left: 16%;
-        width: 46%;
-        height: 64%;
-        border: 1px solid rgba(246, 244, 238, .8);
-        background: linear-gradient(140deg, rgba(246, 244, 238, .4), transparent 60%);
-        transform: rotate(8deg);
-      }
-      .visual-ideas::after {
-        right: 11%;
-        bottom: -28%;
-        width: 40%;
-        aspect-ratio: 1;
-        border: 1px solid rgba(246, 244, 238, .7);
-        border-radius: 50%;
-      }
-      .card-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 17px; color: #747970; font-size: 10px; }
-      .card-category { color: #51594d; font-weight: 750; letter-spacing: 1px; text-transform: uppercase; }
-      .article-card h3 {
-        max-width: 340px;
-        margin: 10px 0 8px;
-        font-family: var(--serif);
-        font-size: 23px;
-        font-weight: 400;
-        letter-spacing: -.5px;
-        line-height: 1.2;
-      }
-      .article-card p { margin: 0; color: #747970; font-size: 12px; line-height: 1.6; }
-      .article-card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
-      .article-card h3 a:focus-visible, .featured h2 a:focus-visible, .story-back:focus-visible {
-        outline: 2px solid var(--ink);
-        outline-offset: 4px;
-      }
-
-      .story-list { padding-bottom: 78px; }
-      .story {
-        max-width: 760px;
-        padding: 38px 0;
-        border-top: 1px solid var(--line);
-        scroll-margin-top: 24px;
-      }
-      .story h3 {
-        margin: 13px 0 12px;
-        font-family: var(--serif);
-        font-size: clamp(30px, 4vw, 42px);
-        font-weight: 400;
-        letter-spacing: -1.4px;
-        line-height: 1.12;
-      }
-      .story-byline { margin-bottom: 24px; color: #747970; font-size: 11px; }
-      .story-image {
-        width: 100%;
-        aspect-ratio: 16 / 7;
-        margin: 0 0 28px;
-        overflow: hidden;
-        background: #e0dfd5;
-      }
-      .story-image img { width: 100%; height: 100%; object-fit: cover; }
-      .story-copy { color: #555d55; font-size: 15px; line-height: 1.8; }
-      .story-copy p { margin: 0 0 17px; }
-      .story-copy h4 { margin: 26px 0 10px; color: var(--ink); font-family: var(--serif); font-size: 22px; font-weight: 400; }
-      .story-back {
-        display: inline-block;
-        margin-top: 8px;
-        padding-bottom: 5px;
-        border-bottom: 1px solid var(--ink);
-        font-size: 12px;
-        font-weight: 700;
-      }
-
-      .closing {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 32px;
-        padding: 36px 42px;
-        background: var(--accent);
-      }
-      .closing h2 { max-width: 520px; margin: 0; font-family: var(--serif); font-size: 31px; font-weight: 400; letter-spacing: -.8px; }
-      .closing a {
-        flex: 0 0 auto;
-        padding: 14px 18px;
-        border: 1px solid var(--ink);
-        font-size: 12px;
-        font-weight: 700;
-        transition: background .2s, color .2s;
-      }
-      .closing a:hover { background: var(--ink); color: var(--accent); }
-
-      footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        padding-block: 28px;
-        color: #737870;
-        font-size: 10px;
-      }
-      footer .brand { color: var(--ink); font-size: 15px; }
-      footer .brand-mark { width: 24px; height: 24px; font-size: 16px; }
-      .footer-links { display: flex; gap: 20px; }
-      .footer-links a:hover { color: var(--ink); }
-
-      @media (max-width: 760px) {
-        .wrap { width: min(100% - 36px, 560px); }
-        .site-header { height: 70px; }
-        .nav-links { gap: 16px; }
-        .nav-links a:nth-child(2) { display: none; }
-        .nav-cta { padding: 10px 12px; }
-        .hero { grid-template-columns: 1fr; gap: 30px; padding-block: 50px 38px; }
-        h1 { max-width: 550px; font-size: clamp(55px, 12vw, 76px); }
-        .hero-art { min-height: 290px; }
-        .featured { grid-template-columns: 1fr; }
-        .featured-image { min-height: 240px; max-height: 300px; }
-        .featured-copy { padding: 32px 28px 36px; }
-        .latest { padding-block: 65px 55px; }
-        .section-heading { align-items: start; flex-direction: column; margin-bottom: 22px; }
-        h2.section-title { font-size: 37px; }
-        .article-grid { grid-template-columns: repeat(2, 1fr); gap: 27px 16px; }
-        .article-card h3 { font-size: 20px; }
-        .closing { align-items: start; flex-direction: column; padding: 29px; }
-      }
-
-      @media (max-width: 480px) {
-        .wrap { width: calc(100% - 32px); }
-        .brand { font-size: 17px; }
-        .nav-links { gap: 12px; font-size: 12px; }
-        .nav-links a:first-child { display: none; }
-        .hero { padding-top: 43px; }
-        .eyebrow { font-size: 10px; }
-        h1 { font-size: 57px; letter-spacing: -3px; }
-        .hero-copy { font-size: 14px; }
-        .hero-art { min-height: 245px; }
-        .article-grid { grid-template-columns: 1fr; gap: 29px; }
-        .article-image { aspect-ratio: 1.65; }
-        .article-card h3 { max-width: none; font-size: 23px; }
-        footer { align-items: start; flex-direction: column; }
-        .footer-links { gap: 15px; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="wrap">
-      <header class="site-header">
-        <a class="brand" href="#top" aria-label="FreeSolution home">
-          <span class="brand-mark" aria-hidden="true">f</span>
-          <span>freesolution</span>
-        </a>
-        <nav class="nav-links" aria-label="Main navigation">
-          <a href="#latest">Stories</a>
-          <a href="#featured">Editor's pick</a>
-          <a class="nav-cta" href="#stories">Explore the blog <span aria-hidden="true">↗</span></a>
-        </nav>
-      </header>
-
-      <main>
-        <section class="hero" id="top" aria-labelledby="hero-title">
-          <div>
-            <p class="eyebrow">Useful ideas, freely shared</p>
-            <h1 id="hero-title">Make everyday tech work <em>better.</em></h1>
-            <p class="hero-copy">Clear guides, free tools, and thoughtful ideas to help you solve everyday problems and make more room for the work that matters.</p>
-            <a class="hero-link" href="#latest">Find your next read <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="hero-art" role="img" aria-label="Abstract editorial illustration in earthy green and sand tones">
-            <span class="art-label">Make room for good ideas</span>
-          </div>
-        </section>
-
-        <section class="featured" id="featured" aria-labelledby="featured-title">
-          <div class="featured-image">
-            <img src="assets/featured-useful.jpg" alt="A team collaborating around a table">
-          </div>
-          <div class="featured-copy">
-            <span class="article-kicker">The editor's pick · 5 min read</span>
-            <h2 id="featured-title"><a href="#story-useful">The quiet art of making something useful</a></h2>
-            <p>Start with a real frustration, make one small improvement, and let usefulness—not extra features—guide the work.</p>
-            <div class="byline">
-              <span class="avatar" aria-hidden="true">F</span>
-              <span><strong>FreeSolution Editorial</strong><br>December 30, 2026</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="latest" id="latest" aria-labelledby="latest-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">The latest</p>
-              <h2 class="section-title" id="latest-title">Fresh from the journal</h2>
-            </div>
-            <div class="filters" role="group" aria-label="Filter stories by topic">
-              <button class="filter" type="button" data-filter="all" aria-pressed="true">All stories</button>
-              <button class="filter" type="button" data-filter="technology" aria-pressed="false">Technology</button>
-              <button class="filter" type="button" data-filter="creativity" aria-pressed="false">Creativity</button>
-              <button class="filter" type="button" data-filter="ideas" aria-pressed="false">Ideas</button>
-            </div>
-          </div>
-
-          <div class="article-grid" aria-live="polite">
-            <article class="article-card" data-category="technology">
-              <div class="article-image">
-                <img src="assets/human-tech.jpg" alt="A person using a laptop at a desk" loading="lazy">
-              </div>
-              <div class="card-meta"><span class="card-category">Technology</span><span>6 min read</span></div>
-              <h3><a href="#story-human-tech">Technology should feel a little more human</a></h3>
-              <p>Building digital tools around the people who use them.</p>
-            </article>
-
-            <article class="article-card" data-category="creativity">
-              <div class="article-image">
-                <img src="assets/start-small.jpg" alt="A notebook and pen ready for a new idea" loading="lazy">
-              </div>
-              <div class="card-meta"><span class="card-category">Creativity</span><span>4 min read</span></div>
-              <h3><a href="#story-start-small">A gentler way to get started</a></h3>
-              <p>Trade the perfect plan for one small, curious first step.</p>
-            </article>
-
-            <article class="article-card" data-category="ideas">
-              <div class="article-image">
-                <img src="assets/small-systems.jpg" alt="A calm, organized workspace" loading="lazy">
-              </div>
-              <div class="card-meta"><span class="card-category">Ideas</span><span>7 min read</span></div>
-              <h3><a href="#story-small-systems">What if your best work needs more space?</a></h3>
-              <p>Making a little breathing room for better questions.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="story-list" id="stories" aria-labelledby="stories-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">Ideas into practice</p>
-              <h2 class="section-title" id="stories-title">Read the stories</h2>
-            </div>
-          </div>
-
-          <article class="story" id="story-useful" data-category="ideas">
-            <p class="article-kicker">Ideas · 5 min read</p>
-            <h3>The quiet art of making something useful</h3>
-            <p class="story-byline">FreeSolution Editorial · December 30, 2026</p>
-            <figure class="story-image">
-              <img src="assets/featured-useful.jpg" alt="People sharing ideas and working together">
-            </figure>
-            <div class="story-copy">
-              <p>It is tempting to begin a project by asking what it could do. A better first question is smaller: what is getting in someone's way? Useful work often begins with a repeated annoyance, a confusing step, or a task that takes longer than it should.</p>
-              <p>Starting with a real problem gives an idea a clear direction. Instead of adding features because they sound impressive, you can focus on the one change that would make the task easier. That might be a clearer instruction, a simple checklist, or a tool that removes a step people have to repeat every day.</p>
-              <h4>Make the first version small</h4>
-              <p>A small first version is easier to finish and easier to learn from. Write down who it is for, what they are trying to do, and what currently makes that difficult. Then make the simplest improvement you can test. You do not need a grand launch to find out whether the idea helps; a conversation or a quick walkthrough can reveal a lot.</p>
-              <p>Pay attention to where people pause, what they misunderstand, and what they ignore. Those moments are more useful than praise alone. Keep what works, remove what distracts, and be willing to change your original plan.</p>
-              <h4>Let usefulness be the measure</h4>
-              <p>Good solutions are not always complicated or flashy. They make the next step clearer, save someone a little time, or help them feel more confident. When a project stays close to that purpose, every decision gets easier: keep the parts that help, and leave out the rest.</p>
-            </div>
-            <a class="story-back" href="#latest">Back to all stories ↑</a>
-          </article>
-
-          <article class="story" id="story-human-tech" data-category="technology">
-            <p class="article-kicker">Technology · 6 min read</p>
-            <h3>Technology should feel a little more human</h3>
-            <p class="story-byline">FreeSolution Editorial · December 27, 2026</p>
-            <figure class="story-image">
-              <img src="assets/human-tech.jpg" alt="A person working comfortably with technology" loading="lazy">
-            </figure>
-            <div class="story-copy">
-              <p>Most of us do not want to learn another complicated system just to finish a simple task. We want technology to meet us where we are: explain what is happening, make the next step clear, and let us recover when we make a mistake.</p>
-              <p>That is a useful way to judge any digital tool. Can you understand what it does before signing up? Are the important actions easy to find? Does it work on the device you already use? These everyday details matter more than a long list of features.</p>
-              <h4>Look for clarity before cleverness</h4>
-              <p>When trying a new app or service, choose one small task and see how it handles it. Notice whether the labels make sense, whether the instructions use plain language, and whether you can undo an action. If you are comparing free options, also check the limits, privacy information, and whether you can export your work later.</p>
-              <p>A tool does not have to do everything. It has to do the job you need reliably, without making you fight the interface. If the first experience leaves you more confused than when you started, that is useful information too.</p>
-              <p>Human-centered technology is often quiet: fewer surprises, clearer choices, and a little more respect for people's time. Those qualities make digital tools easier to use—and easier to trust.</p>
-            </div>
-            <a class="story-back" href="#latest">Back to all stories ↑</a>
-          </article>
-
-          <article class="story" id="story-start-small" data-category="creativity">
-            <p class="article-kicker">Creativity · 4 min read</p>
-            <h3>A gentler way to get started</h3>
-            <p class="story-byline">FreeSolution Editorial · December 23, 2026</p>
-            <figure class="story-image">
-              <img src="assets/start-small.jpg" alt="An open notebook beside a pen" loading="lazy">
-            </figure>
-            <div class="story-copy">
-              <p>Starting can feel harder than the work itself. We imagine the polished result, compare our first attempt to someone else's finished work, and decide we need a better plan before we begin. The result is often another day spent preparing to start.</p>
-              <p>Try making the first step so small it is difficult to avoid. Open the document and write a rough heading. Sketch three possible layouts. Collect five notes. Set a timer for ten minutes and give yourself permission to stop when it rings.</p>
-              <h4>Separate making from judging</h4>
-              <p>A first draft is raw material, not a verdict on your ability. Give yourself a short stretch of time to make something imperfect without editing every sentence or solving every detail. When the timer ends, mark one part worth keeping and one question to explore next.</p>
-              <p>This approach works because it replaces a vague demand—“finish the whole thing”—with a clear action you can take now. Small progress also gives you something concrete to respond to. You can revise a rough paragraph; it is much harder to improve an idea that only exists in your head.</p>
-              <p>You do not need to feel completely ready. Begin with a modest, curious step, and let the next step become visible from there.</p>
-            </div>
-            <a class="story-back" href="#latest">Back to all stories ↑</a>
-          </article>
-
-          <article class="story" id="story-small-systems" data-category="ideas">
-            <p class="article-kicker">Ideas · 7 min read</p>
-            <h3>What if your best work needs more space?</h3>
-            <p class="story-byline">FreeSolution Editorial · December 19, 2026</p>
-            <figure class="story-image">
-              <img src="assets/small-systems.jpg" alt="A bright workspace with space for focused work" loading="lazy">
-            </figure>
-            <div class="story-copy">
-              <p>When a task keeps slipping through the cracks, the answer is not always to try harder. Sometimes the task has no reliable place to live: its notes are scattered, the next action is unclear, or you have to remember the same details each time you do it.</p>
-              <p>A small personal system can take that load off your memory. It might be a short checklist, a reusable note, a folder with a consistent name, or a reminder to review your priorities every Friday. The best system is the one simple enough that you will keep using it.</p>
-              <h4>Build around what repeats</h4>
-              <p>For a week, notice which tasks you repeat and where you lose time getting started. Pick just one. Write down the steps you usually take, then remove anything unnecessary and make the useful parts easy to find. If a checklist helps, keep it short. If a template saves setup time, make a clean copy you can reuse.</p>
-              <p>Try the system in real life before adding more tools. If you skip a step, ask whether the step is useful or whether the process is too cumbersome. Adjust it to fit your actual day rather than the ideal routine you think you should have.</p>
-              <p>A little structure can create more room for focused work—not by filling every hour, but by making routine tasks easier to pick up and put down. Start with one recurring friction point. Keep the system light, and let the space it creates be the reward.</p>
-            </div>
-            <a class="story-back" href="#latest">Back to all stories ↑</a>
-          </article>
-        </section>
-
-        <aside class="closing">
-          <h2>Find a simpler way to solve the next thing on your list.</h2>
-          <a href="#stories">Explore the journal <span aria-hidden="true">↗</span></a>
-        </aside>
-      </main>
-
-      <footer>
-        <a class="brand" href="#top" aria-label="FreeSolution home">
-          <span class="brand-mark" aria-hidden="true">f</span>
-          <span>freesolution</span>
-        </a>
-        <span>© 2026 FreeSolution. Made for curious minds.</span>
-        <nav class="footer-links" aria-label="Footer navigation">
-          <a href="#featured">About</a>
-          <a href="#latest">Stories</a>
-          <a href="#hero-title">Back to top ↑</a>
-        </nav>
-      </footer>
+<head>
+  <meta charset="utf-8">
+  <meta name="google-site-verification" content="pkcAEQrihZkiBHetcYTrIonGmj21I0dDibE_GaJYUS0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfbf9">
+  <title>Free Technology Guides & Tools | freesolution</title>
+  <meta name="description" content="Practical technology guides and free digital tools that help you solve everyday problems, work smarter, and create with confidence.">
+  <link rel="canonical" href="https://freesolution.tech/">
+  <meta property="og:title" content="Free Tech Guides & Tools | freesolution">
+  <meta property="og:description" content="Useful ideas and free everyday technology tools, shared clearly and freely.">
+  <meta property="og:url" content="https://freesolution.tech/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://freesolution.tech/assets/featured-useful.jpg">
+  <meta property="og:site_name" content="freesolution">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Tech Guides & Tools | freesolution">
+  <meta name="twitter:description" content="Useful ideas and free everyday technology tools, shared clearly and freely.">
+  <meta name="twitter:image" content="https://freesolution.tech/assets/featured-useful.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freesolution.tech/#website","url":"https://freesolution.tech/","name":"freesolution","description":"Useful technology guides and free everyday tools.","potentialAction":{"@type":"SearchAction","target":"https://freesolution.tech/stories.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://freesolution.tech/#organization","name":"freesolution","url":"https://freesolution.tech/","logo":{"@type":"ImageObject","url":"https://freesolution.tech/assets/featured-useful.jpg"}}]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="freesolution home"><span class="brand-mark" aria-hidden="true">f</span><span>freesolution</span></a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/stories.html">Stories</a><a href="/editors-picks.html">Editor's Picks</a><a href="/tools.html">Free Tools</a><a href="/about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" type="button" aria-label="Search (Control or Command K)" data-search-open><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.7"/></svg></button>
+        <button class="icon-button menu-button" type="button" aria-label="Open menu" aria-expanded="false" data-menu-button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7"/></svg></button>
+      </div>
     </div>
+  </header>
+  <nav class="mobile-drawer" aria-label="Mobile navigation" data-mobile-drawer>
+    <a href="/stories.html">Stories</a><a href="/editors-picks.html">Editor's Picks</a><a href="/tools.html">Free Tools</a><a href="/about.html">About</a>
+  </nav>
+  <main id="main-content">
+    <div class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="reveal">
+          <p class="eyebrow">Useful ideas, freely shared</p>
+          <h1 id="hero-title">Make everyday tech work <em>better.</em></h1>
+          <p class="lede hero-copy">Clear guides, free tools, and thoughtful ideas to help you solve everyday problems and make more room for work that matters.</p>
+          <a class="text-link" href="/stories.html">Find your next read <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-art reveal" role="img" aria-label="Abstract geometric landscape in pine, moss, and warm neutral colors"><span class="art-label">Make room for good ideas</span></div>
+      </section>
 
-    <script>
-      const filters = document.querySelectorAll(".filter");
-      const articles = document.querySelectorAll(".article-card");
-      const stories = document.querySelectorAll(".story");
+      <section class="section-sm reveal" aria-labelledby="featured-title">
+        <div class="card-grid">
+          <article class="story-card featured-card">
+            <div class="card-image"><img src="/assets/featured-useful.jpg" alt="Team collaborating around a table" width="1200" height="800"></div>
+            <div class="card-copy">
+              <div class="card-meta"><span>Editor's Pick</span><span>5 min read</span></div>
+              <h3 id="featured-title"><a href="/guides/useful-small-systems.html">The quiet art of making something useful</a></h3>
+              <p>Start with a real frustration, make one small improvement, and let usefulness—not extra features—guide the work.</p>
+              <a class="text-link" href="/guides/useful-small-systems.html">Read the guide <span>→</span></a>
+            </div>
+          </article>
+          <article class="story-card">
+            <div class="card-image"><img src="/assets/human-tech.jpg" alt="Person using a laptop at a desk" width="900" height="600" loading="lazy"></div>
+            <div class="card-copy"><div class="card-meta"><span>Technology</span><span>7 min</span></div><h3><a href="/guides/human-centered-technology.html">Technology should feel more human</a></h3><p>Digital tools that respect attention, explain choices, and work in real life.</p></div>
+          </article>
+        </div>
+      </section>
 
-      filters.forEach((button) => {
-        button.addEventListener("click", () => {
-          const selected = button.dataset.filter;
-          filters.forEach((filter) => {
-            filter.setAttribute("aria-pressed", String(filter === button));
-          });
-          articles.forEach((article) => {
-            article.hidden = selected !== "all" && article.dataset.category !== selected;
-          });
-          stories.forEach((story) => {
-            story.hidden = selected !== "all" && story.dataset.category !== selected;
-          });
-        });
-      });
-    </script>
-  </body>
+      <section class="section" aria-labelledby="latest-title">
+        <div class="section-heading"><div><p class="eyebrow">Fresh from the journal</p><h2 id="latest-title">Latest stories</h2></div><a class="text-link" href="/stories.html">Browse all stories <span>→</span></a></div>
+        <div class="card-grid reveal">
+          <article class="story-card"><div class="card-image"><img src="/assets/start-small.jpg" alt="Notebook and pen ready for a creative first step" width="900" height="600" loading="lazy"></div><div class="card-copy"><div class="card-meta"><span>Creativity</span><span>6 min</span></div><h3><a href="/guides/start-small-creative-project.html">A gentler way to get started</a></h3><p>Replace the perfect plan with one small, clear, and useful action.</p></div></article>
+          <article class="story-card"><div class="card-image"><img src="/assets/small-systems.jpg" alt="Organized bright workspace" width="900" height="600" loading="lazy"></div><div class="card-copy"><div class="card-meta"><span>Ideas</span><span>8 min</span></div><h3><a href="/guides/useful-small-systems.html">What if your best work needs more space?</a></h3><p>Small systems that remove repeated friction without adding complexity.</p></div></article>
+          <article class="story-card"><div class="card-image"><img src="/assets/human-tech.jpg" alt="Laptop used for a focused digital workflow" width="900" height="600" loading="lazy"></div><div class="card-copy"><div class="card-meta"><span>Workflow</span><span>9 min</span></div><h3><a href="/guides/better-digital-workflow.html">Build a calmer digital workflow</a></h3><p>Choose fewer tools and turn everyday routines into repeatable progress.</p></div></article>
+        </div>
+      </section>
+
+      <!-- AdSense Slot: Homepage Before Tools -->
+      <section class="section" aria-labelledby="tools-title">
+        <div class="section-heading"><div><p class="eyebrow">No sign-up required</p><h2 id="tools-title">Free everyday tools</h2></div><a class="text-link" href="/tools.html">Open the tool hub <span>→</span></a></div>
+        <div class="tool-grid reveal">
+          <article class="tool-card"><span class="tool-card-icon" aria-hidden="true">Aa</span><div><h3>Password generator</h3><p>Create a long, random password locally in your browser.</p></div><a class="text-link" href="/tools.html#password-tool">Use tool <span>→</span></a></article>
+          <article class="tool-card"><span class="tool-card-icon" aria-hidden="true">16:9</span><div><h3>Aspect ratio calculator</h3><p>Find exact image dimensions from a source and target width.</p></div><a class="text-link" href="/tools.html#aspect-tool">Use tool <span>→</span></a></article>
+          <article class="tool-card"><span class="tool-card-icon" aria-hidden="true">123</span><div><h3>Text formatter</h3><p>Clean case, count words, and format text without uploading it.</p></div><a class="text-link" href="/tools.html#text-tool">Use tool <span>→</span></a></article>
+        </div>
+      </section>
+
+      <section class="section-sm reveal" aria-label="Why freesolution is free">
+        <div class="trust-strip"><div><p class="eyebrow">Built to be useful</p><h2>Good information should be easy to find.</h2></div><div class="trust-points"><div class="trust-point"><strong>Independent</strong><p>Clear, experience-led guidance.</p></div><div class="trust-point"><strong>Practical</strong><p>Actions you can try today.</p></div><div class="trust-point"><strong>Free</strong><p>Always available, no account needed.</p></div></div></div>
+      </section>
+
+      <section class="section-sm reveal" aria-labelledby="newsletter-title">
+        <div class="newsletter"><div><p class="eyebrow">Occasional, useful mail</p><h2 id="newsletter-title">One good idea for your week.</h2></div><form class="newsletter-form" novalidate><label class="skip-link" for="newsletter-email">Email address</label><input id="newsletter-email" type="email" required placeholder="you@example.com"><button type="submit">Subscribe</button></form></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">f</span><span>freesolution</span></a><p>Useful ideas and free technology tools for clearer everyday work.</p></div><div class="footer-col"><h2>Explore</h2><a href="/stories.html">Stories</a><a href="/editors-picks.html">Editor's Picks</a><a href="/tools.html">Free Tools</a></div><div class="footer-col"><h2>About</h2><a href="/about.html">Our mission</a><a href="/contact.html">Contact</a></div><div class="footer-col"><h2>Legal</h2><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/cookies.html">Cookies</a></div></div><div class="footer-bottom"><span>© 2026 freesolution. Made for curious minds.</span><span><a href="/sitemap.xml">Sitemap</a></span></div></div></footer>
+  <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search freesolution" data-search-modal><div class="search-panel"><div class="search-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.7"/></svg><input type="search" placeholder="Search guides and tools…" aria-label="Search" data-search-input><button class="icon-button" type="button" aria-label="Close search" onclick="document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))">×</button></div><div class="search-results" data-search-results></div></div></div>
+  <script src="/assets/js/main.js"></script>
+</body>
 </html>
