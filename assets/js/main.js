@@ -6,6 +6,64 @@
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   if (savedTheme === "dark" || (!savedTheme && prefersDark)) root.dataset.theme = "dark";
 
+  const primaryNav = document.querySelector(".main-nav");
+  const siteHeader = primaryNav?.closest(".site-header");
+  if (primaryNav && siteHeader) {
+    let actions = siteHeader.querySelector(".header-actions");
+    if (!actions) {
+      actions = document.createElement("div");
+      actions.className = "header-actions";
+      primaryNav.insertAdjacentElement("afterend", actions);
+    }
+    if (!actions.querySelector("[data-search-open]")) {
+      const searchButton = document.createElement("button");
+      searchButton.className = "icon-button";
+      searchButton.type = "button";
+      searchButton.setAttribute("aria-label", "Search");
+      searchButton.setAttribute("data-search-open", "");
+      searchButton.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7"/></svg>';
+      actions.appendChild(searchButton);
+    }
+    if (!actions.querySelector("[data-theme-toggle]")) {
+      const themeButton = document.createElement("button");
+      themeButton.className = "icon-button";
+      themeButton.type = "button";
+      themeButton.setAttribute("aria-label", "Switch color theme");
+      themeButton.setAttribute("data-theme-toggle", "");
+      themeButton.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2" stroke="currentColor" stroke-width="1.6"/></svg>';
+      actions.appendChild(themeButton);
+    }
+    if (!siteHeader.querySelector("[data-mobile-drawer]")) {
+      const menuButton = document.createElement("button");
+      menuButton.className = "icon-button menu-button";
+      menuButton.type = "button";
+      menuButton.setAttribute("aria-label", "Open menu");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-controls", "mobile-navigation");
+      menuButton.setAttribute("data-menu-button", "");
+      menuButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7"/></svg>';
+      actions.appendChild(menuButton);
+
+      const mobileNav = document.createElement("nav");
+      mobileNav.className = "mobile-drawer";
+      mobileNav.id = "mobile-navigation";
+      mobileNav.setAttribute("aria-label", "Mobile navigation");
+      mobileNav.setAttribute("data-mobile-drawer", "");
+      primaryNav.querySelectorAll("a").forEach((link) => mobileNav.appendChild(link.cloneNode(true)));
+      siteHeader.insertAdjacentElement("afterend", mobileNav);
+    }
+  }
+  if (!document.querySelector("[data-search-modal]")) {
+    const modal = document.createElement("div");
+    modal.className = "search-modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Search freesolution");
+    modal.setAttribute("data-search-modal", "");
+    modal.innerHTML = '<div class="search-panel"><div class="search-box"><input type="search" placeholder="Search guides and tools..." aria-label="Search" data-search-input><button class="icon-button" type="button" aria-label="Close search" data-search-close>&times;</button></div><div class="search-results" data-search-results></div></div>';
+    document.body.appendChild(modal);
+  }
+
   document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
     const updateLabel = () => button.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
     updateLabel();
@@ -54,6 +112,7 @@
     searchModal.classList.add("open");document.body.classList.add("modal-open");searchIndex=-1;
     if(searchInput){searchInput.value="";renderSearch("");setTimeout(()=>searchInput.focus(),40);}
   }
+  document.querySelectorAll("[data-search-close]").forEach((button)=>button.addEventListener("click",closeSearch));
   function renderSearch(query){
     if(!searchResults)return;
     const matches=searchData.filter(item=>(item.title+" "+item.type).toLowerCase().includes(query.toLowerCase()));
@@ -142,7 +201,7 @@
     const all=groups.join("");const values=crypto.getRandomValues(new Uint32Array(length));
     for(let i=password.length;i<length;i++)password+=all[values[i]%all.length];
     passwordOutput.textContent=password;
-    const entropy=Math.round(length*5.6);let label="Strong";let width=100;color="#98e046";
+    const entropy=Math.round(length*5.6);let label="Strong";let width=100;let color="#98e046";
     if(entropy<60){label="Good";width=72;color="#b89d43"}if(entropy<45){label="Fair";width=50;color="#b94b4b"}
     if(passwordStrength)passwordStrength.textContent=label+" · ~"+entropy+" bits";
     if(strengthBar){strengthBar.style.width=width+"%";strengthBar.style.background=color;}
