@@ -19,13 +19,18 @@
 
   const menuButton = document.querySelector("[data-menu-button]");
   const drawer = document.querySelector("[data-mobile-drawer]");
+  function setMenuOpen(open) {
+    if (!menuButton || !drawer) return;
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    drawer.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+  }
   if (menuButton && drawer) {
     menuButton.addEventListener("click", () => {
-      const open = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!open));
-      drawer.classList.toggle("open", !open);
-      document.body.classList.toggle("menu-open", !open);
+      setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
     });
+    drawer.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
   }
 
   const searchModal = document.querySelector("[data-search-modal]");
@@ -42,9 +47,10 @@
     {title:"About freesolution",url:"/about.html",type:"About"}
   ];
   let searchIndex = -1;
-  function closeSearch(){if(searchModal){searchModal.classList.remove("open");document.body.classList.remove("modal-open");menuButton?.setAttribute("aria-expanded","false");}}
+  function closeSearch(){if(searchModal){searchModal.classList.remove("open");document.body.classList.remove("modal-open");}}
   function openSearch(){
     if(!searchModal)return;
+    setMenuOpen(false);
     searchModal.classList.add("open");document.body.classList.add("modal-open");searchIndex=-1;
     if(searchInput){searchInput.value="";renderSearch("");setTimeout(()=>searchInput.focus(),40);}
   }
@@ -58,7 +64,7 @@
   if(searchInput)searchInput.addEventListener("input",()=>{searchIndex=-1;renderSearch(searchInput.value)});
   document.addEventListener("keydown",event=>{
     if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()=="k"){event.preventDefault();openSearch();}
-    if(event.key==="Escape")closeSearch();
+    if(event.key==="Escape"){closeSearch();setMenuOpen(false);}
     if(searchModal?.classList.contains("open")&&["ArrowDown","ArrowUp","Enter"].includes(event.key)){
       const visible=searchResults?.querySelectorAll(".search-result")||[];
       if(!visible.length)return;
