@@ -276,13 +276,36 @@
 
   const contactForm=document.querySelector("[data-contact-form]");
   if(contactForm){
-    contactForm.addEventListener("submit",event=>{
+    const submitButton=contactForm.querySelector('button[type="submit"]');
+    const formStatus=contactForm.querySelector("[data-form-status]");
+    contactForm.addEventListener("submit",async event=>{
       event.preventDefault();let valid=true;
       contactForm.querySelectorAll("[required]").forEach(field=>{const ok=field.checkValidity();field.classList.toggle("field-error",!ok);valid=valid&&ok;});
-      if(!valid){contactForm.reportValidity();document.querySelector("[data-form-status]").textContent="Please complete the marked fields.";return;}
-      const data=new FormData(contactForm);const subject=encodeURIComponent("freesolution contact: "+data.get("subject"));
-      const body=encodeURIComponent("Name: "+data.get("name")+"\nEmail: "+data.get("email")+"\n\n"+data.get("message"));
-      document.querySelector("[data-form-status]").textContent="Opening your email application…";window.location.href="mailto:contact@freesolution.tech?subject="+subject+"&body="+body;
+      if(!valid){contactForm.reportValidity();formStatus.className="form-status error";formStatus.textContent="Please complete the marked fields.";return;}
+      submitButton.disabled=true;submitButton.textContent="Sending...";
+      formStatus.className="form-status";formStatus.textContent="Sending...";
+      try{
+        const response=await fetch("https://api.web3forms.com/submit",{
+          method:"POST",
+          headers:{"Content-Type":"application/json","Accept":"application/json"},
+          body:JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+        });
+        const result=await response.json();
+        if(!response.ok||!result.success)throw new Error(result.message||"The form service rejected the message.");
+        formStatus.className="form-status success";
+        formStatus.textContent="Message sent! We'll reply within 3–5 business days.";
+        contactForm.reset();
+      }catch(error){
+        console.error("Contact form submission failed:",error);
+        formStatus.className="form-status error";
+        formStatus.textContent="We couldn't send your message. Please email ";
+        const fallback=document.createElement("a");
+        fallback.href="mailto:contact@freesolution.tech";
+        fallback.textContent="contact@freesolution.tech";
+        formStatus.append(fallback,".");
+      }finally{
+        submitButton.disabled=false;submitButton.textContent="Send message";
+      }
     });
   }
 
