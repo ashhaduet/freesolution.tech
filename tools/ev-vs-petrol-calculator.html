@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#fbfbf9">
+<title>EV vs Petrol Cost Estimator (Multi-Currency) | freesolution.tech</title>
+<meta name="description" content="Compare EV and petrol running costs in your currency. Estimate energy cost per distance, monthly savings, ownership costs, and EV break-even time with our tool.">
+<link rel="canonical" href="https://freesolution.tech/tools/ev-vs-petrol-calculator.html">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="EV vs Petrol Cost Estimator (Multi-Currency) | freesolution.tech">
+<meta property="og:description" content="Compare EV and petrol energy costs and ownership savings using your local currency and driving habits.">
+<meta property="og:url" content="https://freesolution.tech/tools/ev-vs-petrol-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://freesolution.tech/images/ev-vs-petrol-2026-thumbnail.webp">
+<meta property="og:site_name" content="freesolution.tech">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EV vs Petrol Cost Estimator (Multi-Currency) | freesolution.tech">
+<meta name="twitter:description" content="Compare EV and petrol costs in your currency, including energy per distance, running savings, and break-even estimates.">
+<meta name="twitter:image" content="https://freesolution.tech/images/ev-vs-petrol-2026-thumbnail.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;family=Newsreader:opsz,wght@400..700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+.estimator-hero{max-width:900px;padding-block:clamp(3.5rem,8vw,6rem) 2rem}
+.quick-answer{margin:1.5rem 0;padding:1.25rem 1.5rem;border-left:4px solid var(--lime);background:var(--soft)}
+.quick-answer strong{display:block;margin-bottom:.3rem}
+.quick-answer p{margin:0;color:var(--ink);line-height:1.7}
+.intro-link,.article-cta{margin:1.5rem 0;padding:1.25rem 1.5rem;border:1px solid var(--border);background:var(--surface)}
+.estimator{display:grid;gap:1.25rem;margin-bottom:3rem}
+.estimator-section{padding:clamp(1.1rem,3vw,2rem);border:1px solid var(--border);background:var(--surface);min-width:0}
+.estimator-section h2{margin-bottom:.5rem}
+.step-label{margin:0 0 .35rem;color:var(--pine-muted);font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.section-help,.field-hint{color:var(--text);font-size:.85rem}
+.input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
+.input-control{min-width:0}
+.input-control input,.input-control select{width:100%;min-width:0;min-height:48px;padding:.7rem;border:1px solid var(--border);border-radius:2px;background:var(--canvas);color:var(--ink);font-size:16px}
+.input-control label{font-size:.82rem;font-weight:800}
+.unit-note{margin:-.6rem 0 1rem;color:var(--text);font-size:.78rem}
+.results-heading{margin:0}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1.2rem}
+.result-card{min-width:0;padding:1rem;border:1px solid var(--border);background:var(--canvas)}
+.result-card h3{margin:0 0 .5rem;font-family:var(--sans);font-size:.95rem;font-weight:800;letter-spacing:0}
+.result-card p{margin:.35rem 0;color:var(--text);font-size:.86rem}
+.result-value{display:block;color:var(--ink);font-family:var(--mono);font-size:clamp(1.15rem,3vw,1.65rem);font-weight:700;overflow-wrap:anywhere}
+.result-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:.8rem}
+.winner-banner{margin:1rem 0 0;padding:1rem;background:var(--soft);border-left:4px solid var(--lime);font-weight:700}
+.chart-set{display:grid;gap:.8rem;margin-top:1.4rem}
+.bar-row{display:grid;grid-template-columns:minmax(95px,1fr) minmax(0,3fr) minmax(70px,.8fr);gap:.65rem;align-items:center;font-size:.8rem}
+.bar-track{height:14px;overflow:hidden;background:var(--soft)}
+.bar-fill{height:100%;min-width:2px;background:var(--pine);transition:width .2s}
+.bar-fill.ev{background:var(--lime)}
+.chart-legend{display:flex;flex-wrap:wrap;gap:1rem;color:var(--text);font-size:.78rem}
+.chart-legend span::before{display:inline-block;width:.7rem;height:.7rem;margin-right:.4rem;background:var(--lime);content:""}
+.chart-legend span+span::before{background:var(--pine)}
+.action-row{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.3rem}
+.action-row button{font:inherit}
+.article-copy{max-width:850px;margin:0 auto}
+.article-copy h2{margin:2.5rem 0 1rem}
+.article-copy h3{margin:1.5rem 0 .5rem;font-family:var(--sans);font-size:1.08rem;font-weight:800;letter-spacing:0}
+.article-copy p,.article-copy li{color:var(--text);line-height:1.8}
+.article-copy ul{padding-left:1.3rem}
+.comparison-table{min-width:700px}
+.table-responsive{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.faq-list{margin-top:2.5rem}
+.faq-list h2{margin-bottom:1rem}
+.faq-list details{padding:1rem 0;border-top:1px solid var(--border)}
+.faq-list summary{font-weight:800;cursor:pointer}
+.faq-list details p{margin:.7rem 0 0;color:var(--text)}
+@media(max-width:560px){.input-grid,.result-grid,.result-details{grid-template-columns:minmax(0,1fr)}.bar-row{grid-template-columns:75px minmax(0,1fr) 64px;gap:.45rem;font-size:.72rem}.estimator-section{padding:1rem}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"EV vs Petrol Cost Estimator","url":"https://freesolution.tech/tools/ev-vs-petrol-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free client-side EV versus petrol estimator for comparing energy costs, ownership running costs, and break-even time across eight currencies."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does this EV vs petrol cost estimator calculate cost per kilometre?","acceptedAnswer":{"@type":"Answer","text":"EV energy cost per kilometre is electricity price per kWh divided by kilometres driven per kWh. Petrol cost per kilometre is petrol price per litre divided by kilometres per litre. The entered distance is converted where necessary."}},
+{"@type":"Question","name":"Are the EV savings guaranteed for every driver?","acceptedAnswer":{"@type":"Answer","text":"No. Results use your inputs and estimates for energy, maintenance, and insurance. Actual tariffs, charging losses, driving conditions, vehicle prices, financing, tax, and resale value can change the result."}},
+{"@type":"Question","name":"Does the calculator include the purchase price or EV battery replacement?","acceptedAnswer":{"@type":"Answer","text":"Purchase price is only included in the optional break-even estimate as an entered EV price difference. The calculator does not forecast financing, resale value, battery replacement, taxes, or charging equipment."}},
+{"@type":"Question","name":"Can I compare costs when I drive in miles?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose miles and daily or monthly driving. The calculator converts distance to kilometres internally and displays cost per mile while using the supplied vehicle efficiencies."}}
+]},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freesolution.tech/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://freesolution.tech/tools.html"},{"@type":"ListItem","position":3,"name":"EV vs Petrol Cost Estimator","item":"https://freesolution.tech/tools/ev-vs-petrol-calculator.html"}]}
+]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="freesolution home"><span class="brand-mark" aria-hidden="true">f</span><span>freesolution</span></a><nav class="main-nav" aria-label="Primary navigation"><a href="/stories.html">Stories</a><a href="/editors-picks.html">Editor's Picks</a><a href="/tools.html" aria-current="page">Free Tools</a><a href="/about.html">About</a></nav><div class="header-actions"><button class="icon-button" type="button" aria-label="Search" data-search-open><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7"/></svg></button><button class="icon-button" type="button" aria-label="Switch color theme" data-theme-toggle><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="icon-button menu-button" type="button" aria-label="Open menu" aria-expanded="false" data-menu-button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7"/></svg></button></div></div></header>
+<nav class="mobile-drawer" aria-label="Mobile navigation" data-mobile-drawer><a href="/stories.html">Stories</a><a href="/editors-picks.html">Editor's Picks</a><a href="/tools.html">Free Tools</a><a href="/about.html">About</a></nav>
+<main id="main-content"><div class="container">
+<header class="estimator-hero">
+<p class="eyebrow">Private, in-browser car ownership tool</p>
+<h1>EV vs Petrol Cost Estimator</h1>
+<aside class="quick-answer" aria-label="Quick answer"><strong>Quick answer</strong><p>An EV usually saves on running costs when its electricity cost per kilometre, plus any extra insurance and maintenance, is lower than petrol. Home charging and high annual mileage strengthen the case; a higher purchase price can still delay or prevent break-even.</p></aside>
+<p class="lede">Compare electric and petrol running costs with your local prices, driving distance, and vehicle efficiency. Start with currency, enter your typical use, then add optional ownership costs for a more useful break-even estimate.</p>
+<div class="intro-link"><strong>Want the bigger picture?</strong> <a class="text-link" href="/blog/ev-vs-petrol-vehicles-worth-it-2026.html">Read our full EV vs Petrol 2026 debate &amp; real-world numbers breakdown <span aria-hidden="true">&rarr;</span></a></div>
+</header>
+<section class="estimator" aria-label="EV versus petrol cost calculator">
+<section class="estimator-section" aria-labelledby="step-one"><p class="step-label">Step 1 · Start here</p><h2 id="step-one">Choose your currency</h2><div class="input-grid"><div class="input-control"><label for="currency">Currency and example rates</label><select id="currency"><option value="PKR">PKR (Rs)</option><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option><option value="AED">AED (د.إ)</option><option value="INR">INR (₹)</option><option value="CAD">CAD ($)</option><option value="AUD">AUD ($)</option></select></div></div><p class="field-hint">Changing currency applies illustrative local energy and fuel defaults. Replace them with local prices; enter optional ownership amounts in the selected currency too.</p></section>
+<section class="estimator-section" aria-labelledby="step-two"><p class="step-label">Step 2 · Your daily costs</p><h2 id="step-two">Energy, fuel &amp; driving</h2><div class="input-grid">
+<div class="input-control"><label for="electricity-rate">Electricity rate per unit (<span data-currency-code>PKR</span>/kWh)</label><input id="electricity-rate" type="number" min="0" step="any" inputmode="decimal" value="55"></div>
+<div class="input-control"><label for="petrol-price">Petrol price per 1 liter (<span data-currency-code>PKR</span>/L)</label><input id="petrol-price" type="number" min="0" step="any" inputmode="decimal" value="275"></div>
+<div class="input-control"><label for="distance">Distance driven</label><input id="distance" type="number" min="0" step="any" inputmode="decimal" value="40"></div>
+<div class="input-control"><label for="distance-period">Distance frequency</label><select id="distance-period"><option value="daily">Per day</option><option value="monthly" selected>Per month</option></select></div>
+<div class="input-control"><label for="distance-unit">Distance unit</label><select id="distance-unit"><option value="km" selected>Kilometres (km)</option><option value="mi">Miles</option></select></div>
+<div class="input-control"><label for="ev-efficiency">EV efficiency (km per kWh)</label><input id="ev-efficiency" type="number" min="0.01" step="any" inputmode="decimal" value="6.5"><p class="unit-note">Typical car: about 6.5 km/kWh (15.4 kWh/100 km).</p></div>
+<div class="input-control"><label for="petrol-efficiency">Petrol efficiency (km per liter)</label><input id="petrol-efficiency" type="number" min="0.01" step="any" inputmode="decimal" value="14"><p class="unit-note">Typical car: about 14 km/L. Real economy varies.</p></div>
+</div><p class="field-hint">1 electricity unit = 1 kWh. Use the vehicle’s real-world efficiency if available; the distance display can be kilometres or miles.</p></section>
+<details class="estimator-section" id="advanced"><summary><span class="step-label">Optional · Advanced Buyer Comparison</span><strong>Include upkeep, insurance &amp; purchase price difference</strong></summary><p class="section-help">Use annual estimates for both cars. Enter the extra upfront price of the EV as a positive amount.</p><div class="input-grid">
+<div class="input-control"><label for="ev-maintenance">EV annual maintenance (<span data-currency-code>PKR</span>)</label><input id="ev-maintenance" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+<div class="input-control"><label for="petrol-maintenance">Petrol annual maintenance (<span data-currency-code>PKR</span>)</label><input id="petrol-maintenance" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+<div class="input-control"><label for="ev-insurance">EV annual insurance (<span data-currency-code>PKR</span>)</label><input id="ev-insurance" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+<div class="input-control"><label for="petrol-insurance">Petrol annual insurance (<span data-currency-code>PKR</span>)</label><input id="petrol-insurance" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+<div class="input-control"><label for="purchase-difference">EV purchase price difference (<span data-currency-code>PKR</span>)</label><input id="purchase-difference" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit-note">EV price minus petrol car price.</p></div>
+</div></details>
+<section class="estimator-section" aria-labelledby="results-title">
+<p class="step-label">Step 3 · Compare the result</p><h2 id="results-title">Your cost comparison</h2>
+<div class="result-grid"><article class="result-card"><h3>Electric vehicle</h3><span class="result-value" id="ev-cost-unit">—</span><p>Energy cost per <span data-distance-label>km</span></p><p>Monthly energy: <strong id="ev-monthly-energy">—</strong></p><p>Monthly running cost: <strong id="ev-monthly-running">—</strong></p></article>
+<article class="result-card"><h3>Petrol vehicle</h3><span class="result-value" id="petrol-cost-unit">—</span><p>Fuel cost per <span data-distance-label>km</span></p><p>Monthly fuel: <strong id="petrol-monthly-energy">—</strong></p><p>Monthly running cost: <strong id="petrol-monthly-running">—</strong></p></article></div>
+<div class="result-details"><article class="result-card"><h3>Yearly running-cost savings</h3><span class="result-value" id="yearly-savings">—</span><p>Includes the maintenance and insurance estimates above.</p></article><article class="result-card"><h3>5-year &amp; 10-year savings</h3><p>5 years: <strong id="five-year-savings">—</strong></p><p>10 years: <strong id="ten-year-savings">—</strong></p><p>Before purchase price, financing, resale, tax, or charging equipment.</p></article><article class="result-card"><h3>EV break-even estimate</h3><span class="result-value" id="break-even">Add price difference</span><p id="break-even-note">Open Advanced Buyer Comparison to enter an upfront EV premium.</p></article><article class="result-card"><h3>Running costs at a glance</h3><p>Monthly totals and 5-year running costs (no upfront purchase).</p><div class="chart-set" role="img" aria-label="Bar chart comparing EV and petrol monthly and five-year running costs"><div class="bar-row"><span>Monthly EV</span><div class="bar-track"><div class="bar-fill ev" id="monthly-ev-bar"></div></div><strong id="monthly-ev-label">—</strong></div><div class="bar-row"><span>Monthly petrol</span><div class="bar-track"><div class="bar-fill" id="monthly-petrol-bar"></div></div><strong id="monthly-petrol-label">—</strong></div><div class="bar-row"><span>5-year EV</span><div class="bar-track"><div class="bar-fill ev" id="five-ev-bar"></div></div><strong id="five-ev-label">—</strong></div><div class="bar-row"><span>5-year petrol</span><div class="bar-track"><div class="bar-fill" id="five-petrol-bar"></div></div><strong id="five-petrol-label">—</strong></div></div><div class="chart-legend"><span>EV</span><span>Petrol</span></div></article></div>
+<p class="winner-banner" id="winner" role="status">Enter your costs and driving distance to compare.</p>
+<div class="action-row"><button class="button secondary" id="reset" type="button">Reset Defaults</button><button class="button" id="copy-result" type="button">Copy Result Summary</button><span id="copy-status" role="status" aria-live="polite"></span></div>
+</section>
+<aside class="article-cta"><strong>Still weighing the trade-offs?</strong><p>Read our <a href="/blog/ev-vs-petrol-vehicles-worth-it-2026.html">full EV vs Petrol 2026 debate and real-world numbers</a> for the context behind the calculator.</p></aside>
+</section>
+<article class="article-copy">
+<section aria-labelledby="how-it-works"><h2 id="how-it-works">How This EV vs Petrol Cost Estimator Works</h2>
+<p>This estimator compares energy needed to cover the same distance and scales the cost to your monthly and annual driving. It is a planning estimate, not a quote: tariffs, fuel prices, weather, charging losses, and driving style affect real bills. Enter local prices and efficiencies for the specific cars.</p>
+<p>This EV vs petrol calculator reports electric vs petrol cost per km (or per mile) and compares any EV premium with projected operating savings. Its EV vs gas break even calculator estimate is a simple payback calculation, not a guarantee.</p>
+<p><strong>EV cost per km = electricity price per kWh ÷ EV efficiency in km per kWh.</strong> At Rs 55/kWh and 6.5 km/kWh, that is about Rs 8.46/km before charging losses. <strong>Petrol cost per km = petrol price per litre ÷ petrol efficiency in km per litre.</strong> At Rs 275/L and 14 km/L, petrol costs about Rs 19.64/km. For miles, distance is converted internally and unit costs are shown per mile.</p>
+<p>Monthly energy cost equals cost per kilometre times monthly kilometres; daily distance is multiplied by 30. Annual savings subtract EV energy, maintenance, and insurance from petrol costs. Five- and ten-year savings multiply that yearly difference. Break-even divides an EV purchase premium by positive yearly savings. This simple estimate excludes financing, resale, taxes, battery replacement, charger installation, and price changes.</p>
+</section>
+<section aria-labelledby="ev-pros-cons"><h2 id="ev-pros-cons">Pros &amp; Cons of Buying an Electric Vehicle (EV)</h2>
+<h3>Potential advantages</h3><ul><li><strong>Home-charging savings:</strong> A favorable residential tariff can lower cost per kilometre, depending on your rate and charging access.</li><li><strong>Fewer routine service items:</strong> No engine oil changes; regenerative braking can reduce brake wear. Tyres, suspension, filters, and inspections still need care.</li><li><strong>Quiet, responsive drive:</strong> Smooth, immediate power is useful in city traffic.</li><li><strong>Convenient routine:</strong> Home charging can mean starting each commute with a charged battery if you have suitable parking.</li></ul>
+<h3>Important drawbacks</h3><ul><li><strong>Higher upfront price:</strong> A premium may take years to recover and may not break even for low-mileage drivers.</li><li><strong>Public charging constraints:</strong> Reliability, queues, charger speed, and public rates vary. Frequent fast charging can reduce savings.</li><li><strong>Trip planning:</strong> Cold weather and motorway speeds can reduce range, so longer trips need planning.</li><li><strong>Battery and resale uncertainty:</strong> Warranty, battery health, replacement costs, and used-EV demand affect resale; replacement is not inevitable.</li></ul>
+</section>
+<section aria-labelledby="petrol-pros-cons"><h2 id="petrol-pros-cons">Pros &amp; Cons of Buying a Petrol Vehicle</h2>
+<h3>Potential advantages</h3><ul><li><strong>Lower entry cost:</strong> Comparable petrol models may cost less to buy, especially used.</li><li><strong>Quick refueling:</strong> Broad station coverage makes filling up fast in many regions.</li><li><strong>Familiar service network:</strong> Mechanics, parts, and repair experience are widely available.</li><li><strong>Flexible travel:</strong> Established fuel networks simplify long trips without charging stops.</li></ul>
+<h3>Important drawbacks</h3><ul><li><strong>Fuel costs:</strong> Consumption and volatile pump prices make high-mileage driving costly.</li><li><strong>Regular engine servicing:</strong> Oil, filters, plugs, belts, and exhaust components need maintenance.</li><li><strong>More moving parts:</strong> Engine and transmission wear can mean repairs as a car ages.</li><li><strong>Emissions:</strong> Petrol cars produce tailpipe greenhouse gases and pollutants; local rules can affect convenience and cost.</li></ul>
+</section>
+<section aria-labelledby="comparison"><h2 id="comparison">EV vs Petrol Pros and Cons: Quick Comparison</h2><div class="table-responsive" role="region" aria-label="EV and petrol vehicle pros and cons comparison" tabindex="0"><table class="comparison-table"><thead><tr><th>Buyer factor</th><th>Electric vehicle</th><th>Petrol vehicle</th></tr></thead><tbody><tr><th>Energy</th><td>Often lower cost with affordable home charging</td><td>Simple access, but fuel price and consumption drive cost</td></tr><tr><th>Maintenance</th><td>Fewer engine service items; tyres and chassis still need care</td><td>Regular engine servicing and more powertrain components</td></tr><tr><th>Daily convenience</th><td>Easy when home charging is practical</td><td>Fast refueling and broad station access</td></tr><tr><th>Upfront / resale</th><td>Premium, battery health, and resale are model-specific</td><td>Often broad used-market choice and familiar valuations</td></tr><tr><th>Best fit</th><td>Predictable routes, regular charging, high annual mileage</td><td>Limited charging access or frequent remote travel</td></tr></tbody></table></div></section>
+<section aria-labelledby="buyer-checklist"><h2 id="buyer-checklist">Which One Should You Buy? (Quick Buyer Checklist)</h2><p>City commuters with home charging, predictable routes, and higher annual mileage often have the clearest EV case. Check your tariff, installation cost, winter range, and backup chargers. Lower mileage can make recovering the purchase premium take longer.</p><p>Without home charging, highway drivers should check route charger reliability, pricing, queues, and range at motorway speeds. If charging adds cost or stress, petrol or hybrid may fit better. Compare real insurance quotes and used values for the exact models.</p><p>Ask: Where will I charge? How far do I drive each year? What are my real energy, fuel, and insurance prices? How long will I keep the car? Can likely savings repay the EV premium? Use local evidence, not a universal winner.</p></section>
+<section class="faq-list" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">EV vs Petrol Cost Estimator FAQ</h2>
+<details><summary>How does this EV vs petrol cost estimator calculate cost per kilometre?</summary><p>EV energy cost per kilometre is electricity price per kWh divided by kilometres driven per kWh. Petrol cost per kilometre is petrol price per litre divided by kilometres per litre. The entered distance is converted where necessary.</p></details>
+<details><summary>Are the EV savings guaranteed for every driver?</summary><p>No. Results use your inputs and estimates for energy, maintenance, and insurance. Actual tariffs, charging losses, driving conditions, vehicle prices, financing, tax, and resale value can change the result.</p></details>
+<details><summary>Does the calculator include the purchase price or EV battery replacement?</summary><p>Purchase price is only included in the optional break-even estimate as an entered EV price difference. The calculator does not forecast financing, resale value, battery replacement, taxes, or charging equipment.</p></details>
+<details><summary>Can I compare costs when I drive in miles?</summary><p>Yes. Choose miles and daily or monthly driving. The calculator converts distance to kilometres internally and displays cost per mile while using the supplied vehicle efficiencies.</p></details>
+</section>
+</article>
+</div></main>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">f</span><span>freesolution</span></a><p>Independent guides and private browser tools for clearer everyday technology.</p></div><div class="footer-col"><h2>Explore</h2><a href="/stories.html">Stories</a><a href="/editors-picks.html">Editor's Picks</a><a href="/tools.html">Free Tools</a></div><div class="footer-col"><h2>About</h2><a href="/about.html">Editorial mission</a><a href="/contact.html">Contact</a></div><div class="footer-col"><h2>Legal</h2><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html">Disclaimer</a><a href="/cookies.html">Cookies</a></div></div><div class="footer-bottom"><span>&copy; 2026 freesolution.</span><span><a href="/sitemap.xml">Sitemap</a></span></div></div></footer>
+<div class="search-modal" role="dialog" aria-modal="true" aria-label="Search freesolution" data-search-modal><div class="search-panel"><div class="search-box"><span class="mono"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7"/></svg></span><input type="search" placeholder="Search guides and tools&hellip;" aria-label="Search" data-search-input><button class="icon-button" type="button" aria-label="Close search" onclick="document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))">&times;</button></div><div class="search-results" data-search-results></div></div></div>
+<script src="/assets/js/main.js"></script>
+<script>
+(() => {
+  "use strict";
+  const defaults = {
+    PKR:{symbol:"Rs",electricity:55,petrol:275}, USD:{symbol:"$",electricity:.18,petrol:.90},
+    GBP:{symbol:"£",electricity:.28,petrol:1.50}, EUR:{symbol:"€",electricity:.25,petrol:1.70},
+    AED:{symbol:"د.إ",electricity:.30,petrol:3.00}, INR:{symbol:"₹",electricity:8,petrol:105},
+    CAD:{symbol:"$",electricity:.14,petrol:1.60}, AUD:{symbol:"$",electricity:.30,petrol:1.90}
+  };
+  const byId = (id) => document.getElementById(id);
+  const fields = ["electricity-rate","petrol-price","distance","distance-period","distance-unit","ev-efficiency","petrol-efficiency","ev-maintenance","petrol-maintenance","ev-insurance","petrol-insurance","purchase-difference"].map(byId);
+  const currency = byId("currency");
+  const numeric = (id) => {
+    const field=byId(id);
+    if (!field || field.value.trim()==="") return 0;
+    const value=Number(field.value);
+    return Number.isFinite(value)&&value>=0?value:0;
+  };
+  const money = (value) => {
+    const code=currency.value, symbol=defaults[code].symbol;
+    const safeValue=Number.isFinite(value)?value:0;
+    const amount=new Intl.NumberFormat(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}).format(Math.abs(safeValue));
+    return (safeValue<0?"-":"")+symbol+(code==="PKR"||code==="AED"?" ":"")+amount;
+  };
+  const setText = (id,value) => { byId(id).textContent=value; };
+  const setBar = (id,value,max) => { byId(id).style.width=(max>0?Math.max(0,Math.min(100,value/max*100)):0)+"%"; };
+  function update() {
+    const distance=numeric("distance"), evEfficiency=numeric("ev-efficiency"), petrolEfficiency=numeric("petrol-efficiency");
+    const unit=byId("distance-unit").value, period=byId("distance-period").value;
+    const kmPerEntered=unit==="mi"?1.609344:1;
+    const kmPerMonth=distance*kmPerEntered*(period==="daily"?30:1);
+    const displayUnit=unit==="mi"?"mile":"km";
+    document.querySelectorAll("[data-distance-label]").forEach(node=>node.textContent=displayUnit);
+    const electricity=numeric("electricity-rate"), petrol=numeric("petrol-price");
+    const evPerKm=evEfficiency>0?electricity/evEfficiency:0;
+    const petrolPerKm=petrolEfficiency>0?petrol/petrolEfficiency:0;
+    const perUnit=unit==="mi"?1.609344:1;
+    const evEnergy=evPerKm*kmPerMonth, petrolEnergy=petrolPerKm*kmPerMonth;
+    const evAnnualOther=numeric("ev-maintenance")+numeric("ev-insurance");
+    const petrolAnnualOther=numeric("petrol-maintenance")+numeric("petrol-insurance");
+    const evMonthly=evEnergy+evAnnualOther/12, petrolMonthly=petrolEnergy+petrolAnnualOther/12;
+    const yearlySavings=(petrolPerKm-evPerKm)*kmPerMonth*12+petrolAnnualOther-evAnnualOther;
+    setText("ev-cost-unit",money(evPerKm*perUnit)); setText("petrol-cost-unit",money(petrolPerKm*perUnit));
+    setText("ev-monthly-energy",money(evEnergy)); setText("petrol-monthly-energy",money(petrolEnergy));
+    setText("ev-monthly-running",money(evMonthly)); setText("petrol-monthly-running",money(petrolMonthly));
+    setText("yearly-savings",money(yearlySavings)); setText("five-year-savings",money(yearlySavings*5)); setText("ten-year-savings",money(yearlySavings*10));
+    const premium=numeric("purchase-difference");
+    if(premium===0){setText("break-even","Add price difference");setText("break-even-note","Open Advanced Buyer Comparison to enter an upfront EV premium.");}
+    else if(yearlySavings>0){setText("break-even",(premium/yearlySavings).toFixed(1)+" years");setText("break-even-note","Simple payback: EV price premium divided by yearly running-cost savings.");}
+    else{setText("break-even","No break-even");setText("break-even-note","With these inputs, EV running costs are not lower, so the premium is not repaid.");}
+    const maxMonthly=Math.max(evMonthly,petrolMonthly),ev5=evMonthly*60,petrol5=petrolMonthly*60,maxFive=Math.max(ev5,petrol5);
+    setBar("monthly-ev-bar",evMonthly,maxMonthly);setBar("monthly-petrol-bar",petrolMonthly,maxMonthly);
+    setBar("five-ev-bar",ev5,maxFive);setBar("five-petrol-bar",petrol5,maxFive);
+    setText("monthly-ev-label",money(evMonthly));setText("monthly-petrol-label",money(petrolMonthly));
+    setText("five-ev-label",money(ev5));setText("five-petrol-label",money(petrol5));
+    const winner=byId("winner");
+    if(distance<=0||evEfficiency<=0||petrolEfficiency<=0){winner.textContent="Enter a positive driving distance and vehicle efficiencies to see your comparison.";}
+    else if(yearlySavings>0){
+      let energyComparison="energy costs are similar to petrol.";
+      if(petrolPerKm>0&&evPerKm<petrolPerKm) energyComparison="energy cost is about "+((petrolPerKm-evPerKm)/petrolPerKm*100).toFixed(0)+"% lower than petrol.";
+      else if(petrolPerKm>0&&evPerKm>petrolPerKm) energyComparison="energy cost is about "+((evPerKm-petrolPerKm)/petrolPerKm*100).toFixed(0)+"% higher than petrol, but estimated upkeep/insurance savings offset it.";
+      winner.textContent="An EV saves "+money(yearlySavings/12)+" per month on estimated running costs — "+energyComparison;
+    }
+    else if(yearlySavings<0){winner.textContent="With these inputs, petrol costs less overall by about "+money(Math.abs(yearlySavings)/12)+" per month, including your maintenance and insurance estimates.";}
+    else{winner.textContent="With these inputs, estimated annual running costs are about the same. Check your assumptions and local quotes.";}
+  }
+  function applyCurrencyDefaults() {
+    const selected=defaults[currency.value];
+    byId("electricity-rate").value=selected.electricity;
+    byId("petrol-price").value=selected.petrol;
+    document.querySelectorAll("[data-currency-code]").forEach(node=>node.textContent=currency.value);
+    update();
+  }
+  currency.addEventListener("change",applyCurrencyDefaults);
+  fields.forEach(field=>field.addEventListener("input",update));
+  fields.forEach(field=>field.addEventListener("change",update));
+  byId("reset").addEventListener("click",()=>{
+    currency.value="PKR";byId("electricity-rate").value=55;byId("petrol-price").value=275;
+    byId("distance").value=40;byId("distance-period").value="monthly";byId("distance-unit").value="km";
+    byId("ev-efficiency").value=6.5;byId("petrol-efficiency").value=14;
+    ["ev-maintenance","petrol-maintenance","ev-insurance","petrol-insurance","purchase-difference"].forEach(id=>byId(id).value=0);
+    document.querySelectorAll("[data-currency-code]").forEach(node=>node.textContent="PKR");
+    byId("copy-status").textContent="";update();
+  });
+  byId("copy-result").addEventListener("click",async(event)=>{
+    const button=event.currentTarget, status=byId("copy-status");
+    const summary="EV vs Petrol Cost Estimator ("+currency.value+")\n"+
+      "Cost per "+byId("distance-unit").value+": EV "+byId("ev-cost-unit").textContent+"; petrol "+byId("petrol-cost-unit").textContent+"\n"+
+      "Estimated yearly running-cost savings: "+byId("yearly-savings").textContent+"\n"+
+      "5-year savings: "+byId("five-year-savings").textContent+"; 10-year savings: "+byId("ten-year-savings").textContent+"\n"+
+      "Break-even: "+byId("break-even").textContent+"\n"+byId("winner").textContent;
+    try {
+      if(navigator.clipboard&&window.isSecureContext) await navigator.clipboard.writeText(summary);
+      else {
+        const temporary=document.createElement("textarea");temporary.value=summary;temporary.setAttribute("readonly","");temporary.style.position="fixed";temporary.style.opacity="0";document.body.appendChild(temporary);temporary.select();
+        const copied=document.execCommand("copy");temporary.remove();if(!copied)throw new Error("Clipboard copy was denied.");
+      }
+      status.textContent="Copied!";button.textContent="Copied!";
+      window.setTimeout(()=>{status.textContent="";button.textContent="Copy Result Summary";},1600);
+    } catch(error) {status.textContent="Unable to copy. Select and copy the result manually.";}
+  });
+  update();
+})();
+</script>
+</body>
+</html>

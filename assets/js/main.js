@@ -99,6 +99,7 @@
     {title:"Passkeys and 2FA Account Security",url:"/guides/passkeys-2fa-security.html",type:"Security"},
     {title:"AI Security Breaches in Big Tech 2026",url:"/blog/ai-security-breaches-big-tech-2026.html",type:"AI Security"},
     {title:"EV vs Petrol Vehicles: 2026 Cost Debate",url:"/blog/ev-vs-petrol-vehicles-worth-it-2026.html",type:"Transportation"},
+    {title:"EV vs Petrol Cost Estimator",url:"/tools/ev-vs-petrol-calculator.html",type:"Tools"},
     {title:"Build a Fast Static Website for Free",url:"/guides/free-static-website.html",type:"Web & Code"},
     {title:"Practical AI Prompt Engineering",url:"/guides/practical-ai-prompt-engineering.html",type:"AI Workflows"},
     {title:"Free Everyday Tools",url:"/tools.html",type:"Tools"},
