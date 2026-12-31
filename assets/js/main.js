@@ -33,25 +33,30 @@
       themeButton.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2" stroke="currentColor" stroke-width="1.6"/></svg>';
       actions.appendChild(themeButton);
     }
-    if (!document.querySelector("[data-mobile-drawer]")) {
-      const menuButton = document.createElement("button");
-      menuButton.className = "icon-button menu-button";
-      menuButton.type = "button";
-      menuButton.setAttribute("aria-label", "Open menu");
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-controls", "mobile-navigation");
-      menuButton.setAttribute("data-menu-button", "");
-      menuButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7"/></svg>';
-      actions.appendChild(menuButton);
-
-      const mobileNav = document.createElement("nav");
+    let mobileNav = document.querySelector("[data-mobile-drawer]");
+    if (!mobileNav) {
+      mobileNav = document.createElement("nav");
       mobileNav.className = "mobile-drawer";
-      mobileNav.id = "mobile-navigation";
-      mobileNav.setAttribute("aria-label", "Mobile navigation");
-      mobileNav.setAttribute("data-mobile-drawer", "");
-      primaryNav.querySelectorAll("a").forEach((link) => mobileNav.appendChild(link.cloneNode(true)));
       siteHeader.insertAdjacentElement("afterend", mobileNav);
     }
+    mobileNav.id = "mobile-navigation";
+    mobileNav.setAttribute("aria-label", "Mobile navigation");
+    mobileNav.setAttribute("data-mobile-drawer", "");
+    mobileNav.innerHTML = "";
+    primaryNav.querySelectorAll("a").forEach((link) => mobileNav.appendChild(link.cloneNode(true)));
+
+    let menuToggle = actions.querySelector("[data-menu-button]");
+    if (!menuToggle) {
+      menuToggle = document.createElement("button");
+      menuToggle.className = "icon-button menu-button";
+      menuToggle.type = "button";
+      menuToggle.setAttribute("data-menu-button", "");
+      menuToggle.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7"/></svg>';
+      actions.appendChild(menuToggle);
+    }
+    menuToggle.setAttribute("aria-label", "Open menu");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-controls", mobileNav.id);
   }
   if (!document.querySelector("[data-search-modal]")) {
     const modal = document.createElement("div");
@@ -164,6 +169,13 @@
     entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");revealObserver.unobserve(entry.target);}});
   },{threshold:.12}):null;
   document.querySelectorAll(".reveal").forEach(element=>revealObserver?revealObserver.observe(element):element.classList.add("visible"));
+
+  const homepageFaq=document.querySelector("[data-home-faq]");
+  if(homepageFaq){
+    homepageFaq.querySelectorAll("details").forEach(item=>item.addEventListener("toggle",()=>{
+      if(item.open)homepageFaq.querySelectorAll("details[open]").forEach(other=>{if(other!==item)other.open=false;});
+    }));
+  }
 
   const featuredCarousel=document.querySelector("[data-featured-carousel]");
   if(featuredCarousel){
