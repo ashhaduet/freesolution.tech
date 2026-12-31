@@ -170,20 +170,22 @@
   if(featuredCarousel){
     const slides=[...featuredCarousel.querySelectorAll("[data-spotlight-slide]")];
     const dots=[...featuredCarousel.querySelectorAll(".spotlight-dot")];
+    const track=featuredCarousel.querySelector("[data-featured-track]");
     const announcement=featuredCarousel.querySelector("[data-spotlight-announcement]");
     const previous=featuredCarousel.querySelector("[data-spotlight-prev]");
     const next=featuredCarousel.querySelector("[data-spotlight-next]");
     const motionPreference=window.matchMedia("(prefers-reduced-motion: reduce)");
-    const rotationDuration=6000;
+    const rotationDuration=4500;
     let activeIndex=Math.max(0,slides.findIndex(slide=>slide.classList.contains("is-active")));
     let timer=null;
     let deadline=0;
     let timeRemaining=rotationDuration;
     let isInView=false;
     let isHovered=false;
+    let isTouching=false;
     let hasFocus=false;
 
-    const shouldPause=()=>!isInView||isHovered||hasFocus||document.hidden||motionPreference.matches;
+    const shouldPause=()=>!isInView||isHovered||isTouching||hasFocus||document.hidden||motionPreference.matches;
     const stopTimer=()=>{
       if(timer){
         window.clearTimeout(timer);
@@ -213,6 +215,7 @@
       const nextIndex=(index+slides.length)%slides.length;
       if(nextIndex===activeIndex){syncTimer();return;}
       activeIndex=nextIndex;
+      if(track)track.style.transform=`translateX(-${activeIndex*100}%)`;
       slides.forEach((slide,slideIndex)=>{
         const isActive=slideIndex===activeIndex;
         slide.classList.toggle("is-active",isActive);
@@ -222,7 +225,7 @@
       });
       dots.forEach((dot,dotIndex)=>dot.setAttribute("aria-pressed",String(dotIndex===activeIndex)));
       if(announcement){
-        announcement.textContent=`Featured story ${activeIndex+1} of ${slides.length}: ${slides[activeIndex].dataset.slideTitle}`;
+        announcement.textContent=`Featured article ${activeIndex+1} of ${slides.length}: ${slides[activeIndex].dataset.slideTitle}`;
       }
       if(timer)window.clearTimeout(timer);
       timer=null;
@@ -236,6 +239,9 @@
     if(next)next.addEventListener("click",()=>showSlide(activeIndex+1));
     featuredCarousel.addEventListener("mouseenter",()=>{isHovered=true;syncTimer();});
     featuredCarousel.addEventListener("mouseleave",()=>{isHovered=false;syncTimer();});
+    featuredCarousel.addEventListener("touchstart",()=>{isTouching=true;syncTimer();},{passive:true});
+    featuredCarousel.addEventListener("touchend",()=>{isTouching=false;syncTimer();},{passive:true});
+    featuredCarousel.addEventListener("touchcancel",()=>{isTouching=false;syncTimer();},{passive:true});
     featuredCarousel.addEventListener("focusin",()=>{hasFocus=true;syncTimer();});
     featuredCarousel.addEventListener("focusout",event=>{
       if(!featuredCarousel.contains(event.relatedTarget)){hasFocus=false;syncTimer();}
@@ -253,6 +259,7 @@
     }else{
       isInView=true;
     }
+    if(track)track.style.transform=`translateX(-${activeIndex*100}%)`;
     showSlide(activeIndex);
   }
 
