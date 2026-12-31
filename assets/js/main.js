@@ -33,7 +33,7 @@
       themeButton.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2" stroke="currentColor" stroke-width="1.6"/></svg>';
       actions.appendChild(themeButton);
     }
-    if (!siteHeader.querySelector("[data-mobile-drawer]")) {
+    if (!document.querySelector("[data-mobile-drawer]")) {
       const menuButton = document.createElement("button");
       menuButton.className = "icon-button menu-button";
       menuButton.type = "button";
