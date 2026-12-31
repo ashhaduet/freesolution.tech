@@ -170,6 +170,23 @@
   },{threshold:.12}):null;
   document.querySelectorAll(".reveal").forEach(element=>revealObserver?revealObserver.observe(element):element.classList.add("visible"));
 
+  const quickToolSearch=document.querySelector("[data-quick-tool-search]");
+  const quickToolLinks=document.querySelector("[data-quick-tool-links]");
+  if(quickToolSearch&&quickToolLinks){
+    const links=[...quickToolLinks.querySelectorAll("[data-quick-tool]")];
+    const status=document.querySelector("[data-quick-tool-status]");
+    quickToolSearch.addEventListener("input",()=>{
+      const query=quickToolSearch.value.trim().toLowerCase();
+      let visibleCount=0;
+      links.forEach(link=>{
+        const matches=!query||`${link.textContent} ${link.dataset.quickTool}`.toLowerCase().includes(query);
+        link.hidden=!matches;
+        if(matches)visibleCount++;
+      });
+      if(status)status.textContent=query?`${visibleCount} ${visibleCount===1?"tool":"tools"} found.`:"";
+    });
+  }
+
   const homepageFaq=document.querySelector("[data-home-faq]");
   if(homepageFaq){
     homepageFaq.querySelectorAll("details").forEach(item=>item.addEventListener("toggle",()=>{
