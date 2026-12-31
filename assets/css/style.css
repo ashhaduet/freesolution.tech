@@ -997,16 +997,16 @@ body.ai-future-page .ai-external-note {
 
 .fuel-guide-breadcrumb{padding-top:clamp(18px,3vw,30px)}
 .fuel-guide-breadcrumb .article-breadcrumb{justify-content:flex-start;margin:0;color:var(--text);font-size:12px}
-.fuel-price-ticker{width:100%;overflow:hidden;background:var(--footer);color:var(--footer-text)}
-.fuel-ticker-viewport{width:100%;overflow:hidden}
-.fuel-ticker-track{display:flex;width:max-content;animation:ticker-scroll 58s linear infinite;will-change:transform}
-.fuel-ticker-group{display:flex;flex:0 0 auto;align-items:center;gap:34px;padding:13px 18px;white-space:nowrap}
-.fuel-ticker-group>span{color:var(--footer-text);font-size:12px}
-.fuel-ticker-group strong{color:#bbf7d0}
-.fuel-ticker-link{display:inline-flex;min-height:32px;align-items:center;gap:7px;padding:6px 12px;border:1px solid rgba(229,231,235,.55);border-radius:999px;background:rgba(229,231,235,.1);color:#fff;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap}
-.fuel-ticker-link:hover{background:rgba(229,231,235,.2);color:#fff}
-.fuel-price-ticker:hover .fuel-ticker-track,.fuel-price-ticker:focus-within .fuel-ticker-track{animation-play-state:paused}
-@keyframes ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.fuel-ticker{width:100%;overflow:hidden;background:#0F172A;color:#F8FAFC;border-bottom:2px solid #14532D;padding:10px 0}
+.fuel-ticker__track{display:flex;width:max-content;white-space:nowrap;animation:fuelTickerScroll 32s linear infinite;will-change:transform}
+.fuel-ticker__group{display:flex;align-items:center;gap:2rem;padding-right:2rem;flex-shrink:0;white-space:nowrap}
+.fuel-ticker__group>span{flex:0 0 auto;color:#F8FAFC;font-size:12px;white-space:nowrap}
+.fuel-ticker__group strong{color:#bbf7d0}
+.fuel-ticker__separator{color:rgba(248,250,252,.55);font-size:12px}
+.fuel-ticker__link{display:inline-flex;flex:0 0 auto;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#14532D;color:#FFFFFF;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+.fuel-ticker__link:hover{background:#166534;color:#FFFFFF}
+.fuel-ticker:hover .fuel-ticker__track,.fuel-ticker:focus-within .fuel-ticker__track{animation-play-state:paused}
+@keyframes fuelTickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 .fuel-guide-header{padding-top:clamp(42px,7vw,74px)}
 .fuel-guide-header h1{max-width:20ch;font-size:clamp(2.35rem,5.2vw,4.25rem);line-height:1.06}
 .fuel-guide-header .lede{max-width:720px}
@@ -1057,10 +1057,9 @@ body.ai-future-page .ai-external-note {
   .fuel-guide-cta{padding:20px}
   .fuel-article-tool-cta{padding:18px}
   .fuel-article-tool-cta .button{width:100%}
-  .fuel-ticker-group{gap:22px;padding-inline:14px}
 }
 @media(prefers-reduced-motion:reduce){
-  .fuel-ticker-viewport{overflow-x:auto}
-  .fuel-ticker-track{animation:none;will-change:auto}
-  .fuel-result-card,.fuel-ticker-link{transition:none}
+  .fuel-ticker{overflow-x:auto}
+  .fuel-ticker__track{animation-play-state:paused;will-change:auto}
+  .fuel-result-card,.fuel-ticker__link{transition:none}
 }
