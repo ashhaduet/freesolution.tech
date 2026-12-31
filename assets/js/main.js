@@ -166,6 +166,96 @@
   },{threshold:.12}):null;
   document.querySelectorAll(".reveal").forEach(element=>revealObserver?revealObserver.observe(element):element.classList.add("visible"));
 
+  const featuredCarousel=document.querySelector("[data-featured-carousel]");
+  if(featuredCarousel){
+    const slides=[...featuredCarousel.querySelectorAll("[data-spotlight-slide]")];
+    const dots=[...featuredCarousel.querySelectorAll(".spotlight-dot")];
+    const announcement=featuredCarousel.querySelector("[data-spotlight-announcement]");
+    const previous=featuredCarousel.querySelector("[data-spotlight-prev]");
+    const next=featuredCarousel.querySelector("[data-spotlight-next]");
+    const motionPreference=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const rotationDuration=6000;
+    let activeIndex=Math.max(0,slides.findIndex(slide=>slide.classList.contains("is-active")));
+    let timer=null;
+    let deadline=0;
+    let timeRemaining=rotationDuration;
+    let isInView=false;
+    let isHovered=false;
+    let hasFocus=false;
+
+    const shouldPause=()=>!isInView||isHovered||hasFocus||document.hidden||motionPreference.matches;
+    const stopTimer=()=>{
+      if(timer){
+        window.clearTimeout(timer);
+        timer=null;
+        timeRemaining=Math.max(0,deadline-Date.now());
+        deadline=0;
+      }
+    };
+    const syncTimer=()=>{
+      if(shouldPause()){
+        stopTimer();
+        featuredCarousel.classList.add("is-paused");
+        return;
+      }
+      featuredCarousel.classList.remove("is-paused");
+      if(timer||!slides.length)return;
+      if(timeRemaining<=0)timeRemaining=rotationDuration;
+      deadline=Date.now()+timeRemaining;
+      timer=window.setTimeout(()=>{
+        timer=null;
+        timeRemaining=rotationDuration;
+        showSlide(activeIndex+1);
+      },timeRemaining);
+    };
+    const showSlide=index=>{
+      if(!slides.length)return;
+      const nextIndex=(index+slides.length)%slides.length;
+      if(nextIndex===activeIndex){syncTimer();return;}
+      activeIndex=nextIndex;
+      slides.forEach((slide,slideIndex)=>{
+        const isActive=slideIndex===activeIndex;
+        slide.classList.toggle("is-active",isActive);
+        slide.setAttribute("aria-hidden",String(!isActive));
+        slide.setAttribute("aria-label",`${slideIndex+1} of ${slides.length}`);
+        slide.inert=!isActive;
+      });
+      dots.forEach((dot,dotIndex)=>dot.setAttribute("aria-pressed",String(dotIndex===activeIndex)));
+      if(announcement){
+        announcement.textContent=`Featured story ${activeIndex+1} of ${slides.length}: ${slides[activeIndex].dataset.slideTitle}`;
+      }
+      if(timer)window.clearTimeout(timer);
+      timer=null;
+      deadline=0;
+      timeRemaining=rotationDuration;
+      syncTimer();
+    };
+
+    dots.forEach((dot,index)=>dot.addEventListener("click",()=>showSlide(index)));
+    if(previous)previous.addEventListener("click",()=>showSlide(activeIndex-1));
+    if(next)next.addEventListener("click",()=>showSlide(activeIndex+1));
+    featuredCarousel.addEventListener("mouseenter",()=>{isHovered=true;syncTimer();});
+    featuredCarousel.addEventListener("mouseleave",()=>{isHovered=false;syncTimer();});
+    featuredCarousel.addEventListener("focusin",()=>{hasFocus=true;syncTimer();});
+    featuredCarousel.addEventListener("focusout",event=>{
+      if(!featuredCarousel.contains(event.relatedTarget)){hasFocus=false;syncTimer();}
+    });
+    document.addEventListener("visibilitychange",syncTimer);
+    if(motionPreference.addEventListener)motionPreference.addEventListener("change",syncTimer);
+    else if(motionPreference.addListener)motionPreference.addListener(syncTimer);
+
+    if("IntersectionObserver" in window){
+      const carouselObserver=new IntersectionObserver(entries=>{
+        isInView=entries.some(entry=>entry.isIntersecting);
+        syncTimer();
+      },{threshold:.2});
+      carouselObserver.observe(featuredCarousel);
+    }else{
+      isInView=true;
+    }
+    showSlide(activeIndex);
+  }
+
   const progress=document.querySelector("[data-reading-progress]");
   const tocLinks=[...document.querySelectorAll(".toc a")];
   function updateReading(){
