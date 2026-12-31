@@ -269,9 +269,37 @@
     const target=document.querySelector(button.dataset.copyOutput);if(target)copyText(target.value||target.textContent,button);
   }));
 
-  document.querySelectorAll(".newsletter-form").forEach(form=>form.addEventListener("submit",event=>{
-    event.preventDefault();const input=form.querySelector("input[type=email]");
-    if(input?.checkValidity()){form.innerHTML='<p role="status"><strong>You are on the list.</strong><br>Thank you for subscribing.</p>';}
+  document.querySelectorAll(".newsletter-form").forEach(form=>form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const input=form.querySelector('input[type="email"]');
+    const submitButton=form.querySelector('button[type="submit"]');
+    const formStatus=form.querySelector("[data-newsletter-status]");
+    if(!input||!submitButton||!formStatus)return;
+    if(!input.checkValidity()){input.reportValidity();return;}
+    submitButton.disabled=true;submitButton.textContent="Subscribing...";
+    formStatus.hidden=false;formStatus.dataset.state="pending";formStatus.textContent="Subscribing...";
+    try{
+      const response=await fetch("https://api.web3forms.com/submit",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const result=await response.json();
+      if(!response.ok||!result.success)throw new Error(result.message||"The form service rejected the subscription.");
+      form.reset();
+      formStatus.dataset.state="success";
+      formStatus.textContent="Subscribed! Thanks for joining.";
+    }catch(error){
+      console.error("Newsletter subscription failed:",error);
+      formStatus.dataset.state="error";
+      formStatus.textContent="We couldn't subscribe you. Please contact ";
+      const fallback=document.createElement("a");
+      fallback.href="mailto:contact@freesolution.tech";
+      fallback.textContent="contact@freesolution.tech";
+      formStatus.append(fallback,".");
+    }finally{
+      submitButton.disabled=false;submitButton.textContent="Subscribe";
+    }
   }));
 
   const contactForm=document.querySelector("[data-contact-form]");
