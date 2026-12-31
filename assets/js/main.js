@@ -416,6 +416,7 @@
     const formStatus=form.querySelector("[data-newsletter-status]");
     if(!input||!submitButton||!formStatus)return;
     if(!input.checkValidity()){input.reportValidity();return;}
+    const defaultButtonText=submitButton.textContent.trim();
     submitButton.disabled=true;submitButton.textContent="Subscribing...";
     formStatus.hidden=false;formStatus.dataset.state="pending";formStatus.textContent="Subscribing...";
     try{
@@ -438,7 +439,7 @@
       fallback.textContent="contact@freesolution.tech";
       formStatus.append(fallback,".");
     }finally{
-      submitButton.disabled=false;submitButton.textContent="Subscribe";
+      submitButton.disabled=false;submitButton.textContent=defaultButtonText;
     }
   }));
 
