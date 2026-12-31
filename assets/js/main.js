@@ -189,9 +189,24 @@
 
   const homepageFaq=document.querySelector("[data-home-faq]");
   if(homepageFaq){
-    homepageFaq.querySelectorAll("details").forEach(item=>item.addEventListener("toggle",()=>{
-      if(item.open)homepageFaq.querySelectorAll("details[open]").forEach(other=>{if(other!==item)other.open=false;});
-    }));
+    const faqItems=Array.from(homepageFaq.querySelectorAll(".home-faq-item")).map(item=>{
+      const trigger=item.querySelector("[data-home-faq-trigger]");
+      return {item,trigger,panel:trigger?document.getElementById(trigger.getAttribute("aria-controls")):null};
+    });
+    faqItems.forEach(entry=>{
+      if(!entry.trigger||!entry.panel)return;
+      entry.trigger.addEventListener("click",()=>{
+        const shouldOpen=entry.trigger.getAttribute("aria-expanded")!=="true";
+        faqItems.forEach(other=>{
+          if(!other.trigger||!other.panel)return;
+          const isOpen=other===entry&&shouldOpen;
+          other.trigger.setAttribute("aria-expanded",String(isOpen));
+          other.panel.setAttribute("aria-hidden",String(!isOpen));
+          other.panel.toggleAttribute("inert",!isOpen);
+          other.item.classList.toggle("is-open",isOpen);
+        });
+      });
+    });
   }
 
   const featuredCarousel=document.querySelector("[data-featured-carousel]");
