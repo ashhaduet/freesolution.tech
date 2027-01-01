@@ -363,6 +363,10 @@
   color: #cbd5e1;
 }
 
+:root[data-theme="dark"] .gh-language-toggle button[aria-pressed="true"] {
+  color: var(--text-on-accent);
+}
+
 :root[data-theme="dark"] .gh-rd-table thead th {
   background: #1e293b;
   color: #f8fafc;
@@ -490,8 +494,7 @@
 @media (max-width: 520px) {
   .article-layout-shell,
   .related-guides {
-    padding-right: 18px;
-    padding-left: 18px;
+    padding-inline: clamp(16px, 4vw, 32px);
   }
 
   .related-guides-grid {
