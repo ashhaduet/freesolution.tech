@@ -237,6 +237,165 @@
   })();
 </script>
 
+<section class="tool-showcase" aria-labelledby="tool-showcase-title" data-tool-showcase>
+  <div class="tool-showcase__inner">
+    <header class="tool-showcase__header">
+      <div>
+        <p class="tool-showcase__eyebrow">02 — INTERACTIVE TOOLS</p>
+        <h2 id="tool-showcase-title">Fast by design. <em>Local</em> by default.</h2>
+      </div>
+      <div class="tool-showcase__intro">
+        <p>Eight core utilities run straight inside your browser. Select any tool below to see how it works and launch it instantly.</p>
+        <a href="/tools.html">VIEW ALL TOOLS <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+    <div class="tool-showcase__layout">
+      <div class="tool-showcase__grid" role="group" aria-label="Select an interactive tool">
+        <button class="tool-showcase__tile is-active" type="button" aria-pressed="true" aria-controls="tool-showcase-detail" data-showcase-tool="image-compressor">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="24" height="22" rx="3"/><circle cx="11" cy="12" r="2.5"/><path d="m6 24 7-7 5 5 3-3 5 5"/></svg>
+          <span>IMAGE COMPRESSOR</span>
+        </button>
+        <button class="tool-showcase__tile" type="button" aria-pressed="false" aria-controls="tool-showcase-detail" data-showcase-tool="pdf-merge-split">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h11l6 6v18H8z"/><path d="M19 4v7h6M12 16h9M12 20h9M12 24h6"/></svg>
+          <span>PDF MERGE &amp; SPLIT</span>
+        </button>
+        <button class="tool-showcase__tile" type="button" aria-pressed="false" aria-controls="tool-showcase-detail" data-showcase-tool="image-to-pdf">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="17" rx="2.5"/><circle cx="9" cy="11" r="1.8"/><path d="m5 19 5-5 4 4 2-2 2 2M23 10h5v18H13v-3M23 10l5 5"/></svg>
+          <span>IMAGE TO PDF</span>
+        </button>
+        <button class="tool-showcase__tile" type="button" aria-pressed="false" aria-controls="tool-showcase-detail" data-showcase-tool="passport-photo-maker">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5H5v6M24 5h3v6M8 27H5v-6m19 6h3v-6"/><circle cx="16" cy="13" r="4"/><path d="M9.5 24c.8-3.4 3-5 6.5-5s5.7 1.6 6.5 5"/></svg>
+          <span>PASSPORT PHOTO</span>
+        </button>
+        <button class="tool-showcase__tile" type="button" aria-pressed="false" aria-controls="tool-showcase-detail" data-showcase-tool="fuel-average-calculator">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 25a10 10 0 1 1 20 0M16 15l5-4M9 25h14"/><circle cx="16" cy="15" r="1.5"/><path d="M5 25h22"/></svg>
+          <span>FUEL AVERAGE CALC</span>
+        </button>
+        <button class="tool-showcase__tile" type="button" aria-pressed="false" aria-controls="tool-showcase-detail" data-showcase-tool="restaurant-bill-generator">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h16v24l-4-2-4 2-4-2-4 2zM12 10h8M12 15h8M12 20h5"/></svg>
+          <span>BILL GENERATOR</span>
+        </button>
+        <button class="tool-showcase__tile" type="button" aria-pressed="false" aria-controls="tool-showcase-detail" data-showcase-tool="image-resize-calculator">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="7" width="18" height="18" rx="2"/><path d="M7 13V7h6M25 19v6h-6M11 11l-4-4m14 14 4 4"/></svg>
+          <span>RESIZE CALCULATOR</span>
+        </button>
+        <button class="tool-showcase__tile" type="button" aria-pressed="false" aria-controls="tool-showcase-detail" data-showcase-tool="text-json-tools">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 8-6 8 6 8m10-16 6 8-6 8M18 6l-4 20"/></svg>
+          <span>TEXT &amp; JSON TOOLS</span>
+        </button>
+      </div>
+      <article class="tool-showcase__detail is-updated" id="tool-showcase-detail" aria-live="polite" aria-atomic="true">
+        <p class="tool-showcase__status"><span aria-hidden="true"></span> CLIENT-SIDE READY</p>
+        <h3 data-showcase-title>Image Compressor</h3>
+        <p class="tool-showcase__summary" data-showcase-summary>Shrink JPG, PNG &amp; WebP without uploading files.</p>
+        <div class="tool-showcase__rule" aria-hidden="true"></div>
+        <div class="tool-showcase__copy-block">
+          <h4>WHAT IT DOES</h4>
+          <p data-showcase-description>Compress common image formats and compare quality before downloading a smaller copy.</p>
+        </div>
+        <div class="tool-showcase__copy-block">
+          <h4>PRIVACY &amp; SPEED</h4>
+          <p data-showcase-privacy>Images stay in your browser throughout processing; there are 0 server uploads.</p>
+        </div>
+        <a class="tool-showcase__launch" href="/tools/image-compressor.html" data-showcase-link>LAUNCH TOOL <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+<script>
+  (() => {
+    const showcase = document.querySelector("[data-tool-showcase]");
+    if (!showcase) return;
+    const tools = {
+      "image-compressor": {
+        title: "Image Compressor",
+        summary: "Shrink JPG, PNG & WebP without uploading files.",
+        description: "Compress common image formats and compare quality before downloading a smaller copy.",
+        privacy: "Images stay in your browser throughout processing; there are 0 server uploads.",
+        href: "/tools/image-compressor.html"
+      },
+      "pdf-merge-split": {
+        title: "PDF Merge & Split",
+        summary: "Combine PDFs or extract the pages you need.",
+        description: "Join multiple PDFs into one file or split a document into separate page ranges.",
+        privacy: "PDFs are handled in your browser, with 0 server uploads.",
+        href: "/tools/pdf-merge-split.html"
+      },
+      "image-to-pdf": {
+        title: "Image to PDF",
+        summary: "Turn images into a clean, printable PDF.",
+        description: "Arrange images and export them together as a PDF document.",
+        privacy: "Your images are processed locally; nothing is uploaded to a server.",
+        href: "/tools/image-to-pdf.html"
+      },
+      "passport-photo-maker": {
+        title: "Passport Photo Maker",
+        summary: "Prepare a passport-style photo in a few steps.",
+        description: "Crop and size a portrait for passport photo requirements, then save the result.",
+        privacy: "Photo editing stays on your device, with 0 server uploads.",
+        href: "/tools/passport-photo-maker.html"
+      },
+      "fuel-average-calculator": {
+        title: "Fuel Average Calculator",
+        summary: "Estimate mileage, fuel use, and trip costs.",
+        description: "Calculate distance per unit of fuel and estimate fuel needed from your trip details.",
+        privacy: "Your values are calculated in the browser and are never uploaded.",
+        href: "/tools/fuel-average-calculator.html"
+      },
+      "restaurant-bill-generator": {
+        title: "Restaurant Bill Generator",
+        summary: "Create a clear, itemized restaurant receipt.",
+        description: "Add items, tax, and discounts to generate a printable sample bill.",
+        privacy: "The bill is generated locally in your browser; there are 0 server uploads.",
+        href: "/tools/restaurant-bill-generator.html"
+      },
+      "image-resize-calculator": {
+        title: "Image Resize Calculator",
+        summary: "Resize an image while keeping its proportions.",
+        description: "Enter dimensions or a target size to calculate matching width and height.",
+        privacy: "All dimensions are calculated on your device, with 0 server uploads.",
+        href: "/tools/image-resize-calculator.html"
+      },
+      "text-json-tools": {
+        title: "Text & JSON Tools",
+        summary: "Count text or format JSON with quick browser utilities.",
+        description: "Choose the text counter or JSON formatter for common writing and data tasks.",
+        privacy: "Text and JSON are handled locally in your browser; nothing is uploaded.",
+        href: "/tools.html"
+      }
+    };
+    const tiles = Array.from(showcase.querySelectorAll("[data-showcase-tool]"));
+    const detail = showcase.querySelector(".tool-showcase__detail");
+    const title = showcase.querySelector("[data-showcase-title]");
+    const summary = showcase.querySelector("[data-showcase-summary]");
+    const description = showcase.querySelector("[data-showcase-description]");
+    const privacy = showcase.querySelector("[data-showcase-privacy]");
+    const link = showcase.querySelector("[data-showcase-link]");
+    const selectTool = (tile) => {
+      const tool = tools[tile.dataset.showcaseTool];
+      if (!tool) return;
+      tiles.forEach((item) => {
+        const isActive = item === tile;
+        item.classList.toggle("is-active", isActive);
+        item.setAttribute("aria-pressed", String(isActive));
+      });
+      detail.classList.remove("is-updated");
+      title.textContent = tool.title;
+      summary.textContent = tool.summary;
+      description.textContent = tool.description;
+      privacy.textContent = tool.privacy;
+      link.href = tool.href;
+      window.requestAnimationFrame(() => detail.classList.add("is-updated"));
+    };
+    tiles.forEach((tile) => {
+      tile.addEventListener("click", () => selectTool(tile));
+      tile.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") selectTool(tile);
+      });
+    });
+  })();
+</script>
+
 <section class="home-section home-section--soft" aria-labelledby="quick-tools-title"><div class="container">
   <div class="home-section-heading"><div><p class="eyebrow">Start with a task</p><h2 id="quick-tools-title">What are you trying to solve right now?</h2></div></div>
   <div class="quick-tool-finder">
