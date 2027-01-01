@@ -141,6 +141,102 @@
   </div>
 </div></section>
 
+<section class="category-gallery" aria-label="Explore freesolution.tech by category">
+  <div class="category-gallery__panels" data-category-gallery>
+    <article class="category-gallery__panel" data-gallery-panel>
+      <img class="category-gallery__image" src="./assets/images/home-image-tools-freesolution.tech.webp.jpg" alt="Image editing and conversion tools for freesolution.tech" loading="lazy">
+      <div class="category-gallery__copy">
+        <h2 class="category-gallery__heading"><button class="category-gallery__trigger" type="button" aria-expanded="false" aria-controls="gallery-image-tools" data-gallery-trigger><span>Image Tools</span><span class="category-gallery__launch" aria-hidden="true">↗</span></button></h2>
+        <div class="category-gallery__content" id="gallery-image-tools">
+          <p>Compress, crop, resize, and convert images locally in your browser with zero uploads.</p>
+          <nav class="category-gallery__links" aria-label="Image Tools links">
+            <a href="/tools/image-compressor.html">Image Compressor →</a>
+            <a href="/tools/passport-photo-maker.html">Passport Photo Maker →</a>
+            <a href="/tools/image-to-pdf.html">Image to PDF →</a>
+            <a href="/tools.html">All Tools →</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+    <article class="category-gallery__panel" data-gallery-panel>
+      <img class="category-gallery__image" src="./assets/images/home-pdf-docs-freesolution.tech.webp.jpg" alt="PDF and document tools for freesolution.tech" loading="lazy">
+      <div class="category-gallery__copy">
+        <h2 class="category-gallery__heading"><button class="category-gallery__trigger" type="button" aria-expanded="false" aria-controls="gallery-pdf-docs" data-gallery-trigger><span>PDF &amp; Docs</span><span class="category-gallery__launch" aria-hidden="true">↗</span></button></h2>
+        <div class="category-gallery__content" id="gallery-pdf-docs">
+          <p>Merge, split, convert, and generate printable PDF documents and receipts instantly.</p>
+          <nav class="category-gallery__links" aria-label="PDF and Docs links">
+            <a href="/tools/pdf-merge-split.html">PDF Merge &amp; Split →</a>
+            <a href="/tools/image-to-pdf.html">Image to PDF →</a>
+            <a href="/tools/restaurant-bill-generator.html">Restaurant Bill Generator →</a>
+            <a href="/tools.html">All Tools →</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+    <article class="category-gallery__panel is-active" data-gallery-panel>
+      <img class="category-gallery__image" src="./assets/images/home-calculators-freesolution.tech.webp.jpg" alt="Automotive calculators for freesolution.tech" loading="lazy">
+      <div class="category-gallery__copy">
+        <h2 class="category-gallery__heading"><button class="category-gallery__trigger" type="button" aria-expanded="true" aria-controls="gallery-calculators" data-gallery-trigger><span>Moto Calculators</span><span class="category-gallery__launch" aria-hidden="true">↗</span></button></h2>
+        <div class="category-gallery__content" id="gallery-calculators">
+          <p>Practical calculators for fuel mileage, EV vs. petrol costs, and everyday automotive math.</p>
+          <nav class="category-gallery__links" aria-label="Automotive calculator links">
+            <a href="/tools/fuel-average-calculator.html">Fuel Average Calc →</a>
+            <a href="/blog/how-to-maintain-fuel-average-guide.html">EV vs Petrol Guide →</a>
+            <a href="/tools.html">All Tools →</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+    <article class="category-gallery__panel" data-gallery-panel>
+      <img class="category-gallery__image" src="./assets/images/home-ai-security-freesolution.tech.webp.jpg" alt="AI and mobile security guides from freesolution.tech" loading="lazy">
+      <div class="category-gallery__copy">
+        <h2 class="category-gallery__heading"><button class="category-gallery__trigger" type="button" aria-expanded="false" aria-controls="gallery-ai-security" data-gallery-trigger><span>AI &amp; Security</span><span class="category-gallery__launch" aria-hidden="true">↗</span></button></h2>
+        <div class="category-gallery__content" id="gallery-ai-security">
+          <p>Clear, engineer-written guides on mobile security, passkeys, and AI safety.</p>
+          <nav class="category-gallery__links" aria-label="AI and Security links">
+            <a href="/blog/iphone-vs-android-security-2027.html">iPhone vs Android →</a>
+            <a href="/stories.html">All Guides →</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+    <article class="category-gallery__panel" data-gallery-panel>
+      <img class="category-gallery__image" src="./assets/images/home-engineering-freesolution.tech.webp.jpg" alt="Engineering and vehicle efficiency guides from freesolution.tech" loading="lazy">
+      <div class="category-gallery__copy">
+        <h2 class="category-gallery__heading"><button class="category-gallery__trigger" type="button" aria-expanded="false" aria-controls="gallery-engineering" data-gallery-trigger><span>Engineering</span><span class="category-gallery__launch" aria-hidden="true">↗</span></button></h2>
+        <div class="category-gallery__content" id="gallery-engineering">
+          <p>Deep dives into global R&amp;D hubs, mechanical engineering, and vehicle efficiency.</p>
+          <nav class="category-gallery__links" aria-label="Engineering links">
+            <a href="/blog/germany-top-technology-mechanical-engineering-hub.html">Germany Tech Hub →</a>
+            <a href="/blog/how-to-maintain-fuel-average-guide.html">Fuel Maintenance →</a>
+            <a href="/stories.html">All Guides →</a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<script>
+  (() => {
+    const gallery = document.querySelector("[data-category-gallery]");
+    if (!gallery) return;
+    const panels = Array.from(gallery.querySelectorAll("[data-gallery-panel]"));
+    const activatePanel = (activePanel) => {
+      panels.forEach((panel) => {
+        const isActive = panel === activePanel;
+        panel.classList.toggle("is-active", isActive);
+        panel.querySelector("[data-gallery-trigger]").setAttribute("aria-expanded", String(isActive));
+      });
+    };
+    panels.forEach((panel) => {
+      panel.querySelector("[data-gallery-trigger]").addEventListener("click", () => activatePanel(panel));
+      panel.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") activatePanel(panel);
+      });
+    });
+  })();
+</script>
+
 <section class="home-section home-section--soft" aria-labelledby="quick-tools-title"><div class="container">
   <div class="home-section-heading"><div><p class="eyebrow">Start with a task</p><h2 id="quick-tools-title">What are you trying to solve right now?</h2></div></div>
   <div class="quick-tool-finder">
