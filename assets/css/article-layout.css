@@ -5,7 +5,7 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(16px, 4vw, 32px);
   box-sizing: border-box;
 }
 
@@ -191,7 +191,7 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 24px 64px;
+  padding: 0 clamp(16px, 4vw, 32px) 64px;
   box-sizing: border-box;
 }
 
@@ -331,10 +331,10 @@
 }
 
 :root[data-theme="dark"] .gh-page {
-  --gh-ink: #f8fafc;
-  --gh-green: #34d399;
-  --gh-offwhite: #0b1220;
-  --gh-border: #334155;
+  --gh-ink: var(--text-primary);
+  --gh-green: var(--accent-emerald);
+  --gh-offwhite: var(--bg-page);
+  --gh-border: var(--border-subtle);
   background: var(--gh-offwhite);
   color: var(--gh-ink);
 }
