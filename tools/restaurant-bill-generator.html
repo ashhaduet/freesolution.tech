@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f8f9fa">
+<title>Restaurant Bill Generator – Free Online Dummy Receipt &amp; PDF Maker | freesolution.tech</title>
+<meta name="description" content="Use our free online Restaurant Bill Generator to create itemized dining receipts with food items, quantities, GST/taxes, discounts, and location details. Preview live and download as a clean PDF.">
+<link rel="canonical" href="https://freesolution.tech/tools/restaurant-bill-generator.html">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:title" content="Restaurant Bill Generator – Free Online Dummy Receipt &amp; PDF Maker | freesolution.tech">
+<meta property="og:description" content="Create and preview sample restaurant receipts with items, taxes, discounts, and global currency options.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freesolution.tech/tools/restaurant-bill-generator.html">
+<meta property="og:site_name" content="freesolution.tech">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Restaurant Bill Generator | freesolution.tech">
+<meta name="twitter:description" content="Create and print a sample restaurant receipt in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;family=Newsreader:opsz,wght@6..72,400..700,1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"Restaurant Bill Generator",
+      "url":"https://freesolution.tech/tools/restaurant-bill-generator.html",
+      "applicationCategory":"UtilitiesApplication",
+      "operatingSystem":"Any",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "description":"Create, preview, and print sample itemized restaurant receipts with quantities, taxes, discounts, service charges, and multiple currencies. Bill details stay in your browser."
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://freesolution.tech/"},
+        {"@type":"ListItem","position":2,"name":"Tools","item":"https://freesolution.tech/tools.html"},
+        {"@type":"ListItem","position":3,"name":"Restaurant Bill Generator","item":"https://freesolution.tech/tools/restaurant-bill-generator.html"}
+      ]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"Is this Restaurant Bill Generator free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Restaurant Bill Generator is free to use in your browser, with no account required."}},
+        {"@type":"Question","name":"Can I download the generated food bill as a PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select Download PDF to open your browser’s print dialog, then choose Save as PDF. The print layout contains only the receipt."}},
+        {"@type":"Question","name":"How do I add GST, sales tax, or service charges?","acceptedAnswer":{"@type":"Answer","text":"Choose a tax preset to apply its rate; select Custom Flat Tax to enter a percentage. Add an optional discount and service charge, and the live preview updates automatically. Tax is calculated on the discounted subtotal; service charge is calculated on the discounted subtotal before tax."}},
+        {"@type":"Question","name":"Is any data saved or uploaded when I use this dummy restaurant bill generator?","acceptedAnswer":{"@type":"Answer","text":"No. Bill details are processed in your browser and are not uploaded or saved by this tool."}},
+        {"@type":"Question","name":"Can I switch between thermal receipt style and A4 invoice format?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose 80mm Thermal POS Slip, Modern Minimalist Café Check, or A4 Formal GST Tax Invoice from the receipt style selector."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+.rbg-hero{max-width:1200px;padding-block:42px 24px}
+.rbg-hero h1{margin-bottom:16px}
+.rbg-disclaimer{display:inline-flex;align-items:flex-start;gap:9px;max-width:850px;margin:6px 0 0;padding:10px 13px;border:1px solid var(--border);border-radius:8px;background:var(--soft);color:var(--text);font-size:12px;line-height:1.55}
+.rbg-disclaimer strong{color:var(--ink)}
+.rbg-tool-wrap{padding:24px 0 58px;background:var(--soft)}
+.rbg-tool-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start;gap:24px;max-width:1200px}
+.rbg-card{min-width:0;padding:clamp(18px,2.4vw,28px);border:1px solid #E5E7EB;border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+.rbg-card h2{margin-bottom:18px;font-family:var(--sans);font-size:18px;font-weight:800;letter-spacing:-.02em}
+.rbg-group{margin:0 0 24px;padding:0 0 22px;border:0;border-bottom:1px solid var(--border)}
+.rbg-group:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.rbg-group legend{width:100%;margin-bottom:14px;padding:0;color:var(--ink);font-size:14px;font-weight:800}
+.rbg-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 14px}
+.rbg-field{display:flex;min-width:0;flex-direction:column;gap:5px}
+.rbg-field--wide{grid-column:1/-1}
+.rbg-field label,.rbg-item-label{color:var(--ink);font-size:12px;font-weight:700}
+.rbg-field input,.rbg-field select,.rbg-item-row input,.rbg-item-row select{width:100%;min-width:0;height:42px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--canvas);color:var(--ink);font-size:13px}
+.rbg-field input:focus,.rbg-field select:focus,.rbg-item-row input:focus{border-color:var(--pine)}
+.rbg-input-with-button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.rbg-mini-button{min-height:42px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--ink);font-size:11px;font-weight:700}
+.rbg-mini-button:hover,.rbg-add-button:hover{background:var(--soft)}
+.rbg-hint{margin:0;color:var(--text);font-size:11px;line-height:1.5}
+.rbg-items{display:grid;gap:9px}
+.rbg-item-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(54px,.62fr) minmax(90px,1fr) minmax(82px,.85fr) 36px;align-items:end;gap:8px;min-width:0}
+.rbg-item-cell{display:flex;min-width:0;flex-direction:column;gap:5px}
+.rbg-item-total{display:flex;min-width:0;height:42px;align-items:center;justify-content:flex-end;overflow:hidden;color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:700;white-space:nowrap}
+.rbg-delete{width:36px;height:42px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font-size:19px;line-height:1}
+.rbg-delete:hover{border-color:#b94b4b;color:#b94b4b}
+.rbg-add-button{min-height:40px;margin-top:12px;padding:8px 13px;border:1px dashed var(--pine-muted);border-radius:6px;background:transparent;color:var(--ink);font-size:12px;font-weight:800}
+.rbg-tax-custom[hidden]{display:none}
+.rbg-action-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.rbg-action-row .button{min-height:44px}
+.rbg-action-row .button.secondary{color:var(--ink)}
+.rbg-preview-card{position:sticky;top:100px}
+.rbg-preview-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.rbg-preview-top h2{margin:0}
+.rbg-mark-toggle{display:flex;align-items:center;gap:7px;color:var(--text);font-size:11px;font-weight:700}
+.rbg-mark-toggle input{width:16px;height:16px;accent-color:var(--pine)}
+#receipt-preview{width:100%;max-width:560px;margin:0 auto;padding:24px;border:1px solid var(--border);border-radius:8px;background:#fff;color:#161616;box-shadow:0 12px 30px rgba(17,24,39,.09);font:12px/1.45 "Courier New",monospace;overflow-wrap:anywhere}
+#receipt-preview[data-template="thermal"]{max-width:360px}
+#receipt-preview[data-template="minimal"]{font-family:var(--sans);line-height:1.55}
+#receipt-preview[data-template="a4"]{max-width:680px;padding:34px}
+.rbg-receipt-sample{margin:0 0 13px;padding:5px 7px;border:1px solid #b8b8b8;text-align:center;font-size:10px;font-weight:800;letter-spacing:.11em}
+.rbg-receipt-brand{text-align:center}
+.rbg-receipt-brand h3{margin:0 0 4px;font:700 19px/1.25 "Courier New",monospace;letter-spacing:0}
+#receipt-preview[data-template="minimal"] .rbg-receipt-brand h3{font-family:var(--sans);font-size:22px}
+#receipt-preview[data-template="a4"] .rbg-receipt-brand h3{font-family:var(--sans);font-size:25px}
+.rbg-receipt-brand p{margin:2px 0;font-size:11px}
+.rbg-receipt-brand .rbg-tax-id{margin-top:5px}
+.rbg-receipt-divider{margin:12px 0;border:0;border-top:1px dashed #555}
+.rbg-receipt-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:11px}
+.rbg-receipt-meta span:nth-child(even){text-align:right}
+.rbg-receipt-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}
+.rbg-receipt-table th{padding:4px 0;border-bottom:1px dashed #555;text-align:left;font-size:10px}
+.rbg-receipt-table th:not(:first-child),.rbg-receipt-table td:not(:first-child){text-align:right}
+.rbg-receipt-table th:first-child,.rbg-receipt-table td:first-child{width:43%;overflow-wrap:anywhere}
+.rbg-receipt-table td{padding:5px 0;vertical-align:top}
+.rbg-receipt-table td:nth-child(2){width:11%}
+.rbg-receipt-table td:nth-child(3){width:22%}
+.rbg-receipt-table td:nth-child(4){width:24%}
+.rbg-receipt-table .rbg-empty-items{text-align:center;color:#555}
+.rbg-receipt-amounts{display:grid;gap:4px;font-size:11px}
+.rbg-receipt-line{display:flex;justify-content:space-between;gap:10px}
+.rbg-receipt-total{margin-top:7px;padding-top:8px;border-top:1px dashed #555;font-size:15px;font-weight:800}
+.rbg-receipt-payment{margin-top:8px;font-size:11px}
+.rbg-receipt-note{margin:15px 0 0;text-align:center;font-size:11px}
+.rbg-preview-hint{margin:12px 0 0;color:var(--text);font-size:11px;text-align:center}
+.rbg-editorial{max-width:780px;padding-block:26px 68px}
+.rbg-editorial h2{margin:46px 0 16px}
+.rbg-editorial p,.rbg-editorial li{color:var(--text);line-height:1.8}
+.rbg-editorial ol,.rbg-editorial ul{padding-left:1.35rem}
+.rbg-editorial li{margin:7px 0}
+.rbg-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.rbg-feature-card{padding:18px;border:1px solid var(--border);border-radius:8px;background:var(--soft)}
+.rbg-feature-card h3{margin:0 0 7px;font-family:var(--sans);font-size:14px;font-weight:800;letter-spacing:0}
+.rbg-feature-card p{margin:0;font-size:12px}
+.rbg-editorial .faq-list{margin-top:16px}
+.rbg-editorial .faq-list summary{font-family:var(--sans);font-size:14px}
+.rbg-editorial .faq-list details p{font-size:13px}
+@media(max-width:899px){
+  .rbg-tool-grid{grid-template-columns:minmax(0,1fr)}
+  .rbg-preview-card{position:static;grid-row:1}
+  .rbg-preview-card #receipt-preview{max-width:560px}
+}
+@media(max-width:560px){
+  .rbg-hero{padding-block:30px 20px}
+  .rbg-card{padding:16px}
+  .rbg-fields{grid-template-columns:minmax(0,1fr)}
+  .rbg-field--wide{grid-column:auto}
+  .rbg-item-row{grid-template-columns:minmax(0,1fr) minmax(52px,.52fr) minmax(0,.8fr) 32px;gap:6px}
+  .rbg-item-row .rbg-item-cell:first-child{grid-column:1/4}
+  .rbg-item-row .rbg-item-cell:nth-child(2){grid-column:1}
+  .rbg-item-row .rbg-item-cell:nth-child(3){grid-column:2/4}
+  .rbg-item-row .rbg-item-cell:nth-child(4){grid-column:1/4;display:flex;flex-direction:row;align-items:center;justify-content:space-between}
+  .rbg-item-row .rbg-item-cell:nth-child(4) .rbg-item-total{height:auto}
+  .rbg-item-row .rbg-delete{width:32px}
+  .rbg-item-row .rbg-delete{grid-column:4;grid-row:2/5}
+  #receipt-preview{padding:18px}
+  .rbg-feature-grid{grid-template-columns:minmax(0,1fr)}
+  .rbg-preview-top{align-items:flex-start}
+}
+@media print{
+  @page{size:auto;margin:8mm}
+  html,body{width:auto!important;min-height:0!important;margin:0!important;background:#fff!important}
+  body *{visibility:hidden!important}
+  #receipt-preview,#receipt-preview *{visibility:visible!important}
+  #receipt-preview{position:fixed!important;top:0!important;left:0!important;z-index:99999!important;width:100%!important;max-width:100%!important;max-height:none!important;margin:0!important;padding:5mm!important;border:0!important;border-radius:0!important;background:#fff!important;color:#111!important;box-shadow:none!important;overflow:visible!important}
+  #receipt-preview[data-template="thermal"]{width:72mm!important;max-width:72mm!important}
+  #receipt-preview[data-template="minimal"]{width:90mm!important;max-width:90mm!important}
+  #receipt-preview[data-template="a4"]{width:100%!important;max-width:190mm!important}
+  #receipt-preview .rbg-receipt-brand h3{color:#111!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="../" aria-label="freesolution.tech home"><span class="brand-mark" aria-hidden="true">f</span><span>freesolution.tech</span></a><nav class="main-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../tools.html" aria-current="page">Tools</a><a href="../stories.html">Insights</a><a href="../author.html">Authors</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a class="button header-cta" href="../tools.html">Explore Tools</a></nav><div class="header-actions"><button class="icon-button" type="button" aria-label="Search" data-search-open><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.7"/></svg><span class="shortcut">Ctrl K</span></button><button class="icon-button" type="button" aria-label="Switch color theme" data-theme-toggle><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l2.2-2.2" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="icon-button menu-button" type="button" aria-label="Open menu" aria-expanded="false" data-menu-button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7"/></svg></button></div></div></header>
+<nav class="mobile-drawer" id="mobile-navigation" aria-label="Mobile navigation" data-mobile-drawer><a href="../">Home</a><a href="../tools.html" aria-current="page">Tools</a><a href="../stories.html">Insights</a><a href="../author.html">Authors</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a class="button header-cta" href="../tools.html">Explore Tools</a></nav>
+<main id="main-content">
+  <header class="rbg-hero container">
+    <nav class="article-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../tools.html">Tools</a></li><li aria-current="page">Restaurant Bill Generator</li></ol></nav>
+    <p class="eyebrow">Private, browser-based tool</p>
+    <h1>Restaurant Bill Generator</h1>
+    <p class="lede">Create a clear, itemized sample dining receipt with live totals, tax breakdowns, and print-ready layouts. Your entries stay on this device.</p>
+    <p class="rbg-disclaimer"><strong aria-hidden="true">Sample use:</strong><span>For sample receipts, mockups, personal budgeting, POS testing, and educational use only — clearly marked as a sample/dummy bill tool.</span></p>
+  </header>
+  <section class="rbg-tool-wrap" aria-label="Restaurant bill generator tool">
+    <div class="container rbg-tool-grid">
+      <section class="rbg-card" aria-labelledby="rbg-form-title">
+        <h2 id="rbg-form-title">Receipt details</h2>
+        <form id="bill-form" autocomplete="off">
+          <fieldset class="rbg-group">
+            <legend>Receipt style &amp; currency</legend>
+            <div class="rbg-fields">
+              <div class="rbg-field"><label for="receipt-style">Receipt template</label><select id="receipt-style"><option value="thermal">80mm Thermal POS Slip</option><option value="minimal">Modern Minimalist Café Check</option><option value="a4">A4 Formal GST Tax Invoice</option></select></div>
+              <div class="rbg-field"><label for="currency">Currency</label><select id="currency"><option value="USD">USD ($)</option><option value="PKR">PKR (Rs)</option><option value="INR">INR (₹)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option><option value="CAD">CAD (C$)</option></select></div>
+            </div>
+          </fieldset>
+          <fieldset class="rbg-group">
+            <legend>Restaurant details</legend>
+            <div class="rbg-fields">
+              <div class="rbg-field"><label for="restaurant-name">Restaurant name</label><input id="restaurant-name" type="text" value="The Corner Bistro" maxlength="80"></div>
+              <div class="rbg-field"><label for="restaurant-location">Address / location &amp; city</label><input id="restaurant-location" type="text" value="Main Boulevard, Wah Cantt / New York" maxlength="120"></div>
+              <div class="rbg-field"><label for="phone">Phone number</label><input id="phone" type="tel" value="+1 (555) 010-2040" maxlength="40"></div>
+              <div class="rbg-field"><label for="tax-id">Optional Tax ID / GSTIN / NTN</label><input id="tax-id" type="text" placeholder="Optional" maxlength="50"></div>
+              <div class="rbg-field"><label for="table-number">Table number</label><input id="table-number" type="text" value="07" maxlength="20"></div>
+              <div class="rbg-field"><label for="invoice-number">Invoice / bill number</label><div class="rbg-input-with-button"><input id="invoice-number" type="text" maxlength="32"><button class="rbg-mini-button" id="generate-invoice" type="button">Generate</button></div></div>
+              <div class="rbg-field"><label for="bill-date">Date</label><input id="bill-date" type="date"></div>
+              <div class="rbg-field"><label for="bill-time">Time</label><input id="bill-time" type="time"></div>
+              <div class="rbg-field"><label for="server-name">Cashier / server name</label><input id="server-name" type="text" value="Jordan" maxlength="60"></div>
+              <div class="rbg-field"><label for="payment-method">Payment method</label><select id="payment-method"><option>Cash</option><option>Credit/Debit Card</option><option>Online Transfer</option></select></div>
+            </div>
+          </fieldset>
+          <fieldset class="rbg-group">
+            <legend>Menu items</legend>
+            <div id="item-rows" class="rbg-items"></div>
+            <button class="rbg-add-button" id="add-item" type="button">+ Add Item</button>
+          </fieldset>
+          <fieldset class="rbg-group">
+            <legend>Taxes, discounts &amp; service charges</legend>
+            <div class="rbg-fields">
+              <div class="rbg-field"><label for="tax-preset">Tax preset</label><select id="tax-preset"><option value="none">No Tax (0%)</option><option value="sales8">Standard Sales Tax (8%)</option><option value="gst5">GST Split (CGST 2.5% + SGST 2.5% = 5%)</option><option value="gst18">GST Split (9% + 9% = 18%)</option><option value="gst16">Pakistan/General GST (16%)</option><option value="custom">Custom Flat Tax (%)</option></select></div>
+              <div class="rbg-field rbg-tax-custom" id="custom-tax-field" hidden><label for="custom-tax">Custom flat tax (%)</label><input id="custom-tax" type="number" min="0" max="100" step="0.01" value="0" inputmode="decimal"></div>
+              <div class="rbg-field"><label for="discount-type">Discount type</label><select id="discount-type"><option value="percent">Percentage (%)</option><option value="flat">Flat amount</option></select></div>
+              <div class="rbg-field"><label for="discount-value">Optional discount</label><input id="discount-value" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
+              <div class="rbg-field"><label for="service-charge">Optional service charge / tip (%)</label><input id="service-charge" type="number" min="0" max="100" step="0.01" value="0" inputmode="decimal"></div>
+              <div class="rbg-field rbg-field--wide"><label for="footer-note">Optional footer note</label><input id="footer-note" type="text" value="Thank you for dining with us!" maxlength="120"></div>
+            </div>
+            <p class="rbg-hint">Discount is applied before tax and service charge. Service charge is calculated on the discounted subtotal; tax is calculated on the discounted subtotal.</p>
+          </fieldset>
+        </form>
+      </section>
+      <section class="rbg-card rbg-preview-card" aria-labelledby="preview-title">
+        <div class="rbg-preview-top"><h2 id="preview-title">Live receipt preview</h2><label class="rbg-mark-toggle"><input id="mark-sample" type="checkbox" checked> Mark as sample</label></div>
+        <div id="receipt-preview" data-template="thermal" aria-live="polite" aria-label="Live sample receipt preview"></div>
+        <div class="rbg-action-row">
+          <button class="button" id="download-pdf" type="button">Download PDF</button>
+          <button class="button secondary" id="print-receipt" type="button">Print Receipt</button>
+          <button class="button secondary" id="reset-sample" type="button">Reset / Sample Data</button>
+        </div>
+        <p class="rbg-preview-hint">PDF uses your browser’s print dialog. Choose “Save as PDF” for a crisp, vector-sharp file.</p>
+      </section>
+    </div>
+  </section>
+  <article class="rbg-editorial article-copy container">
+    <section aria-labelledby="rbg-how-to">
+      <h2 id="rbg-how-to">How to Use the Restaurant Bill Generator (Step-by-Step)</h2>
+      <ol>
+        <li>Enter restaurant name, location, and date.</li>
+        <li>Add dishes, quantities, and prices.</li>
+        <li>Choose your GST/sales tax rate, currency, and discount.</li>
+        <li>Preview the live receipt and click <strong>Download PDF</strong>.</li>
+      </ol>
+    </section>
+    <section aria-labelledby="rbg-why">
+      <h2 id="rbg-why">Why Use a Dummy Restaurant Bill Generator? (Common Legitimate Uses)</h2>
+      <ul>
+        <li><strong>App &amp; POS UI Mockups:</strong> testing thermal printer layouts and food-delivery apps.</li>
+        <li><strong>Personal Budgeting:</strong> splitting group dinners and logging food spending.</li>
+        <li><strong>Training &amp; Classroom Demos:</strong> teaching students tax/GST math.</li>
+        <li><strong>Backup Guest Checks:</strong> a quick itemized check when a POS goes offline.</li>
+      </ul>
+      <p>This dummy restaurant bill generator is intended for clearly identified examples, prototypes, and personal records—not as proof of purchase or an official tax document.</p>
+    </section>
+    <section aria-labelledby="rbg-features">
+      <h2 id="rbg-features">Features Built for Global Dining Formats</h2>
+      <div class="rbg-feature-grid">
+        <article class="rbg-feature-card"><h3>100% Client-Side Privacy</h3><p>No bill data is uploaded to a server; calculations and preview run in this browser.</p></article>
+        <article class="rbg-feature-card"><h3>Multi-Currency &amp; GST/VAT Support</h3><p>Choose USD, PKR, INR, GBP, EUR, or CAD and apply a matching tax preset or custom rate.</p></article>
+        <article class="rbg-feature-card"><h3>Thermal 80mm &amp; A4 Print Ready</h3><p>Switch among a thermal slip, a minimalist café check, and a formal A4 invoice layout.</p></article>
+        <article class="rbg-feature-card"><h3>Instant Real-Time Calculation</h3><p>Item totals, discounts, service charges, tax, and grand total update as you type.</p></article>
+      </div>
+    </section>
+    <section class="faq-list" aria-labelledby="rbg-faq">
+      <h2 id="rbg-faq">Frequently Asked Questions (FAQs)</h2>
+      <details><summary>Is this Restaurant Bill Generator free to use?</summary><p>Yes. The Restaurant Bill Generator is free to use in your browser, with no account required.</p></details>
+      <details><summary>Can I download the generated food bill as a PDF?</summary><p>Yes. Select Download PDF to open your browser’s print dialog, then choose Save as PDF. The print layout contains only the receipt.</p></details>
+      <details><summary>How do I add GST, sales tax, or service charges?</summary><p>Choose a tax preset to apply its rate; select Custom Flat Tax to enter a percentage. Add an optional discount and service charge, and the live preview updates automatically. Tax is calculated on the discounted subtotal; service charge is calculated on the discounted subtotal before tax.</p></details>
+      <details><summary>Is any data saved or uploaded when I use this dummy restaurant bill generator?</summary><p>No. Bill details are processed in your browser and are not uploaded or saved by this tool.</p></details>
+      <details><summary>Can I switch between thermal receipt style and A4 invoice format?</summary><p>Yes. Choose 80mm Thermal POS Slip, Modern Minimalist Café Check, or A4 Formal GST Tax Invoice from the receipt style selector.</p></details>
+    </section>
+  </article>
+  <div class="container author-card author-bio">
+    <img class="author-photo" src="../images/MALIK%20ASHHAD%20NADEEM%20-founder-freesolution.tech.jpeg" alt="Malik Ashhad Nadeem, Founder and Engineer at freesolution.tech" width="768" height="1024" loading="lazy" decoding="async">
+    <div class="author-card-copy"><h2 class="author-heading"><a href="../author.html#malik-ashhad-nadeem">Malik Ashhad Nadeem</a></h2>
+      <p class="author-role">Founder &amp; Engineer | freesolution.tech</p>
+      <p class="author-bio-text">Engineer with strong expertise in web development and technical writing, focused on building clear, reliable, and free browser-based tools.</p>
+      <a class="text-link author-profile-link" href="../author.html#malik-ashhad-nadeem">View author profile <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">f</span><span>freesolution.tech</span></a><p>Practical browser tools and clear technical guides, built by engineers for everyday decisions.</p></div><div class="footer-col"><h2>Tools</h2><a href="../tools/password-generator.html">Password Generator</a><a href="../tools/json-formatter.html">JSON Formatter</a><a href="../tools/image-resize-calculator.html">Image Resize Calculator</a><a href="../tools/text-counter.html">Text Counter</a><a href="../tools/ev-vs-petrol-calculator.html">EV vs Petrol Estimator</a><a href="../tools/fuel-average-calculator.html">Fuel Average Calculator</a><a href="./restaurant-bill-generator.html" aria-current="page">Restaurant Bill Generator</a></div><div class="footer-col"><h2>Insights</h2><a href="../stories.html">Guide library</a><a href="../stories.html">Insights hub</a><a href="../editors-picks.html">Editor’s picks</a><a href="../stories/is-ai-safe-future-of-ai.html">AI safety</a><a href="../blog/ev-vs-petrol-vehicles-worth-it-2026.html">EV vs Petrol debate</a></div><div class="footer-col"><h2>Publication &amp; Authors</h2><a href="../about.html">About &amp; editorial approach</a><a href="../author.html">Meet the authors</a><a href="../author.html#malik-ashhad-nadeem">Malik Ashhad Nadeem</a><a href="../author.html#saifullah-rustam">Saifullah Rustam</a></div><div class="footer-col"><h2>Legal &amp; Policies</h2><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms.html">Terms</a><a href="../disclaimer.html">Disclaimer</a><a href="../cookies.html">Cookie Policy</a><a href="../contact.html">Contact</a><a href="../robots.txt">robots.txt</a><a href="../sitemap.xml">sitemap.xml</a></div></div><div class="footer-bottom"><span>&copy; 2027 freesolution.tech</span><span>Practical Tech Guides &amp; Browser Tools</span></div></div></footer>
+<div class="search-modal" role="dialog" aria-modal="true" aria-label="Search freesolution" data-search-modal><div class="search-panel"><div class="search-box"><span class="mono"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7"/></svg></span><input type="search" placeholder="Search guides and tools&hellip;" aria-label="Search" data-search-input><button class="icon-button" type="button" aria-label="Close search" onclick="document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))">&times;</button></div><div class="search-results" data-search-results></div></div></div>
+<script src="../assets/js/main.js"></script>
+<script>
+(() => {
+  const form = document.getElementById("bill-form");
+  const itemRows = document.getElementById("item-rows");
+  const preview = document.getElementById("receipt-preview");
+  const currencySymbols = { USD: "$", PKR: "Rs ", INR: "₹", GBP: "£", EUR: "€", CAD: "C$" };
+  const initialItems = [
+    { name: "Chicken Burger", quantity: 2, price: 12.5 },
+    { name: "Pasta Alfredo", quantity: 1, price: 16 },
+    { name: "Iced Coffee", quantity: 2, price: 4.25 }
+  ];
+  const field = (id) => document.getElementById(id);
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+  })[character]);
+  const numberValue = (element, fallback = 0) => {
+    const value = Number(element.value);
+    return Number.isFinite(value) ? Math.max(0, value) : fallback;
+  };
+  const money = (amount) => {
+    const currency = field("currency").value;
+    const formatted = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
+    return `${currencySymbols[currency]}${formatted}`;
+  };
+  const safeText = (id) => field(id).value.trim();
+  const setInitialDateTime = () => {
+    const now = new Date();
+    const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+    field("bill-date").value = localDate.toISOString().slice(0, 10);
+    field("bill-time").value = localDate.toISOString().slice(11, 16);
+  };
+  const generateInvoiceNumber = () => {
+    const suffix = Math.random().toString(36).slice(2, 8).toUpperCase();
+    field("invoice-number").value = `CB-${new Date().getFullYear()}-${suffix}`;
+  };
+  const addItem = (item = { name: "", quantity: 1, price: 0 }) => {
+    const row = document.createElement("div");
+    row.className = "rbg-item-row";
+    row.innerHTML = `
+      <div class="rbg-item-cell"><label class="rbg-item-label">Item name</label><input type="text" class="rbg-item-name" maxlength="80" aria-label="Item name" value="${escapeHtml(item.name)}"></div>
+      <div class="rbg-item-cell"><label class="rbg-item-label">Qty</label><input type="number" class="rbg-item-qty" min="0" step="1" inputmode="numeric" aria-label="Quantity" value="${escapeHtml(item.quantity)}"></div>
+      <div class="rbg-item-cell"><label class="rbg-item-label">Unit price</label><input type="number" class="rbg-item-price" min="0" step="0.01" inputmode="decimal" aria-label="Unit price" value="${escapeHtml(item.price)}"></div>
+      <div class="rbg-item-cell"><span class="rbg-item-label">Line total</span><output class="rbg-item-total">—</output></div>
+      <button class="rbg-delete" type="button" aria-label="Delete item">&times;</button>`;
+    itemRows.append(row);
+    row.addEventListener("input", updatePreview);
+    row.querySelector(".rbg-delete").addEventListener("click", () => {
+      row.remove();
+      updatePreview();
+    });
+    updatePreview();
+  };
+  const taxDetails = () => {
+    const preset = field("tax-preset").value;
+    if (preset === "gst5") return [{ label: "CGST (2.5%)", rate: 2.5 }, { label: "SGST (2.5%)", rate: 2.5 }];
+    if (preset === "gst18") return [{ label: "CGST (9%)", rate: 9 }, { label: "SGST (9%)", rate: 9 }];
+    const rates = { none: 0, sales8: 8, gst16: 16, custom: numberValue(field("custom-tax")) };
+    const rate = rates[preset] || 0;
+    return rate ? [{ label: `Tax (${rate}%)`, rate }] : [];
+  };
+  const updatePreview = () => {
+    const items = [...itemRows.querySelectorAll(".rbg-item-row")].map((row) => ({
+      name: row.querySelector(".rbg-item-name").value.trim(),
+      quantity: numberValue(row.querySelector(".rbg-item-qty")),
+      price: numberValue(row.querySelector(".rbg-item-price"))
+    }));
+    let subtotal = 0;
+    itemRows.querySelectorAll(".rbg-item-row").forEach((row, index) => {
+      const lineTotal = items[index].quantity * items[index].price;
+      subtotal += lineTotal;
+      row.querySelector(".rbg-item-total").textContent = money(lineTotal);
+    });
+    const discountInput = numberValue(field("discount-value"));
+    const discount = Math.min(subtotal, field("discount-type").value === "percent"
+      ? subtotal * Math.min(discountInput, 100) / 100
+      : discountInput);
+    const discountedSubtotal = Math.max(0, subtotal - discount);
+    const serviceRate = Math.min(numberValue(field("service-charge")), 100);
+    const serviceCharge = discountedSubtotal * serviceRate / 100;
+    const taxes = taxDetails().map((tax) => ({ ...tax, amount: discountedSubtotal * tax.rate / 100 }));
+    const taxTotal = taxes.reduce((sum, tax) => sum + tax.amount, 0);
+    const total = discountedSubtotal + serviceCharge + taxTotal;
+    const template = field("receipt-style").value;
+    const itemsMarkup = items.filter((item) => item.name).map((item) => `
+      <tr><td>${escapeHtml(item.name)}</td><td>${item.quantity}</td><td>${money(item.price)}</td><td>${money(item.quantity * item.price)}</td></tr>`).join("");
+    const taxMarkup = taxes.map((tax) => `<div class="rbg-receipt-line"><span>${escapeHtml(tax.label)}</span><strong>${money(tax.amount)}</strong></div>`).join("");
+    const sampleMarkup = field("mark-sample").checked ? '<div class="rbg-receipt-sample">SAMPLE / DUMMY RECEIPT</div>' : "";
+    const taxId = safeText("tax-id");
+    const location = safeText("restaurant-location");
+    const phone = safeText("phone");
+    const invoice = safeText("invoice-number");
+    const footerNote = safeText("footer-note");
+    preview.dataset.template = template;
+    preview.innerHTML = `
+      ${sampleMarkup}
+      <header class="rbg-receipt-brand">
+        <h3>${escapeHtml(safeText("restaurant-name") || "Restaurant")}</h3>
+        ${location ? `<p>${escapeHtml(location)}</p>` : ""}
+        ${phone ? `<p>${escapeHtml(phone)}</p>` : ""}
+        ${taxId ? `<p class="rbg-tax-id">Tax ID: ${escapeHtml(taxId)}</p>` : ""}
+        ${template === "a4" ? "<p><strong>GST TAX INVOICE · SAMPLE</strong></p>" : ""}
+        ${template === "minimal" ? "<p>CAFÉ CHECK</p>" : ""}
+      </header>
+      <hr class="rbg-receipt-divider">
+      <div class="rbg-receipt-meta">
+        <span>Bill: ${escapeHtml(invoice || "—")}</span><span>Table: ${escapeHtml(safeText("table-number") || "—")}</span>
+        <span>Date: ${escapeHtml(field("bill-date").value || "—")}</span><span>Time: ${escapeHtml(field("bill-time").value || "—")}</span>
+        <span>Server: ${escapeHtml(safeText("server-name") || "—")}</span><span>${escapeHtml(field("currency").value)}</span>
+      </div>
+      <hr class="rbg-receipt-divider">
+      <table class="rbg-receipt-table"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+      <tbody>${itemsMarkup || '<tr><td class="rbg-empty-items" colspan="4">No items added</td></tr>'}</tbody></table>
+      <hr class="rbg-receipt-divider">
+      <div class="rbg-receipt-amounts">
+        <div class="rbg-receipt-line"><span>Subtotal</span><strong>${money(subtotal)}</strong></div>
+        ${discount > 0 ? `<div class="rbg-receipt-line"><span>Discount</span><strong>−${money(discount)}</strong></div>` : ""}
+        ${serviceCharge > 0 ? `<div class="rbg-receipt-line"><span>Service / tip (${serviceRate}%)</span><strong>${money(serviceCharge)}</strong></div>` : ""}
+        ${taxMarkup}
+        <div class="rbg-receipt-line rbg-receipt-total"><span>GRAND TOTAL</span><strong>${money(total)}</strong></div>
+      </div>
+      <p class="rbg-receipt-payment">Payment: ${escapeHtml(field("payment-method").value)}</p>
+      ${footerNote ? `<p class="rbg-receipt-note">${escapeHtml(footerNote)}</p>` : ""}`;
+  };
+  const setSampleData = () => {
+    field("receipt-style").value = "thermal";
+    field("currency").value = "USD";
+    field("restaurant-name").value = "The Corner Bistro";
+    field("restaurant-location").value = "Main Boulevard, Wah Cantt / New York";
+    field("phone").value = "+1 (555) 010-2040";
+    field("tax-id").value = "";
+    field("table-number").value = "07";
+    field("server-name").value = "Jordan";
+    field("payment-method").value = "Cash";
+    field("tax-preset").value = "sales8";
+    field("custom-tax").value = "0";
+    field("discount-type").value = "percent";
+    field("discount-value").value = "10";
+    field("service-charge").value = "5";
+    field("footer-note").value = "Thank you for dining with us!";
+    field("mark-sample").checked = true;
+    setInitialDateTime();
+    generateInvoiceNumber();
+    itemRows.replaceChildren();
+    initialItems.forEach(addItem);
+    field("custom-tax-field").hidden = true;
+    updatePreview();
+  };
+  form.addEventListener("input", updatePreview);
+  form.addEventListener("change", updatePreview);
+  field("tax-preset").addEventListener("change", () => {
+    field("custom-tax-field").hidden = field("tax-preset").value !== "custom";
+    updatePreview();
+  });
+  field("receipt-style").addEventListener("change", updatePreview);
+  field("currency").addEventListener("change", updatePreview);
+  field("mark-sample").addEventListener("change", updatePreview);
+  field("add-item").addEventListener("click", () => addItem());
+  field("generate-invoice").addEventListener("click", generateInvoiceNumber);
+  field("reset-sample").addEventListener("click", setSampleData);
+  field("download-pdf").addEventListener("click", () => window.print());
+  field("print-receipt").addEventListener("click", () => window.print());
+  setSampleData();
+})();
+</script>
+</body>
+</html>
