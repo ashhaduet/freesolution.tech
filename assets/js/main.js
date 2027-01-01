@@ -41,7 +41,11 @@
       {label:"EV vs Petrol Cost Estimator",path:"ev-vs-petrol-calculator.html"},
       {label:"Fuel Average & Trip Cost Calculator",path:"fuel-average-calculator.html"},
       {label:"Restaurant Bill Generator",path:"restaurant-bill-generator.html"},
-      {label:"ACT to SAT Calculator",path:"act-to-sat-calculator.html"}
+      {label:"ACT to SAT Calculator",path:"act-to-sat-calculator.html"},
+      {label:"Image Compressor",path:"image-compressor.html"},
+      {label:"PDF Merge & Split",path:"pdf-merge-split.html"},
+      {label:"Image to PDF Converter",path:"image-to-pdf.html"},
+      {label:"Passport Photo Maker",path:"passport-photo-maker.html"}
     ];
     const toolsLink = Array.from(primaryNav.children).find((item) => item.tagName === "A" && item.textContent.trim() === "Tools");
     let toolsDropdown = null;

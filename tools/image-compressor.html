@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F8F9FA">
+<title>Free Image Compressor: Reduce Image Size | freesolution</title>
+<meta name="description" content="Compress JPG, PNG, and WebP files in your browser. Set a target size, preview changes, and download locally. The tool reports when a target cannot be reached.">
+<meta name="publisher" content="freesolution.tech">
+<link rel="canonical" href="https://freesolution.tech/tools/image-compressor.html">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:title" content="Free Image Compressor: Reduce Image Size | freesolution">
+<meta property="og:description" content="Compress JPG, PNG, and WebP files in your browser. Set a target size, preview changes, and download locally. The tool reports when a target cannot be reached.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freesolution.tech/tools/image-compressor.html">
+<meta property="og:image" content="https://freesolution.tech/assets/images/image-compressor-freesolution.tech.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Image Compressor by freesolution.tech">
+<meta property="og:site_name" content="freesolution.tech">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Image Compressor: Reduce Image Size | freesolution">
+<meta name="twitter:description" content="Compress JPG, PNG, and WebP files in your browser. Set a target size, preview changes, and download locally. The tool reports when a target cannot be reached.">
+<meta name="twitter:image" content="https://freesolution.tech/assets/images/image-compressor-freesolution.tech.png">
+<meta name="twitter:image:alt" content="Image Compressor by freesolution.tech">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;family=Newsreader:opsz,wght,ital@6..72,400..700,1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/file-tools.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"Free Image Compressor",
+      "url":"https://freesolution.tech/tools/image-compressor.html",
+      "applicationCategory":"UtilitiesApplication",
+      "operatingSystem":"Any",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "description":"Compress JPG, PNG, and WebP images locally in the browser, compare file sizes, and download the result."
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://freesolution.tech/"},
+        {"@type":"ListItem","position":2,"name":"Tools","item":"https://freesolution.tech/tools.html"},
+        {"@type":"ListItem","position":3,"name":"Image Compressor","item":"https://freesolution.tech/tools/image-compressor.html"}
+      ]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"Is the image compressor private and free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. Image decoding, compression, previews, and downloads happen in your browser. The tool does not upload your image or require an account."}},
+        {"@type":"Question","name":"Can it always reach my target file size?","acceptedAnswer":{"@type":"Answer","text":"No. Some image content, format, dimensions, and browser encoders set a minimum possible size. The tool reports the actual output size and clearly warns when it remains above your target."}},
+        {"@type":"Question","name":"Which image formats can I compress?","acceptedAnswer":{"@type":"Answer","text":"You can open JPG, PNG, and WebP files. Choose the original format, JPEG, or WebP for output; PNG compression does not use a quality slider, so dimensions may need to shrink to meet a target."}},
+        {"@type":"Question","name":"Will compressing reduce image quality or dimensions?","acceptedAnswer":{"@type":"Answer","text":"JPEG and WebP quality changes can introduce visible artifacts, and reaching a small target may require reducing dimensions. Review the before and after previews before downloading."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="file-tool-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="../" aria-label="freesolution.tech home"><span class="brand-mark" aria-hidden="true">f</span><span>freesolution.tech</span></a><nav class="main-nav" aria-label="Primary navigation"><a href="../">Home</a><a href="../tools.html" aria-current="page">Tools</a><a href="../stories.html">Insights</a><a href="../author.html">Authors</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a class="button header-cta" href="../tools.html">Explore Tools</a></nav><div class="header-actions"><button class="icon-button" type="button" aria-label="Search" data-search-open><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.7"/></svg><span class="shortcut">Ctrl K</span></button><button class="icon-button" type="button" aria-label="Switch color theme" data-theme-toggle><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="icon-button menu-button" type="button" aria-label="Open menu" aria-expanded="false" data-menu-button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7"/></svg></button></div></div></header>
+<nav class="mobile-drawer" id="mobile-navigation" aria-label="Mobile navigation" data-mobile-drawer><a href="../">Home</a><a href="../tools.html" aria-current="page">Tools</a><a href="../stories.html">Insights</a><a href="../author.html">Authors</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a class="button header-cta" href="../tools.html">Explore Tools</a></nav>
+<main id="main-content">
+  <header class="file-tool-hero container">
+    <nav class="article-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../tools.html">Tools</a></li><li aria-current="page">Image Compressor</li></ol></nav>
+    <p class="eyebrow">Private, browser-based image utility</p>
+    <h1>Free Image Compressor</h1>
+    <p class="lede file-tool-answer">Image Compressor reduces JPG, PNG, and WebP files entirely in your browser. Choose a target size in kilobytes, compare the original with the processed result, and download when it fits. If image format, detail, or minimum dimensions prevent the target, the tool reports the actual output instead of promising a smaller file.</p>
+    <p class="file-tool-privacy"><strong>Privacy:</strong> Image decoding and compression stay on this device. No file is uploaded or saved by this page.</p>
+  </header>
+  <section class="file-tool-section" aria-label="Image compressor">
+    <div class="container">
+      <div class="file-tool-card">
+        <div class="file-tool-grid">
+          <section class="file-tool-controls" aria-labelledby="compressor-title">
+            <h2 id="compressor-title">Compress an image</h2>
+            <p class="file-tool-intro">Choose a supported image and set a maximum output size. The preview updates as your settings change.</p>
+            <div class="file-tool-field"><label for="compress-file">JPG, PNG, or WebP image</label><input id="compress-file" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"></div>
+            <div class="file-tool-fields">
+              <div class="file-tool-field"><label for="target-kb">Target maximum (KB)</label><input id="target-kb" type="number" min="1" max="1000000" step="1" value="200" inputmode="numeric"></div>
+              <div class="file-tool-field"><label for="output-format">Output format</label><select id="output-format"><option value="original">Keep original format</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></div>
+            </div>
+            <div class="file-tool-field"><label for="quality">JPEG / WebP quality: <output id="quality-value">80%</output></label><input id="quality" type="range" min="35" max="95" step="1" value="80" aria-describedby="quality-hint"></div>
+            <p class="file-tool-hint" id="quality-hint">Quality applies only to JPEG and WebP. PNG has no lossy quality setting; its dimensions may be reduced if needed.</p>
+            <p class="file-tool-hint">For a smaller target, the compressor may reduce quality and dimensions. Review the result before using it.</p>
+            <div class="file-tool-actions"><button class="button" id="download-compressed" type="button" disabled>Download compressed image</button></div>
+            <p class="file-tool-status" id="compress-status" role="status" aria-live="polite">Choose an image to begin.</p>
+          </section>
+          <section class="file-tool-output" aria-labelledby="compression-preview-title">
+            <h3 id="compression-preview-title">Before and after</h3>
+            <div class="file-tool-preview-grid">
+              <figure class="file-tool-preview"><figcaption>Original</figcaption><div class="file-tool-preview-frame"><img id="before-image" alt="Original image preview" hidden><p id="before-empty">Choose an image to preview.</p></div></figure>
+              <figure class="file-tool-preview"><figcaption>Compressed output</figcaption><div class="file-tool-preview-frame"><img id="after-image" alt="Compressed image preview" hidden><p id="after-empty">Your processed preview will appear here.</p></div></figure>
+            </div>
+            <div class="file-tool-stat-grid" aria-live="polite">
+              <div class="file-tool-stat"><span>Original size</span><strong id="original-size">Not loaded</strong></div>
+              <div class="file-tool-stat"><span>Output size</span><strong id="output-size">Not ready</strong></div>
+              <div class="file-tool-stat"><span>Size change</span><strong id="size-change">Not ready</strong></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+  <article class="file-tool-article section-sm narrow">
+    <section aria-labelledby="compress-how-title"><h2 id="compress-how-title">How to compress an image</h2><ol><li>Select a JPG, PNG, or WebP file from this device.</li><li>Enter the maximum file size in KB and choose an output format.</li><li>Review the live previews, actual file size, and target status.</li><li>Download the result if its quality and dimensions suit your use.</li></ol>
+      <h3>Worked example</h3><p>If a source image is 1,200 KB and your target is 300 KB, the requested reduction is 900 KB, or 75%. The browser tests its available encoding settings and reports the actual result; this arithmetic is not a promise that every image can reach 300 KB.</p>
+      <h3>Limitations</h3><p>Results depend on the browser’s image encoder, source format, image detail, and device memory. JPEG and WebP quality changes can soften edges or add artifacts. Reaching a very small target may reduce pixel dimensions, and PNG output may remain larger than expected.</p>
+      <p class="file-tool-limit"><strong>Privacy note:</strong> The selected image is read and encoded locally. The page has no image-upload endpoint and does not store the file.</p>
+    </section>
+    <section class="file-tool-faq" aria-labelledby="compress-faq-title"><h2 id="compress-faq-title">Frequently asked questions</h2>
+      <details><summary>Is the image compressor private and free to use?</summary><p>Yes. Image decoding, compression, previews, and downloads happen in your browser. The tool does not upload your image or require an account.</p></details>
+      <details><summary>Can it always reach my target file size?</summary><p>No. Some image content, format, dimensions, and browser encoders set a minimum possible size. The tool reports the actual output size and clearly warns when it remains above your target.</p></details>
+      <details><summary>Which image formats can I compress?</summary><p>You can open JPG, PNG, and WebP files. Choose the original format, JPEG, or WebP for output; PNG compression does not use a quality slider, so dimensions may need to shrink to meet a target.</p></details>
+      <details><summary>Will compressing reduce image quality or dimensions?</summary><p>JPEG and WebP quality changes can introduce visible artifacts, and reaching a small target may require reducing dimensions. Review the before and after previews before downloading.</p></details>
+    </section>
+    <p class="file-tool-last-updated">Author: <strong>Malik Ashhad Nadeem</strong> · Last updated: <time datetime="2027-01-01">January 1, 2027</time></p>
+    <nav class="file-tool-related" aria-label="Related tools"><a href="./image-resize-calculator.html">Image Resize Calculator</a><a href="./image-to-pdf.html">Image to PDF Converter</a><a href="../tools.html">All browser tools</a></nav>
+  </article>
+  <div class="container author-card author-bio">
+    <img class="author-photo" src="../images/MALIK%20ASHHAD%20NADEEM%20-founder-freesolution.tech.jpeg" alt="Malik Ashhad Nadeem, Founder and Engineer at freesolution.tech" width="768" height="1024" loading="lazy" decoding="async">
+    <div class="author-card-copy"><h2 class="author-heading"><a href="../author.html#malik-ashhad-nadeem">Malik Ashhad Nadeem</a></h2><p class="author-role">Founder &amp; Engineer | freesolution.tech</p><p class="author-bio-text">Engineer with strong expertise in web development and technical writing, focused on building clear, reliable, and free browser-based tools.</p><a class="text-link author-profile-link" href="../author.html#malik-ashhad-nadeem">View author profile <span aria-hidden="true">&rarr;</span></a></div>
+  </div>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">f</span><span>freesolution.tech</span></a><p>Practical browser tools and clear technical guides, built by engineers for everyday decisions.</p></div><div class="footer-col"><h2>Tools</h2><a href="./image-compressor.html" aria-current="page">Image Compressor</a><a href="./pdf-merge-split.html">PDF Merge &amp; Split</a><a href="./image-to-pdf.html">Image to PDF Converter</a><a href="./passport-photo-maker.html">Passport Photo Maker</a><a href="./image-resize-calculator.html">Image Resize Calculator</a></div><div class="footer-col"><h2>Insights</h2><a href="../stories.html">Insights hub</a></div><div class="footer-col"><h2>Publication &amp; Authors</h2><a href="../about.html">About &amp; editorial approach</a><a href="../author.html">Meet the authors</a><a href="../author.html#malik-ashhad-nadeem">Malik Ashhad Nadeem</a></div><div class="footer-col"><h2>Legal &amp; Policies</h2><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms.html">Terms</a><a href="../disclaimer.html">Disclaimer</a><a href="../cookies.html">Cookie Policy</a><a href="../contact.html">Contact</a><a href="../sitemap.xml">sitemap.xml</a></div></div><div class="footer-bottom"><span>&copy; 2027 freesolution.tech</span><span>Practical Tech Guides &amp; Browser Tools</span></div></div></footer>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/image-compressor.js"></script>
+</body>
+</html>
