@@ -1415,14 +1415,11 @@ body.ai-future-page .ai-external-note {
 .home-hero > .container{position:relative;z-index:2}
 .home-hero-image-layer{position:absolute;z-index:-1;inset:0;width:100%;height:100%;overflow:hidden;background:#0F172A;pointer-events:none}
 .home-hero-image-layer img{position:absolute;inset:0;width:100%;height:100%;transform:none;object-fit:cover;object-position:center;opacity:1}
-.home-hero-image-layer::after{position:absolute;inset:0;background:rgba(15,23,42,.25);content:""}
-@media(min-width:900px){
-  .home-hero-image-layer img{inset:auto;top:50%;left:50%;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(90deg) scale(1.2)}
-}
-.home-hero .eyebrow{color:var(--hero-muted)}
-.home-hero h1,:root[data-theme="dark"] .home-hero h1{color:var(--hero-text)}
-.home-hero .lede{color:var(--hero-muted)}
-.home-hero .home-title-slot,:root[data-theme="dark"] .home-hero .home-title-slot{color:var(--hero-accent);font-style:italic}
+.home-hero-image-layer::after{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,23,42,.88) 0%,rgba(15,23,42,.72) 50%,rgba(15,23,42,.45) 100%);content:""}
+.home-hero .eyebrow{color:#E2E8F0}
+.home-hero h1,:root[data-theme="dark"] .home-hero h1{color:#FFFFFF;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.home-hero .lede{color:#F1F5F9}
+.home-hero .home-title-slot,:root[data-theme="dark"] .home-hero .home-title-slot{color:#6EE7B7;font-style:italic;text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .home-hero .home-title-static-cursor,.home-hero .home-title-cursor{color:var(--hero-accent)}
 .home-hero .home-hero-actions .button.secondary{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:var(--hero-text)}
 .home-hero .home-hero-actions .button.secondary:hover{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.2);color:var(--hero-text)}
@@ -1439,7 +1436,7 @@ body.home-page .header-actions .icon-button:hover{background:rgba(255,255,255,.0
 body.home-page .shortcut{border-color:rgba(255,255,255,.16);color:var(--hero-muted)}
 body.home-page .main-nav .header-cta,body.home-page .mobile-drawer .header-cta{border-color:var(--accent-emerald);background:var(--accent-emerald);color:var(--text-on-accent)}
 body.home-page .main-nav .header-cta:hover,body.home-page .mobile-drawer .header-cta:hover{border-color:var(--accent-emerald);background:var(--accent-emerald);color:var(--text-on-accent)}
-body.home-page .home-hero-badge{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:var(--hero-muted)}
+body.home-page .home-hero-badge{border:1px solid rgba(255,255,255,.18);background:rgba(15,23,42,.90);color:#F8FAFC}
 body.home-page .home-hero-badge i{color:var(--hero-accent)}
 body.home-page .home-hero-aside{border-color:rgba(255,255,255,.12);background-color:rgba(15,23,42,.85);color:var(--hero-text)}
 body.home-page .home-hero-aside .micro-label{color:var(--hero-accent)}
