@@ -33,6 +33,78 @@
       themeButton.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2" stroke="currentColor" stroke-width="1.6"/></svg>';
       actions.appendChild(themeButton);
     }
+    const toolItems = [
+      {label:"Password Generator",path:"password-generator.html"},
+      {label:"JSON Formatter",path:"json-formatter.html"},
+      {label:"Image Resize Calculator",path:"image-resize-calculator.html"},
+      {label:"Text Counter",path:"text-counter.html"},
+      {label:"EV vs Petrol Cost Estimator",path:"ev-vs-petrol-calculator.html"},
+      {label:"Fuel Average & Trip Cost Calculator",path:"fuel-average-calculator.html"},
+      {label:"Restaurant Bill Generator",path:"restaurant-bill-generator.html"},
+      {label:"ACT to SAT Calculator",path:"act-to-sat-calculator.html"}
+    ];
+    const toolsLink = Array.from(primaryNav.children).find((item) => item.tagName === "A" && item.textContent.trim() === "Tools");
+    let toolsDropdown = null;
+    let toolsMenu = null;
+    if (toolsLink) {
+      toolsDropdown = document.createElement("div");
+      toolsDropdown.className = "nav-tools-dropdown";
+      toolsLink.insertAdjacentElement("beforebegin", toolsDropdown);
+      toolsDropdown.appendChild(toolsLink);
+
+      const toolsToggle = document.createElement("button");
+      toolsToggle.className = "nav-tools-toggle";
+      toolsToggle.type = "button";
+      toolsToggle.setAttribute("aria-label", "Browse all tools");
+      toolsToggle.setAttribute("aria-expanded", "false");
+      toolsToggle.setAttribute("aria-controls", "all-tools-menu");
+      toolsToggle.innerHTML = '<svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      toolsDropdown.appendChild(toolsToggle);
+
+      toolsMenu = document.createElement("div");
+      toolsMenu.className = "nav-tools-menu";
+      toolsMenu.id = "all-tools-menu";
+      toolsMenu.setAttribute("role", "group");
+      toolsMenu.setAttribute("aria-label", "All browser tools");
+      const canonical = document.querySelector('link[rel="canonical"]');
+      const canonicalPath = canonical ? new URL(canonical.href).pathname : "";
+      const currentPath = window.location.pathname;
+      const localRootPath = canonicalPath && canonicalPath !== "/" && currentPath.endsWith(canonicalPath)
+        ? currentPath.slice(0, -canonicalPath.length)
+        : currentPath.slice(0, currentPath.lastIndexOf("/")).replace(/\/$/, "");
+      const siteRoot = window.location.protocol === "file:"
+        ? new URL(`${localRootPath}/`, "file:///")
+        : new URL("/", window.location.origin);
+      toolItems.forEach((item) => {
+        const link = document.createElement("a");
+        link.className = "nav-tools-link";
+        link.href = new URL(`tools/${item.path}`, siteRoot).href;
+        link.textContent = item.label;
+        if (new URL(link.href).pathname === currentPath) link.setAttribute("aria-current", "page");
+        toolsMenu.appendChild(link);
+      });
+      toolsDropdown.appendChild(toolsMenu);
+
+      const setToolsOpen = (open) => {
+        toolsDropdown.classList.toggle("open", open);
+        toolsToggle.setAttribute("aria-expanded", String(open));
+      };
+      toolsToggle.addEventListener("click", () => {
+        setToolsOpen(toolsToggle.getAttribute("aria-expanded") !== "true");
+      });
+      toolsDropdown.addEventListener("focusout", (event) => {
+        if (!toolsDropdown.contains(event.relatedTarget)) setToolsOpen(false);
+      });
+      toolsDropdown.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setToolsOpen(false);
+          toolsToggle.focus();
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (!toolsDropdown.contains(event.target)) setToolsOpen(false);
+      });
+    }
     let mobileNav = document.querySelector("[data-mobile-drawer]");
     if (!mobileNav) {
       mobileNav = document.createElement("nav");
@@ -43,7 +115,27 @@
     mobileNav.setAttribute("aria-label", "Mobile navigation");
     mobileNav.setAttribute("data-mobile-drawer", "");
     mobileNav.innerHTML = "";
-    primaryNav.querySelectorAll("a").forEach((link) => mobileNav.appendChild(link.cloneNode(true)));
+    Array.from(primaryNav.children).forEach((item) => {
+      if (item === toolsDropdown) {
+        mobileNav.appendChild(toolsLink.cloneNode(true));
+        const mobileTools = document.createElement("div");
+        mobileTools.className = "mobile-tool-links";
+        mobileTools.setAttribute("role", "group");
+        mobileTools.setAttribute("aria-label", "All browser tools");
+        const heading = document.createElement("span");
+        heading.className = "mobile-tool-links-heading";
+        heading.textContent = "All tools";
+        mobileTools.appendChild(heading);
+        toolsMenu.querySelectorAll("a").forEach((link) => {
+          const mobileLink = link.cloneNode(true);
+          mobileLink.classList.add("mobile-tool-link");
+          mobileTools.appendChild(mobileLink);
+        });
+        mobileNav.appendChild(mobileTools);
+      } else if (item.tagName === "A") {
+        mobileNav.appendChild(item.cloneNode(true));
+      }
+    });
 
     let menuToggle = actions.querySelector("[data-menu-button]");
     if (!menuToggle) {
