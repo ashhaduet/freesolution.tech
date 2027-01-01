@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;family=Newsreader:opsz,wght,ital@6..72,400..700,1&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/article-layout.css">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -114,10 +115,35 @@
       <aside class="fuel-article-tool-cta"><div><p class="eyebrow">Put your own numbers to work</p><strong>Try the Free Fuel Average Calculator</strong><p>Estimate km/L, U.S. MPG, trip fuel, and commute cost with your own pump price.</p></div><a class="button" href="../tools/fuel-average-calculator.html">Open the calculator <span aria-hidden="true">&rarr;</span></a></aside>
       <div class="article-meta"><span>By <a href="../author.html#malik-ashhad-nadeem">Malik Ashhad Nadeem</a></span><span>Published January 1, 2027</span></div>
     </header>
-    <div class="container">
-      <figure class="article-figure fuel-guide-hero-art"><img src="../assets/how-to-maintain-fuel-average-freesolution.tech.svg" alt="How to Maintain Fuel Average on Different CC and Horsepower Cars - freesolution.tech" width="1200" height="675" fetchpriority="high"><figcaption>A tank-to-tank measurement is more useful than a single dashboard reading or an engine-size rule of thumb.</figcaption></figure>
-      <div class="article-copy fuel-guide-body">
-        <aside class="quick-answer" aria-label="Quick answer"><strong>Quick answer</strong><p>To maintain fuel average, measure distance divided by fuel used, keep tyres at the manufacturer’s pressure, service filters and spark plugs on schedule, and drive smoothly. Engine CC and horsepower suggest a broad range, not a guaranteed km/L figure; traffic, load, weather, and vehicle condition can change the result substantially.</p></aside>
+    <div class="article-layout-shell" data-article-layout>
+      <aside class="article-toc" aria-label="Article contents">
+        <nav class="article-toc-desktop" aria-label="On this page">
+          <p class="article-toc-eyebrow">On this page</p>
+          <ol class="article-toc-list" data-article-toc-list></ol>
+        </nav>
+        <details class="article-toc-mobile">
+          <summary>On This Page</summary>
+          <ol class="article-toc-list" data-article-toc-list></ol>
+        </details>
+      </aside>
+      <div class="article-layout-main">
+        <figure class="article-figure fuel-guide-hero-art"><img src="../assets/how-to-maintain-fuel-average-freesolution.tech.svg" alt="How to Maintain Fuel Average on Different CC and Horsepower Cars - freesolution.tech" width="1200" height="675" fetchpriority="high"><figcaption>A tank-to-tank measurement is more useful than a single dashboard reading or an engine-size rule of thumb.</figcaption></figure>
+        <div class="article-copy fuel-guide-body" data-article-toc-source>
+          <aside class="article-takeaways" aria-label="Key takeaways">
+            <p class="article-takeaways-eyebrow">Key Takeaways</p>
+            <p class="article-takeaways-summary">Measure fuel economy using total distance divided by total fuel consumed across repeatable full-to-full refills. Maintenance and smooth driving help, but engine size alone cannot guarantee a particular result because route, load, weather, and vehicle condition all affect consumption.</p>
+            <div class="article-takeaways-grid">
+              <div class="article-takeaway"><span class="article-takeaway-number">01</span><span>Fuel average = total distance ÷ total fuel consumed; 450 km ÷ 30 L = 15 km/L.</span></div>
+              <div class="article-takeaway"><span class="article-takeaway-number">02</span><span>15 km/L is about 6.7 L/100 km or 35.3 U.S. MPG.</span></div>
+              <div class="article-takeaway"><span class="article-takeaway-number">03</span><span>Engine CC and horsepower indicate broad planning ranges, not guaranteed mileage.</span></div>
+              <div class="article-takeaway"><span class="article-takeaway-number">04</span><span>Tyre pressure, maintenance, route, traffic, weather, and load change real-world results.</span></div>
+            </div>
+          </aside>
+          <aside class="callout-tool">
+            <p class="callout-tool-eyebrow">FREE TOOL</p>
+            <p>Enter your distance, fuel use, and local price to estimate economy and trip cost.</p>
+            <a href="../tools/fuel-average-calculator.html">Open the Fuel Average Calculator <span aria-hidden="true">&rarr;</span></a>
+          </aside>
 
         <section id="fuel-average-definition">
           <h2>What Is Meant by Fuel Average? (Simple Engineering Explanation)</h2>
@@ -161,7 +187,7 @@
 
         <section id="fuel-price-snapshot">
           <h2>Latest Fuel Prices Snapshot: US, Canada &amp; Pakistan (2027 Outlook)</h2>
-          <p>Prices below are dated reference points, not live quotes. U.S. values use the EIA weekly national series for Dec 21, 2026, rounded to cents; the 2027 figures are EIA forecasts. Canada varies materially by province and city. Pakistan’s petrol value was the OGRA-notified rate in force Dec 25–28, 2026. Verify a local price before planning a purchase or trip.</p>
+          <aside class="callout-note callout-note--warning"><p><strong>Price limitation:</strong> These are dated reference points, not live quotes. U.S. values use the EIA weekly national series for Dec 21, 2026, rounded to cents; the 2027 figures are EIA forecasts. Canada varies by province and city. Pakistan’s petrol value was the OGRA-notified rate in force Dec 25–28, 2026. Verify a local price before planning a purchase or trip.</p></aside>
           <div class="table-responsive"><table class="comparison-table">
             <thead><tr><th scope="col">Market / fuel</th><th scope="col">Dated reference</th><th scope="col">2027 outlook or local note</th><th scope="col">Source context</th></tr></thead>
             <tbody>
@@ -213,6 +239,7 @@
           </ol>
           <p>Engine-class ranges and the calculator’s +10% highway / −20% heavy-traffic factors are illustrative planning assumptions, not test-cycle results. Always compare model-specific specifications and your own repeated tank-to-tank measurements.</p>
         </section>
+        </div>
       </div>
     </div>
   </article>
@@ -220,9 +247,18 @@
     <img class="author-photo" src="../images/MALIK%20ASHHAD%20NADEEM%20-founder-freesolution.tech.jpeg" alt="Malik Ashhad Nadeem, Founder and Engineer at freesolution.tech" width="768" height="1024" loading="lazy" decoding="async">
     <div class="author-card-copy"><h2 class="author-heading"><a href="../author.html#malik-ashhad-nadeem">Malik Ashhad Nadeem</a></h2><p class="author-role">Founder &amp; Engineer | freesolution.tech</p><p class="author-bio-text">Engineer focused on building useful browser tools and explaining technical decisions with clear assumptions and practical examples.</p><a class="text-link author-profile-link" href="../author.html#malik-ashhad-nadeem">View author profile <span aria-hidden="true">&rarr;</span></a></div>
   </div>
+  <section class="related-guides" aria-labelledby="related-guides-title">
+    <div class="related-guides-header"><h2 id="related-guides-title">Related Guides</h2><a href="../stories.html">ALL GUIDES <span aria-hidden="true">&rarr;</span></a></div>
+    <div class="related-guides-grid">
+      <a class="related-guide-card" href="../blog/iphone-vs-android-security-2027.html"><img src="../assets/images/iphone-vs-android-security-freesolution.tech.png" alt="" width="1200" height="675" loading="lazy"><div class="related-guide-copy"><p class="related-guide-category">Security &amp; Privacy</p><h3>iPhone vs Android Security</h3><p>Compare update policies, device protections, real-world risks, and practical security steps.</p></div></a>
+      <a class="related-guide-card" href="../blog/germany-top-technology-mechanical-engineering-hub.html"><img src="../assets/images/germany-technology-engineering-hub-freesolution.tech.png" alt="" width="1200" height="675" loading="lazy"><div class="related-guide-copy"><p class="related-guide-category">Engineering</p><h3>Germany’s Technology &amp; Engineering Hub</h3><p>See how corporate research, applied institutes, and specialist manufacturers work together.</p></div></a>
+      <a class="related-guide-card" href="../blog/ev-vs-petrol-vehicles-worth-it-2026.html"><img src="../images/ev-vs-petrol-2026-thumbnail.webp" alt="" width="1200" height="675" loading="lazy"><div class="related-guide-copy"><p class="related-guide-category">Automotive</p><h3>EV vs Petrol: Costs &amp; Ownership</h3><p>Compare running costs, charging, maintenance, warranties, and resale with sourced assumptions.</p></div></a>
+    </div>
+  </section>
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">f</span><span>freesolution.tech</span></a><p>Practical browser tools and clear technical guides, built by engineers for everyday decisions.</p></div><div class="footer-col"><h2>Tools</h2><a href="../tools/password-generator.html">Password Generator</a><a href="../tools/json-formatter.html">JSON Formatter</a><a href="../tools/image-resize-calculator.html">Image Resize Calculator</a><a href="../tools/text-counter.html">Text Counter</a><a href="../tools/ev-vs-petrol-calculator.html">EV vs Petrol Estimator</a><a href="../tools/fuel-average-calculator.html">Fuel Average Calculator</a></div><div class="footer-col"><h2>Insights</h2><a href="../stories.html">Insights hub</a><a href="./how-to-maintain-fuel-average-guide.html" aria-current="page">Fuel Average Guide</a><a href="../blog/iphone-vs-android-security-2027.html">iPhone vs Android security</a><a href="../blog/ev-vs-petrol-vehicles-worth-it-2026.html">EV vs Petrol debate</a></div><div class="footer-col"><h2>Publication &amp; Authors</h2><a href="../about.html">About &amp; editorial approach</a><a href="../author.html">Meet the authors</a><a href="../author.html#malik-ashhad-nadeem">Malik Ashhad Nadeem</a><a href="../author.html#saifullah-rustam">Saifullah Rustam</a></div><div class="footer-col"><h2>Legal &amp; Policies</h2><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms.html">Terms</a><a href="../disclaimer.html">Disclaimer</a><a href="../cookies.html">Cookie Policy</a><a href="../contact.html">Contact</a><a href="../robots.txt">robots.txt</a><a href="../sitemap.xml">sitemap.xml</a></div></div><div class="footer-bottom"><span>&copy; 2027 freesolution.tech</span><span>Practical Tech Guides &amp; Browser Tools</span></div></div></footer>
 <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search freesolution" data-search-modal><div class="search-panel"><div class="search-box"><span class="mono"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7"/></svg></span><input type="search" placeholder="Search guides and tools&hellip;" aria-label="Search" data-search-input><button class="icon-button" type="button" aria-label="Close search" onclick="document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))">&times;</button></div><div class="search-results" data-search-results></div></div></div>
 <script src="../assets/js/main.js"></script>
+<script src="../assets/js/article-layout.js"></script>
 </body>
 </html>
