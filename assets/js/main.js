@@ -196,142 +196,47 @@
   const searchModal = document.querySelector("[data-search-modal]");
   const searchInput = document.querySelector("[data-search-input]");
   const searchResults = document.querySelector("[data-search-results]");
-  let searchStatus = searchModal?.querySelector("[data-search-status]");
-  let searchOpener = null;
-  if (searchResults) {
-    searchResults.id = searchResults.id || "site-search-results";
-    searchResults.setAttribute("aria-live", "polite");
-    if (searchInput) {
-      searchInput.setAttribute("aria-controls", searchResults.id);
-      searchInput.setAttribute("aria-autocomplete", "list");
-    }
-    if (!searchStatus && searchResults.parentElement) {
-      searchStatus = document.createElement("p");
-      searchStatus.className = "search-status";
-      searchStatus.id = "site-search-status";
-      searchStatus.setAttribute("data-search-status", "");
-      searchStatus.setAttribute("role", "status");
-      searchStatus.setAttribute("aria-live", "polite");
-      searchResults.insertAdjacentElement("afterend", searchStatus);
-    }
-    if (searchInput && searchStatus) searchInput.setAttribute("aria-describedby", searchStatus.id);
-  }
   const searchData = [
-    {title:"About freesolution.tech",url:"/about.html",type:"About",keywords:"useful knowledge freely shared publication"},
-    {title:"Meet the Authors",url:"/author.html",type:"Authors",keywords:"founders profiles"},
-    {title:"AI Security Breaches 2026: Real Incidents, Data & How to Stay Protected",url:"/blog/ai-security-breaches-big-tech-2026.html",type:"Article",keywords:"privacy cybersecurity"},
-    {title:"EV vs Petrol Vehicles in 2026: Are Electric Cars Actually Worth It?",url:"/blog/ev-vs-petrol-vehicles-worth-it-2026.html",type:"Article",keywords:"electric car transport costs"},
-    {title:"Why Germany Remains a Global Powerhouse in Technology & Mechanical Engineering",url:"/blog/germany-top-technology-mechanical-engineering-hub.html",type:"Article",keywords:"engineering technology"},
-    {title:"How to Maintain Fuel Average on Different Cars",url:"/blog/how-to-maintain-fuel-average-guide.html",type:"Article",keywords:"fuel economy mileage"},
-    {title:"Does iPhone Provide Greater Security Than Android?",url:"/blog/iphone-vs-android-security-2027.html",type:"Article",keywords:"mobile phone privacy"},
-    {title:"Send us a clear, useful note.",url:"/contact.html",type:"Contact",keywords:"email feedback correction"},
-    {title:"Cookie Policy",url:"/cookies.html",type:"Policy"},
-    {title:"Disclaimer",url:"/disclaimer.html",type:"Policy"},
-    {title:"Four guides worth keeping close.",url:"/editors-picks.html",type:"Editor's Picks",keywords:"featured collection"},
-    {title:"Build a Fast Static Website for Free",url:"/guides/free-static-website.html",type:"Guide",keywords:"web hosting"},
-    {title:"Passkeys and 2FA: A Practical Account Security Guide",url:"/guides/passkeys-2fa-security.html",type:"Guide",keywords:"passkey authentication two factor"},
-    {title:"Practical AI Prompt Engineering",url:"/guides/practical-ai-prompt-engineering.html",type:"Guide",keywords:"prompts"},
-    {title:"How to Speed Up Windows 11 Without Buying New Parts",url:"/guides/speed-up-windows-11.html",type:"Guide",keywords:"computer performance"},
-    {title:"Privacy Policy",url:"/privacy-policy.html",type:"Policy",keywords:"data"},
-    {title:"7 Ways How Nvidia Makes Money (And Where NVDA Stock Could Be by 2028)",url:"/stories/how-nvidia-makes-money-stock-2028.html",type:"Story",keywords:"finance AI chips"},
-    {title:"Is AI Safe to Use? How AI Is Changing the World & What Comes Next",url:"/stories/is-ai-safe-future-of-ai.html",type:"Story",keywords:"artificial intelligence safety"},
-    {title:"The freesolution.tech Insights Hub",url:"/stories.html",type:"Guides",keywords:"all articles"},
-    {title:"Terms of Use",url:"/terms.html",type:"Policy"},
-    {title:"ACT to SAT Calculator & Score Converter",url:"/tools/act-to-sat-calculator.html",type:"Tool",keywords:"education test score"},
-    {title:"AI Text Humanizer",url:"/tools/ai-humanizer.html",type:"Tool",keywords:"rewrite writing"},
-    {title:"EV vs Petrol Cost Estimator",url:"/tools/ev-vs-petrol-calculator.html",type:"Tool",keywords:"electric vehicle fuel cost"},
-    {title:"Fuel Average & Trip Cost Calculator",url:"/tools/fuel-average-calculator.html",type:"Tool",keywords:"fuel mileage gas"},
-    {title:"Free Image Compressor",url:"/tools/image-compressor.html",type:"Tool",keywords:"photo optimize compress"},
-    {title:"Image Resize & Aspect Ratio Calculator",url:"/tools/image-resize-calculator.html",type:"Tool",keywords:"photo dimensions"},
-    {title:"Image to PDF Converter",url:"/tools/image-to-pdf.html",type:"Tool",keywords:"convert pictures document"},
-    {title:"Free JSON Formatter & Validator",url:"/tools/json-formatter.html",type:"Tool",keywords:"developer code format"},
-    {title:"Passport Photo Maker",url:"/tools/passport-photo-maker.html",type:"Tool",keywords:"ID visa picture"},
-    {title:"Free Password Generator & Strength Checker",url:"/tools/password-generator.html",type:"Tool",keywords:"security account"},
-    {title:"PDF Merge & Split",url:"/tools/pdf-merge-split.html",type:"Tool",keywords:"combine separate documents"},
-    {title:"Restaurant Bill Generator",url:"/tools/restaurant-bill-generator.html",type:"Tool",keywords:"receipt dining tax tip"},
-    {title:"Free Word & Character Counter",url:"/tools/text-counter.html",type:"Tool",keywords:"writing count words"},
-    {title:"Free browser tools for everyday tasks",url:"/tools.html",type:"Tools",keywords:"utilities"}
+    {title:"Speed Up Windows 11",url:"/guides/speed-up-windows-11.html",type:"Hardware"},
+    {title:"Passkeys and 2FA Account Security",url:"/guides/passkeys-2fa-security.html",type:"Security"},
+    {title:"EV vs Petrol Vehicles: 2026 Cost Debate",url:"/blog/ev-vs-petrol-vehicles-worth-it-2026.html",type:"Transportation"},
+    {title:"EV vs Petrol Cost Estimator",url:"/tools/ev-vs-petrol-calculator.html",type:"Tools"},
+    {title:"AI Text Humanizer",url:"/tools/ai-humanizer.html",type:"Tools"},
+    {title:"Build a Fast Static Website for Free",url:"/guides/free-static-website.html",type:"Web & Code"},
+    {title:"Practical AI Prompt Engineering",url:"/guides/practical-ai-prompt-engineering.html",type:"AI Workflows"},
+    {title:"Free Everyday Tools",url:"/tools.html",type:"Tools"},
+    {title:"Editor's Picks",url:"/editors-picks.html",type:"Collection"},
+    {title:"All Guides",url:"/stories.html",type:"Stories"},
+    {title:"About freesolution",url:"/about.html",type:"About"}
   ];
   let searchIndex = -1;
-  function closeSearch(restoreFocus=true){
-    if(!searchModal?.classList.contains("open"))return;
-    searchModal.classList.remove("open");
-    document.body.classList.remove("modal-open");
-    if(restoreFocus&&searchOpener instanceof HTMLElement&&searchOpener.isConnected)searchOpener.focus();
-    searchOpener=null;
-  }
+  function closeSearch(){if(searchModal){searchModal.classList.remove("open");document.body.classList.remove("modal-open");}}
   function openSearch(){
     if(!searchModal)return;
-    if(searchModal.classList.contains("open")){searchInput?.focus();return;}
     setMenuOpen(false);
-    searchOpener=document.activeElement instanceof HTMLElement?document.activeElement:null;
     searchModal.classList.add("open");document.body.classList.add("modal-open");searchIndex=-1;
-    if(searchInput){searchInput.value="";renderSearch("");searchInput.focus();}
+    if(searchInput){searchInput.value="";renderSearch("");setTimeout(()=>searchInput.focus(),40);}
   }
-  document.querySelectorAll('[data-search-close], [data-search-modal] [aria-label="Close search"]').forEach(button=>button.addEventListener("click",()=>closeSearch()));
+  document.querySelectorAll("[data-search-close]").forEach((button)=>button.addEventListener("click",closeSearch));
   function renderSearch(query){
     if(!searchResults)return;
-    searchIndex=-1;
-    searchInput?.removeAttribute("aria-activedescendant");
-    const normalized=query.trim().toLowerCase();
-    const matches=normalized?searchData.filter(item=>`${item.title} ${item.type} ${item.keywords||""}`.toLowerCase().includes(normalized)):[];
-    searchResults.replaceChildren();
-    if(searchStatus)searchStatus.textContent=normalized
-      ?matches.length?`${matches.length} ${matches.length===1?"result":"results"} found.`:"No matching guides or tools."
-      :"Start typing to search tools and guides.";
-    searchInput?.setAttribute("aria-expanded",String(matches.length>0));
-    matches.forEach((item,index)=>{
-      const link=document.createElement("a");
-      link.className="search-result";
-      link.id=`site-search-result-${index}`;
-      link.href=item.url;
-      const type=document.createElement("small");
-      type.textContent=item.type;
-      link.append(type,document.createTextNode(item.title));
-      searchResults.appendChild(link);
-    });
+    const matches=searchData.filter(item=>(item.title+" "+item.type).toLowerCase().includes(query.toLowerCase()));
+    searchResults.innerHTML=matches.map((item,index)=>'<a class="search-result'+(index===searchIndex?" active":"")+'" href="'+item.url+'"><small>'+item.type+'</small>'+item.title+'</a>').join("")||'<p style="padding:12px;color:var(--text)">No matching guides or tools.</p>';
   }
   document.querySelectorAll("[data-search-open]").forEach(button=>button.addEventListener("click",openSearch));
   if(searchModal)searchModal.addEventListener("click",event=>{if(event.target===searchModal)closeSearch();});
   if(searchInput)searchInput.addEventListener("input",()=>{searchIndex=-1;renderSearch(searchInput.value)});
   document.addEventListener("keydown",event=>{
     if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()=="k"){event.preventDefault();openSearch();}
-    if(event.key==="Escape"){
-      if(searchModal?.classList.contains("open"))closeSearch();
-      setMenuOpen(false);
-    }
-    if(searchModal?.classList.contains("open")&&event.key==="Tab"){
-      const focusable=[...searchModal.querySelectorAll('input:not([disabled]),button:not([disabled]),a[href]')];
-      if(focusable.length){
-        const first=focusable[0];
-        const last=focusable[focusable.length-1];
-        if(event.shiftKey&&(document.activeElement===first||!searchModal.contains(document.activeElement))){
-          event.preventDefault();last.focus();
-        }else if(!event.shiftKey&&(document.activeElement===last||!searchModal.contains(document.activeElement))){
-          event.preventDefault();first.focus();
-        }
-      }else event.preventDefault();
-    }
+    if(event.key==="Escape"){closeSearch();setMenuOpen(false);}
     if(searchModal?.classList.contains("open")&&["ArrowDown","ArrowUp","Enter"].includes(event.key)){
       const visible=searchResults?.querySelectorAll(".search-result")||[];
       if(!visible.length)return;
       event.preventDefault();
       if(event.key==="ArrowDown")searchIndex=(searchIndex+1)%visible.length;
       if(event.key==="ArrowUp")searchIndex=(searchIndex-1+visible.length)%visible.length;
-      if(event.key==="Enter"){
-        const selected=visible[searchIndex<0?0:searchIndex];
-        if(selected)window.location.href=selected.href;
-        return;
-      }
-      visible.forEach((item,index)=>{
-        const isActive=index===searchIndex;
-        item.classList.toggle("active",isActive);
-        if(isActive){
-          searchInput?.setAttribute("aria-activedescendant",item.id);
-          item.scrollIntoView({block:"nearest"});
-        }
-      });
-      if(searchIndex<0)searchInput?.removeAttribute("aria-activedescendant");
+      if(event.key==="Enter"&&searchIndex>=0){window.location.href=visible[searchIndex].href;return;}
+      visible.forEach((item,index)=>item.classList.toggle("active",index===searchIndex));
     }
   });
 
@@ -365,53 +270,18 @@
 
   const quickToolSearch=document.querySelector("[data-quick-tool-search]");
   const quickToolLinks=document.querySelector("[data-quick-tool-links]");
-  const quickToolForm=document.querySelector("[data-quick-tool-form]");
-  const quickToolClear=document.querySelector("[data-quick-tool-clear]");
-  if(quickToolSearch&&quickToolLinks&&quickToolForm){
+  if(quickToolSearch&&quickToolLinks){
     const links=[...quickToolLinks.querySelectorAll("[data-quick-tool]")];
     const status=document.querySelector("[data-quick-tool-status]");
-    const filterTools=()=>{
+    quickToolSearch.addEventListener("input",()=>{
       const query=quickToolSearch.value.trim().toLowerCase();
-      const visibleLinks=links.filter(link=>{
+      let visibleCount=0;
+      links.forEach(link=>{
         const matches=!query||`${link.textContent} ${link.dataset.quickTool}`.toLowerCase().includes(query);
         link.hidden=!matches;
-        return matches;
+        if(matches)visibleCount++;
       });
-      if(quickToolClear)quickToolClear.hidden=!query;
-      if(status)status.textContent=query
-        ?visibleLinks.length?`${visibleLinks.length} ${visibleLinks.length===1?"tool":"tools"} found.`:`No tools match “${quickToolSearch.value.trim()}”. Try another search.`
-        :"";
-      return visibleLinks;
-    };
-    quickToolSearch.addEventListener("input",filterTools);
-    quickToolSearch.addEventListener("keydown",event=>{
-      if(event.key==="ArrowDown"){
-        const first=links.find(link=>!link.hidden);
-        if(first){event.preventDefault();first.focus();}
-      }
-    });
-    quickToolLinks.addEventListener("keydown",event=>{
-      if(event.key==="ArrowUp"&&event.target===links.find(link=>!link.hidden)){
-        event.preventDefault();
-        quickToolSearch.focus();
-      }
-    });
-    quickToolForm.addEventListener("submit",event=>{
-      event.preventDefault();
-      const query=quickToolSearch.value.trim();
-      if(!query){
-        if(status)status.textContent="Enter a tool or task to search.";
-        quickToolSearch.focus();
-        return;
-      }
-      const first=filterTools()[0];
-      if(first)window.location.href=first.href;
-      else quickToolSearch.focus();
-    });
-    if(quickToolClear)quickToolClear.addEventListener("click",()=>{
-      quickToolSearch.value="";
-      filterTools();
-      quickToolSearch.focus();
+      if(status)status.textContent=query?`${visibleCount} ${visibleCount===1?"tool":"tools"} found.`:"";
     });
   }
 
@@ -637,100 +507,50 @@
     const target=document.querySelector(button.dataset.copyOutput);if(target)copyText(target.value||target.textContent,button);
   }));
 
-  document.querySelectorAll(".newsletter-form").forEach(form=>{
+  document.querySelectorAll(".newsletter-form").forEach(form=>form.addEventListener("submit",async event=>{
+    event.preventDefault();
     const input=form.querySelector('input[type="email"]');
     const submitButton=form.querySelector('button[type="submit"]');
     const formStatus=form.querySelector("[data-newsletter-status]");
-    if(input&&formStatus)input.addEventListener("input",()=>{
-      if(input.checkValidity()){
-        input.removeAttribute("aria-invalid");
-        if(formStatus.dataset.state==="invalid"){
-          formStatus.hidden=true;formStatus.textContent="";delete formStatus.dataset.state;
-        }
-      }
-    });
-    form.addEventListener("submit",async event=>{
-      event.preventDefault();
-      if(!input||!submitButton||!formStatus||form.dataset.submitting==="true")return;
-      if(!input.checkValidity()){
-        input.setAttribute("aria-invalid","true");
-        input.reportValidity();
-        formStatus.hidden=false;formStatus.dataset.state="invalid";formStatus.textContent="Enter a valid email address to subscribe.";
-        return;
-      }
-      input.removeAttribute("aria-invalid");
-      form.dataset.submitting="true";
-      const defaultButtonText=submitButton.textContent.trim();
-      submitButton.disabled=true;submitButton.textContent="Subscribing...";
-      formStatus.hidden=false;formStatus.dataset.state="pending";formStatus.textContent="Subscribing...";
-      try{
-        const response=await fetch("https://api.web3forms.com/submit",{
-          method:"POST",
-          headers:{"Content-Type":"application/json","Accept":"application/json"},
-          body:JSON.stringify(Object.fromEntries(new FormData(form)))
-        });
-        const result=await response.json();
-        if(!response.ok||!result.success)throw new Error(result.message||"The form service rejected the subscription.");
-        form.reset();
-        formStatus.dataset.state="success";
-        formStatus.textContent="Subscribed! Thanks for joining.";
-      }catch(error){
-        console.error("Newsletter subscription failed:",error);
-        formStatus.dataset.state="error";
-        formStatus.textContent="We couldn't subscribe you. Please contact ";
-        const fallback=document.createElement("a");
-        fallback.href="mailto:contact@freesolution.tech";
-        fallback.textContent="contact@freesolution.tech";
-        formStatus.append(fallback,".");
-      }finally{
-        delete form.dataset.submitting;
-        submitButton.disabled=false;submitButton.textContent=defaultButtonText;
-      }
-    });
-  });
+    if(!input||!submitButton||!formStatus)return;
+    if(!input.checkValidity()){input.reportValidity();return;}
+    const defaultButtonText=submitButton.textContent.trim();
+    submitButton.disabled=true;submitButton.textContent="Subscribing...";
+    formStatus.hidden=false;formStatus.dataset.state="pending";formStatus.textContent="Subscribing...";
+    try{
+      const response=await fetch("https://api.web3forms.com/submit",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const result=await response.json();
+      if(!response.ok||!result.success)throw new Error(result.message||"The form service rejected the subscription.");
+      form.reset();
+      formStatus.dataset.state="success";
+      formStatus.textContent="Subscribed! Thanks for joining.";
+    }catch(error){
+      console.error("Newsletter subscription failed:",error);
+      formStatus.dataset.state="error";
+      formStatus.textContent="We couldn't subscribe you. Please contact ";
+      const fallback=document.createElement("a");
+      fallback.href="mailto:contact@freesolution.tech";
+      fallback.textContent="contact@freesolution.tech";
+      formStatus.append(fallback,".");
+    }finally{
+      submitButton.disabled=false;submitButton.textContent=defaultButtonText;
+    }
+  }));
 
   const contactForm=document.querySelector("[data-contact-form]");
   if(contactForm){
     const submitButton=contactForm.querySelector('button[type="submit"]');
     const formStatus=contactForm.querySelector("[data-form-status]");
-    const requiredFields=[...contactForm.querySelectorAll("[required]")];
-    const updateRequiredField=field=>{
-      if(field.checkValidity()){
-        field.classList.remove("field-error");
-        field.removeAttribute("aria-invalid");
-      }
-      if(formStatus?.dataset.state==="invalid"&&requiredFields.every(required=>required.checkValidity())){
-        formStatus.className="form-status";
-        formStatus.textContent="";
-        delete formStatus.dataset.state;
-      }
-    };
-    if(submitButton&&formStatus){
-      requiredFields.forEach(field=>{
-        field.addEventListener("input",()=>updateRequiredField(field));
-        field.addEventListener("change",()=>updateRequiredField(field));
-      });
-    }
     contactForm.addEventListener("submit",async event=>{
-      event.preventDefault();
-      if(contactForm.dataset.submitting==="true"||!submitButton||!formStatus)return;
-      const invalidFields=requiredFields.filter(field=>!field.checkValidity());
-      requiredFields.forEach(field=>{
-        const invalid=invalidFields.includes(field);
-        field.classList.toggle("field-error",invalid);
-        if(invalid)field.setAttribute("aria-invalid","true");
-        else field.removeAttribute("aria-invalid");
-      });
-      if(invalidFields.length){
-        contactForm.reportValidity();
-        formStatus.className="form-status error";
-        formStatus.dataset.state="invalid";
-        formStatus.textContent="Please complete the marked fields.";
-        return;
-      }
-      contactForm.dataset.submitting="true";
+      event.preventDefault();let valid=true;
+      contactForm.querySelectorAll("[required]").forEach(field=>{const ok=field.checkValidity();field.classList.toggle("field-error",!ok);valid=valid&&ok;});
+      if(!valid){contactForm.reportValidity();formStatus.className="form-status error";formStatus.textContent="Please complete the marked fields.";return;}
       submitButton.disabled=true;submitButton.textContent="Sending...";
-      formStatus.className="form-status";formStatus.dataset.state="pending";formStatus.textContent="Sending...";
+      formStatus.className="form-status";formStatus.textContent="Sending...";
       try{
         const response=await fetch("https://api.web3forms.com/submit",{
           method:"POST",
@@ -740,20 +560,17 @@
         const result=await response.json();
         if(!response.ok||!result.success)throw new Error(result.message||"The form service rejected the message.");
         formStatus.className="form-status success";
-        formStatus.dataset.state="success";
         formStatus.textContent="Message sent! We'll reply within 3–5 business days.";
         contactForm.reset();
       }catch(error){
         console.error("Contact form submission failed:",error);
         formStatus.className="form-status error";
-        formStatus.dataset.state="error";
         formStatus.textContent="We couldn't send your message. Please email ";
         const fallback=document.createElement("a");
         fallback.href="mailto:contact@freesolution.tech";
         fallback.textContent="contact@freesolution.tech";
         formStatus.append(fallback,".");
       }finally{
-        delete contactForm.dataset.submitting;
         submitButton.disabled=false;submitButton.textContent="Send message";
       }
     });
