@@ -219,23 +219,23 @@
   const searchData = [
     {title:"About freesolution.tech",url:"/about.html",type:"About",keywords:"useful knowledge freely shared publication"},
     {title:"Meet the Authors",url:"/author.html",type:"Authors",keywords:"founders profiles"},
-    {title:"AI Security Breaches 2026: Real Incidents, Data & How to Stay Protected",url:"/blog/ai-security-breaches-big-tech-2026.html",type:"Guide",keywords:"privacy cybersecurity"},
-    {title:"EV vs Petrol Vehicles in 2026: Are Electric Cars Actually Worth It?",url:"/blog/ev-vs-petrol-vehicles-worth-it-2026.html",type:"Guide",keywords:"electric car transport costs"},
-    {title:"Why Germany Remains a Global Powerhouse in Technology & Mechanical Engineering",url:"/blog/germany-top-technology-mechanical-engineering-hub.html",type:"Guide",keywords:"engineering technology"},
-    {title:"How to Maintain Fuel Average on Different Cars",url:"/blog/how-to-maintain-fuel-average-guide.html",type:"Guide",keywords:"fuel economy mileage"},
-    {title:"Does iPhone Provide Greater Security Than Android?",url:"/blog/iphone-vs-android-security-2027.html",type:"Guide",keywords:"mobile phone privacy"},
+    {title:"AI Security Breaches 2026: Real Incidents, Data & How to Stay Protected",url:"/blog/ai-security-breaches-big-tech-2026.html",type:"Article",keywords:"privacy cybersecurity"},
+    {title:"EV vs Petrol Vehicles in 2026: Are Electric Cars Actually Worth It?",url:"/blog/ev-vs-petrol-vehicles-worth-it-2026.html",type:"Article",keywords:"electric car transport costs"},
+    {title:"Why Germany Remains a Global Powerhouse in Technology & Mechanical Engineering",url:"/blog/germany-top-technology-mechanical-engineering-hub.html",type:"Article",keywords:"engineering technology"},
+    {title:"How to Maintain Fuel Average on Different Cars",url:"/blog/how-to-maintain-fuel-average-guide.html",type:"Article",keywords:"fuel economy mileage"},
+    {title:"Does iPhone Provide Greater Security Than Android?",url:"/blog/iphone-vs-android-security-2027.html",type:"Article",keywords:"mobile phone privacy"},
     {title:"Send us a clear, useful note.",url:"/contact.html",type:"Contact",keywords:"email feedback correction"},
     {title:"Cookie Policy",url:"/cookies.html",type:"Policy"},
     {title:"Disclaimer",url:"/disclaimer.html",type:"Policy"},
-    {title:"Four guides worth keeping close.",url:"/editors-picks.html",type:"Guides",keywords:"featured collection"},
+    {title:"Four guides worth keeping close.",url:"/editors-picks.html",type:"Editor's Picks",keywords:"featured collection"},
     {title:"Build a Fast Static Website for Free",url:"/guides/free-static-website.html",type:"Guide",keywords:"web hosting"},
     {title:"Passkeys and 2FA: A Practical Account Security Guide",url:"/guides/passkeys-2fa-security.html",type:"Guide",keywords:"passkey authentication two factor"},
     {title:"Practical AI Prompt Engineering",url:"/guides/practical-ai-prompt-engineering.html",type:"Guide",keywords:"prompts"},
     {title:"How to Speed Up Windows 11 Without Buying New Parts",url:"/guides/speed-up-windows-11.html",type:"Guide",keywords:"computer performance"},
     {title:"Privacy Policy",url:"/privacy-policy.html",type:"Policy",keywords:"data"},
-    {title:"7 Ways How Nvidia Makes Money (And Where NVDA Stock Could Be by 2028)",url:"/stories/how-nvidia-makes-money-stock-2028.html",type:"Guide",keywords:"finance AI chips"},
-    {title:"Is AI Safe to Use? How AI Is Changing the World & What Comes Next",url:"/stories/is-ai-safe-future-of-ai.html",type:"Guide",keywords:"artificial intelligence safety"},
-    {title:"Browse all Guides",url:"/stories.html",type:"Guides",keywords:"all guides articles"},
+    {title:"7 Ways How Nvidia Makes Money (And Where NVDA Stock Could Be by 2028)",url:"/stories/how-nvidia-makes-money-stock-2028.html",type:"Story",keywords:"finance AI chips"},
+    {title:"Is AI Safe to Use? How AI Is Changing the World & What Comes Next",url:"/stories/is-ai-safe-future-of-ai.html",type:"Story",keywords:"artificial intelligence safety"},
+    {title:"The freesolution.tech Insights Hub",url:"/stories.html",type:"Guides",keywords:"all articles"},
     {title:"Terms of Use",url:"/terms.html",type:"Policy"},
     {title:"ACT to SAT Calculator & Score Converter",url:"/tools/act-to-sat-calculator.html",type:"Tool",keywords:"education test score"},
     {title:"AI Text Humanizer",url:"/tools/ai-humanizer.html",type:"Tool",keywords:"rewrite writing"},
@@ -435,6 +435,103 @@
         });
       });
     });
+  }
+
+  const featuredCarousel=document.querySelector("[data-featured-carousel]");
+  if(featuredCarousel){
+    const slides=[...featuredCarousel.querySelectorAll("[data-spotlight-slide]")];
+    const dots=[...featuredCarousel.querySelectorAll(".spotlight-dot")];
+    const track=featuredCarousel.querySelector("[data-featured-track]");
+    const announcement=featuredCarousel.querySelector("[data-spotlight-announcement]");
+    const previous=featuredCarousel.querySelector("[data-spotlight-prev]");
+    const next=featuredCarousel.querySelector("[data-spotlight-next]");
+    const motionPreference=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const rotationDuration=4500;
+    let activeIndex=Math.max(0,slides.findIndex(slide=>slide.classList.contains("is-active")));
+    let timer=null;
+    let deadline=0;
+    let timeRemaining=rotationDuration;
+    let isInView=false;
+    let isHovered=false;
+    let isTouching=false;
+    let hasFocus=false;
+
+    const shouldPause=()=>!isInView||isHovered||isTouching||hasFocus||document.hidden||motionPreference.matches;
+    const stopTimer=()=>{
+      if(timer){
+        window.clearTimeout(timer);
+        timer=null;
+        timeRemaining=Math.max(0,deadline-Date.now());
+        deadline=0;
+      }
+    };
+    const syncTimer=()=>{
+      if(shouldPause()){
+        stopTimer();
+        featuredCarousel.classList.add("is-paused");
+        return;
+      }
+      featuredCarousel.classList.remove("is-paused");
+      if(timer||!slides.length)return;
+      if(timeRemaining<=0)timeRemaining=rotationDuration;
+      deadline=Date.now()+timeRemaining;
+      timer=window.setTimeout(()=>{
+        timer=null;
+        timeRemaining=rotationDuration;
+        showSlide(activeIndex+1);
+      },timeRemaining);
+    };
+    const showSlide=index=>{
+      if(!slides.length)return;
+      const nextIndex=(index+slides.length)%slides.length;
+      if(nextIndex===activeIndex){syncTimer();return;}
+      activeIndex=nextIndex;
+      if(track)track.style.transform=`translateX(-${activeIndex*100}%)`;
+      slides.forEach((slide,slideIndex)=>{
+        const isActive=slideIndex===activeIndex;
+        slide.classList.toggle("is-active",isActive);
+        slide.setAttribute("aria-hidden",String(!isActive));
+        slide.setAttribute("aria-label",`${slideIndex+1} of ${slides.length}`);
+        slide.inert=!isActive;
+      });
+      dots.forEach((dot,dotIndex)=>dot.setAttribute("aria-pressed",String(dotIndex===activeIndex)));
+      if(announcement){
+        announcement.textContent=`Featured article ${activeIndex+1} of ${slides.length}: ${slides[activeIndex].dataset.slideTitle}`;
+      }
+      if(timer)window.clearTimeout(timer);
+      timer=null;
+      deadline=0;
+      timeRemaining=rotationDuration;
+      syncTimer();
+    };
+
+    dots.forEach((dot,index)=>dot.addEventListener("click",()=>showSlide(index)));
+    if(previous)previous.addEventListener("click",()=>showSlide(activeIndex-1));
+    if(next)next.addEventListener("click",()=>showSlide(activeIndex+1));
+    featuredCarousel.addEventListener("mouseenter",()=>{isHovered=true;syncTimer();});
+    featuredCarousel.addEventListener("mouseleave",()=>{isHovered=false;syncTimer();});
+    featuredCarousel.addEventListener("touchstart",()=>{isTouching=true;syncTimer();},{passive:true});
+    featuredCarousel.addEventListener("touchend",()=>{isTouching=false;syncTimer();},{passive:true});
+    featuredCarousel.addEventListener("touchcancel",()=>{isTouching=false;syncTimer();},{passive:true});
+    featuredCarousel.addEventListener("focusin",()=>{hasFocus=true;syncTimer();});
+    featuredCarousel.addEventListener("focusout",event=>{
+      if(!featuredCarousel.contains(event.relatedTarget)){hasFocus=false;syncTimer();}
+    });
+    document.addEventListener("visibilitychange",syncTimer);
+    if(motionPreference.addEventListener)motionPreference.addEventListener("change",syncTimer);
+    else if(motionPreference.addListener)motionPreference.addListener(syncTimer);
+
+    if("IntersectionObserver" in window){
+      const carouselObserver=new IntersectionObserver(entries=>{
+        isInView=entries.some(entry=>entry.isIntersecting);
+        syncTimer();
+      },{threshold:.2});
+      carouselObserver.observe(featuredCarousel);
+    }else{
+      isInView=true;
+    }
+    if(track)track.style.transform=`translateX(-${activeIndex*100}%)`;
+    showSlide(activeIndex);
   }
 
   const progress=document.querySelector("[data-reading-progress]");
