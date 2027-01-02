@@ -507,3 +507,81 @@
     scroll-behavior: auto;
   }
 }
+
+/* Article spacing consistency */
+.article-layout-shell,
+.related-guides {
+  box-sizing: border-box;
+  padding-inline: 24px;
+}
+
+.article-layout-shell {
+  gap: 24px;
+}
+
+.article-body h2,
+.article-body h3,
+.article-layout-main h2,
+.article-layout-main h3 {
+  margin-bottom: 14px;
+}
+
+.article-body p,
+.article-body li,
+.related-guide-card p,
+.sources-box p {
+  margin-bottom: 14px;
+}
+
+.related-guides {
+  padding-bottom: 64px;
+}
+
+.related-guides-grid {
+  gap: 24px;
+}
+
+.related-guide-copy,
+.key-takeaways,
+.sources-box,
+.quick-answer,
+.callout-note,
+.callout-tool {
+  box-sizing: border-box;
+  padding: 24px;
+}
+
+.callout-note,
+.callout-tool,
+.quick-answer,
+.key-takeaways,
+.sources-box {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 639px) {
+  .article-layout-shell,
+  .related-guides {
+    padding-inline: 16px;
+  }
+
+  .related-guides {
+    padding-bottom: 44px;
+  }
+
+  .related-guides-grid,
+  .article-takeaways-grid,
+  .debate-sides {
+    gap: 20px;
+  }
+
+  .related-guide-copy,
+  .key-takeaways,
+  .sources-box,
+  .quick-answer,
+  .callout-note,
+  .callout-tool {
+    padding: 16px 18px;
+  }
+}
